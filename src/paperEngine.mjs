@@ -627,3 +627,43 @@ export function listPapers(examId, limit = 30) {
     createdAt: p.created_at,
   }));
 }
+
+/**
+ * Deletes a generated paper and all its attempts, rolling back times_served / times_attempted / times_correct
+ * so demo papers return their questions cleanly to the unseen pool.
+ */
+export function deletePaper(paperId) {
+  return runInTransaction((db) => {
+    const paper = db.prepare('SELECT * FROM papers WHERE id = ?').get(paperId);
+    if (!paper) throw new Error('Paper not found');
+
+    const pqs = db.prepare('SELECT question_id FROM paper_questions WHERE paper_id = ?').all(paperId);
+    const rollbackServed = db.prepare('UPDATE questions SET times_served = MAX(0, times_served - 1) WHERE id = ?');
+    for (const r of pqs) rollbackServed.run(r.question_id);
+
+    const attempts = db.prepare('SELECT id FROM attempts WHERE paper_id = ?').all(paperId);
+    const rollbackStats = db.prepare(
+      `UPDATE questions
+       SET times_attempted = MAX(0, times_attempted - ?),
+           times_correct = MAX(0, times_correct - ?)
+       WHERE id = ?`
+    );
+    for (const att of attempts) {
+      const answers = db
+        .prepare('SELECT question_id, selected_option, is_correct FROM attempt_answers WHERE attempt_id = ?')
+        .all(att.id);
+      for (const a of answers) {
+        if (a.selected_option !== null) {
+          rollbackStats.run(1, a.is_correct === 1 ? 1 : 0, a.question_id);
+        }
+      }
+      db.prepare('DELETE FROM attempt_answers WHERE attempt_id = ?').run(att.id);
+    }
+
+    db.prepare('DELETE FROM attempts WHERE paper_id = ?').run(paperId);
+    db.prepare('DELETE FROM paper_questions WHERE paper_id = ?').run(paperId);
+    db.prepare('DELETE FROM papers WHERE id = ?').run(paperId);
+
+    return { ok: true, deletedPaperId: paperId, deletedAttempts: attempts.length };
+  });
+}

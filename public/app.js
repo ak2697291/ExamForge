@@ -286,7 +286,10 @@ function renderDashboard(root) {
                         <span class="badge ${a.scorePct >= 75 ? 'badge-emerald' : a.scorePct >= 55 ? 'badge-amber' : 'badge-crimson'}">${a.scorePct}%</span>
                       </td>
                       <td>${a.accuracy_pct}%</td>
-                      <td><button class="btn btn-outline btn-sm" onclick="App.openAttemptAnalytics('${esc(a.id)}')">Analyze →</button></td>
+                      <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-sm" onclick="App.openAttemptAnalytics('${esc(a.id)}')">Analyze →</button>
+                        <button class="btn btn-outline btn-sm" style="color:var(--crimson);border-color:var(--crimson-border);" title="Delete demo/test attempt from analytics" onclick="App.deleteAttemptById('${esc(a.id)}', '${esc(a.title)}')">🗑</button>
+                      </td>
                     </tr>`
                     )
                     .join('')}
@@ -503,9 +506,10 @@ function renderStudio(root) {
                       ${p.aiGeneratedCount > 0 ? `<span class="badge badge-purple">Live AI: ${p.aiGeneratedCount}</span>` : ''}
                     </td>
                     <td>${p.attemptCount > 0 ? `${p.attemptCount}x (Best: ${p.bestScore}/${p.maxMarks})` : 'Not attempted'}</td>
-                    <td style="display:flex;gap:6px;">
+                    <td style="display:flex;gap:6px;flex-wrap:wrap;">
                       <button class="btn btn-primary btn-sm" onclick="App.startPaperAttempt('${esc(p.id)}')">Take Test</button>
                       <button class="btn btn-outline btn-sm" onclick="App.openPrintable('${esc(p.id)}')">Print / Key</button>
+                      <button class="btn btn-outline btn-sm" style="color:var(--crimson);border-color:var(--crimson-border);" title="Delete paper & restore questions to unseen" onclick="App.deletePaperById('${esc(p.id)}', '${esc(p.title)}')">🗑</button>
                     </td>
                   </tr>`
                   )
@@ -697,7 +701,10 @@ function renderAnalytics(root) {
                        <td>${a.score}/${a.max_marks} (${a.scorePct}%)</td>
                        <td>${a.accuracy_pct}%</td>
                        <td>${new Date(a.submitted_at).toLocaleString()}</td>
-                       <td><button class="btn btn-primary btn-sm" onclick="App.openAttemptAnalytics('${esc(a.id)}')">Open Report</button></td>
+                       <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                         <button class="btn btn-primary btn-sm" onclick="App.openAttemptAnalytics('${esc(a.id)}')">Open Report</button>
+                         <button class="btn btn-outline btn-sm" style="color:var(--crimson);border-color:var(--crimson-border);" onclick="App.deleteAttemptById('${esc(a.id)}', '${esc(a.title)}')">🗑 Delete</button>
+                       </td>
                      </tr>`
                      )
                      .join('')}
@@ -728,6 +735,7 @@ function renderAnalytics(root) {
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-emerald" onclick="App.quickGenerate('weak_topic_drill')">🎯 Practice Weak Topics</button>
         <button class="btn btn-outline" onclick="window.print()">🖨 Print Report</button>
+        <button class="btn btn-outline" style="color:var(--crimson);border-color:var(--crimson-border);" onclick="App.deleteAttemptById('${esc(data.attemptId)}', '${esc(data.paperTitle)}')">🗑 Delete Attempt</button>
         <button class="btn btn-outline" onclick="App.navigate('dashboard')">← Back to Overview</button>
       </div>
     </div>
@@ -1646,6 +1654,40 @@ window.App = {
       render();
     } catch (err) {
       toast(err.message, 'error');
+    }
+  },
+  async deleteAttemptById(attemptId, title = 'this test attempt') {
+    const ok = confirm(
+      `Delete attempt for "${title}"?\n\nThis removes it permanently from your test count, average score, subject mastery, and weak-topic analytics.`
+    );
+    if (!ok) return;
+    try {
+      await api(`/api/attempts/${encodeURIComponent(attemptId)}`, { method: 'DELETE' });
+      if (state.activeAnalytics?.attemptId === attemptId) {
+        state.activeAnalytics = null;
+      }
+      await loadExamData(state.activeExamId);
+      toast('Test attempt deleted — analytics updated cleanly.', 'success');
+      render();
+    } catch (err) {
+      toast(`Delete failed: ${err.message}`, 'error');
+    }
+  },
+  async deletePaperById(paperId, title = 'this paper') {
+    const ok = confirm(
+      `Delete paper "${title}" and any attempts on it?\n\nIts questions will be restored to your unseen pool and any attempts on it will be removed from analytics.`
+    );
+    if (!ok) return;
+    try {
+      await api(`/api/papers/${encodeURIComponent(paperId)}`, { method: 'DELETE' });
+      if (state.activeAnalytics?.paperId === paperId) {
+        state.activeAnalytics = null;
+      }
+      await loadExamData(state.activeExamId);
+      toast('Paper deleted and questions returned to unseen pool.', 'success');
+      render();
+    } catch (err) {
+      toast(`Delete failed: ${err.message}`, 'error');
     }
   },
   filterReview(quad, scroll = true) {

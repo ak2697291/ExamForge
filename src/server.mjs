@@ -15,6 +15,7 @@ import {
   generatePaper,
   getPaperById,
   listPapers,
+  deletePaper,
   generateAndVerifyForTopic,
   getWeakTopicsForExam,
 } from './paperEngine.mjs';
@@ -24,6 +25,7 @@ import {
   getAttemptAnalytics,
   getOverallProgress,
   updateQuestionAnswerKey,
+  deleteAttempt,
 } from './analyticsEngine.mjs';
 
 const PORT = Number(process.env.PORT || 3080);
@@ -327,7 +329,7 @@ async function handleApi(req, res, url) {
     return sendJson(res, 201, { paper });
   }
 
-  // Fetch single paper
+  // Fetch or delete single paper
   m = p.match(/^\/api\/papers\/([^/]+)$/);
   if (method === 'GET' && m) {
     const paperId = decodeURIComponent(m[1]);
@@ -335,6 +337,10 @@ async function handleApi(req, res, url) {
     const paper = getPaperById(paperId, withAnswers);
     if (!paper) return sendJson(res, 404, { error: 'Paper not found' });
     return sendJson(res, 200, { paper });
+  }
+  if (method === 'DELETE' && m) {
+    const paperId = decodeURIComponent(m[1]);
+    return sendJson(res, 200, deletePaper(paperId));
   }
 
   // Start test attempt
@@ -353,6 +359,13 @@ async function handleApi(req, res, url) {
     const body = await readJsonBody(req);
     const analytics = submitAttempt(attemptId, body);
     return sendJson(res, 200, { analytics });
+  }
+
+  // Delete a test attempt (e.g., demo test) so it does not count in real analytics
+  m = p.match(/^\/api\/attempts\/([^/]+)$/);
+  if (method === 'DELETE' && m) {
+    const attemptId = decodeURIComponent(m[1]);
+    return sendJson(res, 200, deleteAttempt(attemptId));
   }
 
   // Get past attempt analytics

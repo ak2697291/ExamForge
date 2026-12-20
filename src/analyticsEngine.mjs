@@ -586,6 +586,38 @@ export function getAttemptAnalytics(attemptId) {
   return JSON.parse(row.analytics_json);
 }
 
+/**
+ * Deletes a test attempt completely and rolls back per-question attempt/correct counters
+ * so demo or practice attempts never pollute real test analytics.
+ */
+export function deleteAttempt(attemptId) {
+  return runInTransaction((db) => {
+    const attempt = db.prepare('SELECT * FROM attempts WHERE id = ?').get(attemptId);
+    if (!attempt) throw new Error('Attempt not found');
+
+    const answers = db
+      .prepare('SELECT question_id, selected_option, is_correct FROM attempt_answers WHERE attempt_id = ?')
+      .all(attemptId);
+
+    const rollbackQ = db.prepare(
+      `UPDATE questions
+       SET times_attempted = MAX(0, times_attempted - ?),
+           times_correct = MAX(0, times_correct - ?)
+       WHERE id = ?`
+    );
+
+    for (const a of answers) {
+      if (a.selected_option !== null) {
+        rollbackQ.run(1, a.is_correct === 1 ? 1 : 0, a.question_id);
+      }
+    }
+
+    db.prepare('DELETE FROM attempt_answers WHERE attempt_id = ?').run(attemptId);
+    db.prepare('DELETE FROM attempts WHERE id = ?').run(attemptId);
+    return { ok: true, deletedAttemptId: attemptId, paperId: attempt.paper_id };
+  });
+}
+
 export function getOverallProgress(examId) {
   const db = getDb();
   const examCfg = loadExamConfig(examId);
