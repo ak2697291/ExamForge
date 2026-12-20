@@ -17,6 +17,7 @@ const state = {
   generatingPaper: false,
   // CBT Exam Session
   examSession: null, // { attemptId, paper, currentIndex, langMode, answers: Map, startedMs, remainingSec, timerHandle, qEnteredMs }
+  mobilePaletteOpen: false,
   // Analytics
   activeAnalytics: null,
   reviewFilter: 'all',
@@ -261,7 +262,7 @@ function renderDashboard(root) {
                 <p>Generate a balanced 120-question UP TGT Commerce paper, tag each question as <strong>Confident</strong> or <strong>Guess</strong>, and get deep calibration & weak-subject analytics.</p>
                 <button class="btn btn-primary" onclick="App.quickGenerate('full_mock')">Generate & Start First Mock</button>
               </div>`
-            : `<table class="data-table">
+            : `<div class="table-scroll"><table class="data-table">
                 <thead>
                   <tr>
                     <th>Paper</th>
@@ -290,7 +291,7 @@ function renderDashboard(root) {
                     )
                     .join('')}
                 </tbody>
-              </table>`
+              </table></div>`
         }
       </div>
     </div>
@@ -302,7 +303,7 @@ function renderDashboard(root) {
               <span>Cumulative Subject Mastery (Needs More Practice → Strongest)</span>
               <button class="btn btn-emerald btn-sm" onclick="App.quickGenerate('weak_topic_drill')">🎯 Drill Weakest Topics</button>
             </div>
-            <table class="data-table">
+            <div class="table-scroll"><table class="data-table">
               <thead>
                 <tr>
                   <th>Subject</th>
@@ -330,7 +331,7 @@ function renderDashboard(root) {
                   )
                   .join('')}
               </tbody>
-            </table>
+            </table></div>
           </div>`
         : ''
     }
@@ -477,7 +478,7 @@ function renderStudio(root) {
       ${
         state.papers.length === 0
           ? `<div class="empty-state">No papers generated yet. Click "Generate Paper & Start Test Now" above!</div>`
-          : `<table class="data-table">
+          : `<div class="table-scroll"><table class="data-table">
               <thead>
                 <tr>
                   <th>Paper Title</th>
@@ -510,7 +511,7 @@ function renderStudio(root) {
                   )
                   .join('')}
               </tbody>
-            </table>`
+            </table></div>`
       }
     </div>
   `;
@@ -549,17 +550,20 @@ function renderExamArena(root) {
     <div class="exam-arena-header">
       <div>
         <div style="font-weight:800;font-size:16px;">${esc(paper.title)}</div>
-        <div style="font-size:12px;color:#cbd5e1;">+${paper.marksCorrect} Correct • ${paper.marksIncorrect} Incorrect • 0 Unattempted • Shortcuts: 1-4 Options, C=Confident, G=Guess, M=Review, ←/→ Nav</div>
+        <div style="font-size:12px;color:#cbd5e1;">+${paper.marksCorrect} Correct • ${paper.marksIncorrect} Incorrect • 0 Unattempted <span class="desktop-only-hint">• Shortcuts: 1-4 Options, C=Confident, G=Guess, M=Review, ←/→ Nav</span></div>
       </div>
 
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <div class="lang-toggle">
           <button class="${langMode === 'bilingual' ? 'active' : ''}" onclick="App.setLangMode('bilingual')">EN + HI</button>
-          <button class="${langMode === 'en' ? 'active' : ''}" onclick="App.setLangMode('en')">English</button>
+          <button class="${langMode === 'en' ? 'active' : ''}" onclick="App.setLangMode('en')">EN</button>
           <button class="${langMode === 'hi' ? 'active' : ''}" onclick="App.setLangMode('hi')">हिन्दी</button>
         </div>
+        <button class="btn btn-outline btn-sm mobile-palette-toggle" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="App.toggleMobilePalette()">
+          ${state.mobilePaletteOpen ? '✕ Hide Palette' : `☰ Palette (${confCount + guessCount}/${paper.questions.length})`}
+        </button>
         <div class="timer-box ${timerClass}" id="examTimerDisplay">⏱ ${fmtTime(remainingSec)}</div>
-        <button class="btn btn-emerald" onclick="App.confirmSubmitExam()">Submit Test</button>
+        <button class="btn btn-emerald" onclick="App.confirmSubmitExam()">Submit</button>
       </div>
     </div>
 
@@ -638,7 +642,7 @@ function renderExamArena(root) {
         </div>
       </div>
 
-      <aside class="palette-card">
+      <aside class="palette-card ${state.mobilePaletteOpen ? '' : 'collapsed-mobile'}">
         <div style="font-weight:800;font-size:14px;margin-bottom:10px;">Question Palette</div>
         <div class="palette-legend">
           <div><span class="legend-dot" style="background:var(--emerald);"></span>Confident (${confCount})</div>
@@ -682,7 +686,7 @@ function renderAnalytics(root) {
                 <button class="btn btn-primary" onclick="App.navigate('studio')">Go to Paper Generator</button>
               </div>`
             : `<p style="color:var(--text-muted);margin-top:0;">Select any completed test below to inspect its full diagnostic report:</p>
-               <table class="data-table">
+               <div class="table-scroll"><table class="data-table">
                  <thead><tr><th>Paper</th><th>Score</th><th>Accuracy</th><th>Date</th><th></th></tr></thead>
                  <tbody>
                    ${rec
@@ -698,7 +702,7 @@ function renderAnalytics(root) {
                      )
                      .join('')}
                  </tbody>
-               </table>`
+               </table></div>`
         }
       </div>`;
     return;
@@ -955,7 +959,7 @@ function renderAnalytics(root) {
     <div class="grid-2" style="margin-bottom:20px;">
       <div class="card">
         <div class="card-title">Performance by Difficulty</div>
-        <table class="data-table">
+        <div class="table-scroll"><table class="data-table">
           <thead><tr><th>Level</th><th>Correct / Att / Total</th><th>Accuracy</th><th>Net Score</th></tr></thead>
           <tbody>
             ${data.difficultyBreakdown
@@ -970,11 +974,11 @@ function renderAnalytics(root) {
               )
               .join('')}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <div class="card">
         <div class="card-title">Performance by Question Style (UPESSC 2026 Format)</div>
-        <table class="data-table">
+        <div class="table-scroll"><table class="data-table">
           <thead><tr><th>Style</th><th>Correct / Att / Total</th><th>Accuracy</th><th>Net Score</th></tr></thead>
           <tbody>
             ${data.questionTypeBreakdown
@@ -989,7 +993,7 @@ function renderAnalytics(root) {
               )
               .join('')}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
 
@@ -1134,10 +1138,10 @@ function renderTheory(root) {
       <button class="btn btn-primary" onclick="App.practiceSingleSubject('${esc(active.subjectId)}')">Practice 15 Qs on ${esc(active.subjectName)}</button>
     </div>
 
-    <div style="display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;">
-      <div class="card" style="padding:12px;position:sticky;top:76px;">
-        <div style="font-size:11.5px;font-weight:800;color:var(--text-soft);padding:6px 8px;text-transform:uppercase;">All ${subjects.length} Subjects</div>
-        <div style="display:flex;flex-direction:column;gap:4px;">
+    <div class="theory-layout">
+      <div class="card theory-sidebar">
+        <div style="font-size:11.5px;font-weight:800;color:var(--text-soft);padding:4px 8px 6px;text-transform:uppercase;">All ${subjects.length} Subjects</div>
+        <div class="theory-subject-list">
           ${subjects
             .map(
               (s) => `
@@ -1259,7 +1263,7 @@ function renderBank(root) {
           <option value="medium" ${f.difficulty === 'medium' ? 'selected' : ''}>Medium</option>
           <option value="hard" ${f.difficulty === 'hard' ? 'selected' : ''}>Hard</option>
         </select>
-        <input id="bankSearchInput" class="input" style="min-width:250px;" placeholder="Search English / Hindi text..." value="${esc(f.search)}" oninput="App.debouncedBankSearch(this.value)" onkeydown="if(event.key==='Enter') App.updateBankFilter('search', this.value)" />
+        <input id="bankSearchInput" class="input" style="flex:1 1 200px;min-width:0;" placeholder="Search English / Hindi text..." value="${esc(f.search)}" oninput="App.debouncedBankSearch(this.value)" onkeydown="if(event.key==='Enter') App.updateBankFilter('search', this.value)" />
         <button class="btn btn-outline btn-sm" onclick="App.updateBankFilter('search', document.getElementById('bankSearchInput')?.value || '')">Search</button>
         ${
           f.topicId
@@ -1317,7 +1321,7 @@ function renderBank(root) {
                }
                <div style="font-weight:600;margin-bottom:4px;white-space:pre-line;">${esc(q.questionEn)}</div>
                <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;white-space:pre-line;">${esc(q.questionHi)}</div>
-               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;">
+               <div class="options-grid-2">
                  ${['A', 'B', 'C', 'D']
                    .map(
                      (k) => `<div class="review-opt ${k === q.correctOption ? 'is-correct' : ''}"><strong>(${k})</strong> ${esc(q.optionsEn[k])}</div>`
@@ -1358,7 +1362,7 @@ function renderPrintablePaper(root) {
         <div style="padding:12px 0;border-bottom:1px solid var(--border);break-inside:avoid;">
           <div style="font-weight:700;margin-bottom:3px;white-space:pre-line;">Q.${q.qOrder}. ${esc(q.questionEn)}</div>
           <div style="font-size:13.5px;color:var(--text-muted);margin-bottom:6px;white-space:pre-line;">${esc(q.questionHi)}</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:13px;">
+          <div class="options-grid-2">
             ${['A', 'B', 'C', 'D'].map((k) => `<div><strong>(${k})</strong> ${esc(q.optionsEn[k])} / ${esc(q.optionsHi[k])}</div>`).join('')}
           </div>
         </div>`
@@ -1571,6 +1575,11 @@ window.App = {
     if (!state.examSession) return;
     recordTimeOnCurrentQuestion();
     state.examSession.currentIndex = idx;
+    state.mobilePaletteOpen = false;
+    render();
+  },
+  toggleMobilePalette() {
+    state.mobilePaletteOpen = !state.mobilePaletteOpen;
     render();
   },
   selectOption(key) {
