@@ -1,0 +1,141 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "gs_up_gk",
+  "subjectName": "Uttar Pradesh Specific GK",
+  "subjectNameHi": "उत्तर प्रदेश विशेष सामान्य ज्ञान",
+  "overview": "UPESSC revised pattern increasingly asks analytical and factual questions from Uttar Pradesh history, geography, economy, administration and current development schemes. Questions are commonly framed through matching, chronology, district-product mapping, river-origin linkage, demographic indicators and state infrastructure projects. Emphasis is placed on ODOP, expressways, folk traditions, wildlife reserves, census indicators and state governance structure.",
+  "generatedAt": "2026-12-20T11:00:24.810Z",
+  "topics": [
+    {
+      "topicId": "gs_up_history_culture",
+      "title": "UP History, Heritage, Folk Dances, Fairs & Gharana Traditions",
+      "titleHi": "उ.प्र. का इतिहास, संस्कृति, लोक नृत्य, मेले एवं घराने",
+      "summary": "Uttar Pradesh has been the political and cultural core of northern India since ancient times, associated with Vedic civilization, Buddhism, Bhakti movement and the Mughal era. The state is rich in heritage sites such as Sarnath, Agra Fort, Fatehpur Sikri and Kashi. UP is also known for classical music gharanas, folk dances and major religious fairs including Kumbh and Magh Mela. Questions often test district-wise cultural associations, monuments, dance forms and historical chronology.",
+      "keyPoints": [
+        "Prayagraj hosts the Kumbh Mela every 12 years and Ardh Kumbh every 6 years.",
+        "Sarnath near Varanasi is the place where Gautama Buddha delivered his first sermon known as Dharmachakra Pravartana.",
+        "Fatehpur Sikri was founded by Mughal emperor Akbar in 1571 and is a UNESCO World Heritage Site.",
+        "Kathak classical dance developed significantly through the Lucknow and Banaras gharanas.",
+        "Raslila is associated with Braj region including Mathura and Vrindavan.",
+        "Nautanki is a prominent folk theatre tradition of Uttar Pradesh.",
+        "Taj Mahal at Agra was built by Shah Jahan in memory of Mumtaz Mahal between 1632 and 1653.",
+        "The Banaras Gharana is renowned for tabla and Hindustani classical music traditions.",
+        "Jhansi is historically associated with Rani Lakshmibai and the Revolt of 1857.",
+        "Chikankari embroidery of Lucknow has Geographical Indication recognition."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Agra Fort, Taj Mahal and Fatehpur Sikri are UNESCO World Heritage Sites in Uttar Pradesh.",
+        "The Revolt of 1857 had major centers in Meerut, Kanpur, Lucknow and Jhansi.",
+        "The Bhakti saint Kabir was associated with Varanasi.",
+        "Nawab Wajid Ali Shah greatly patronized Lucknow culture and Kathak.",
+        "Ayodhya is traditionally regarded as the birthplace of Lord Rama."
+      ],
+      "commonTraps": [
+        "Confusing Lucknow Gharana with Jaipur Gharana of Kathak.",
+        "Mistaking Sarnath as Buddha's birthplace instead of Lumbini.",
+        "Assuming Kumbh Mela is organized only at Haridwar and Prayagraj.",
+        "Confusing Nautanki folk theatre with classical dance forms."
+      ]
+    },
+    {
+      "topicId": "gs_up_geography_rivers",
+      "title": "UP Geography, Rivers, Wildlife Sanctuaries & Agro-Climatic Zones",
+      "titleHi": "उ.प्र. का भूगोल, नदियाँ, वन्यजीव अभयारण्य एवं जलवायु क्षेत्र",
+      "summary": "Uttar Pradesh lies in the Indo-Gangetic plain and is one of India's most fertile agricultural states. The Ganga and its tributaries dominate the drainage system and support dense population and farming. The state has diverse agro-climatic zones including Terai, Western Plains and Bundelkhand. Wildlife sanctuaries, wetlands and national parks are regularly asked in district-based MCQs.",
+      "keyPoints": [
+        "The Ganga is the principal river of Uttar Pradesh and flows through cities such as Prayagraj, Varanasi and Kanpur.",
+        "Yamuna joins Ganga at Prayagraj forming the Triveni Sangam along with the mythical Saraswati.",
+        "Major tributaries of Ganga in UP include Gomti, Ghaghara, Gandak, Ramganga and Son.",
+        "Dudhwa National Park is located in Lakhimpur Kheri district and is known for swamp deer and tiger conservation.",
+        "Chambal Wildlife Sanctuary is important for gharial conservation.",
+        "Bundelkhand region is comparatively drought-prone and rocky.",
+        "Terai region along Nepal border has high rainfall and dense forests.",
+        "The state can broadly be divided into Western, Central, Eastern and Bundelkhand agro-climatic regions.",
+        "Highest peak of Uttar Pradesh is not in the Himalayan range because Uttarakhand was separated in 2000.",
+        "The Tropic of Cancer does not pass through Uttar Pradesh."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Uttarakhand was carved out of Uttar Pradesh on 9 November 2000.",
+        "Dudhwa was declared a National Park in 1977.",
+        "National Chambal Sanctuary spans Uttar Pradesh, Madhya Pradesh and Rajasthan.",
+        "The Upper Ganga Canal is one of the oldest major canal systems in India.",
+        "Prayagraj is situated at the confluence of Ganga and Yamuna rivers."
+      ],
+      "commonTraps": [
+        "Confusing Gomti as a tributary of Yamuna instead of Ganga.",
+        "Treating Dudhwa as a wildlife sanctuary only; it is a National Park and Tiger Reserve.",
+        "Assuming the Tropic of Cancer passes through UP because it passes through nearby states.",
+        "Confusing Chambal river system with Ganga tributaries directly flowing through eastern UP."
+      ]
+    },
+    {
+      "topicId": "gs_up_economy_odop",
+      "title": "UP Economy, ODOP (One District One Product), Industries & Expressways",
+      "titleHi": "उ.प्र. की अर्थव्यवस्था, ODOP, उद्योग एवं एक्सप्रेसवे",
+      "summary": "Uttar Pradesh has one of the largest state economies in India with strong agricultural, MSME and service sectors. The ODOP scheme promotes district-specific traditional industries and exports. Major expressways and industrial corridors are transforming connectivity and logistics in the state. Competitive exams frequently ask district-product mapping, expressway length and industrial specialization.",
+      "keyPoints": [
+        "ODOP stands for One District One Product and promotes indigenous district-based products and crafts.",
+        "Bhadohi is famous for carpets under ODOP.",
+        "Moradabad is known for brassware while Firozabad is known for glass industry.",
+        "Kannauj is famous for perfume and attar production.",
+        "The Purvanchal Expressway connects Lucknow to Ghazipur.",
+        "Bundelkhand Expressway improves connectivity in southern Uttar Pradesh.",
+        "Yamuna Expressway connects Greater Noida and Agra.",
+        "Noida and Greater Noida are major IT and industrial hubs of the state.",
+        "Sugar industry is concentrated in western Uttar Pradesh due to sugarcane cultivation.",
+        "MSME sector plays a significant role in employment generation in Uttar Pradesh."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "ODOP initiative was launched by the Government of Uttar Pradesh in 2018.",
+        "The Ganga Expressway is among the longest proposed/under-construction expressways in India.",
+        "Dadri has a major inland container depot and logistics importance.",
+        "Kanpur historically developed as a leather and textile industrial center.",
+        "UP is one of the leading producers of sugarcane, wheat and potatoes in India."
+      ],
+      "commonTraps": [
+        "Confusing Purvanchal Expressway with Agra-Lucknow Expressway.",
+        "Interchanging district-product pairs such as Moradabad brassware and Saharanpur wood carving.",
+        "Assuming ODOP is a central government scheme instead of a UP government initiative.",
+        "Confusing Yamuna Expressway route with Eastern Peripheral Expressway."
+      ]
+    },
+    {
+      "topicId": "gs_up_polity_demographics",
+      "title": "UP Census 2011 Demographics, Administration & State Schemes",
+      "titleHi": "उ.प्र. जनगणना, प्रशासन एवं राज्य योजनाएँ",
+      "summary": "Uttar Pradesh is India's most populous state and has a complex administrative structure with divisions, districts and local bodies. Census 2011 data is frequently tested through literacy, sex ratio, density and population ranking questions. State welfare schemes, governance initiatives and constitutional offices are important for objective examinations. Questions often involve district administration, legislative structure and flagship schemes.",
+      "keyPoints": [
+        "According to Census 2011, Uttar Pradesh is the most populous state in India.",
+        "Lucknow is the capital city while Prayagraj houses the Allahabad High Court.",
+        "The official language of Uttar Pradesh is Hindi and Urdu is an additional official language.",
+        "As per Census 2011, the literacy rate of Uttar Pradesh was approximately 67.68%.",
+        "The sex ratio of Uttar Pradesh in Census 2011 was 912 females per 1000 males.",
+        "The state has a bicameral legislature consisting of Legislative Assembly and Legislative Council.",
+        "The constitutional head of the state is the Governor while executive powers are exercised by the Chief Minister and Council of Ministers.",
+        "Gram Panchayat is the basic unit of rural local self-government.",
+        "Mukhyamantri Kanya Sumangala Yojana focuses on welfare of girl children.",
+        "UP Dial 112 integrates emergency response services in the state."
+      ],
+      "formulasOrRules": [
+        "Sex Ratio = (Number of Females / Number of Males) × 1000",
+        "Literacy Rate = (Literate Population aged 7 years and above / Population aged 7 years and above) × 100"
+      ],
+      "landmarkFacts": [
+        "Uttar Pradesh Reorganisation led to creation of Uttarakhand in 2000.",
+        "Allahabad was officially renamed Prayagraj in 2018.",
+        "73rd Constitutional Amendment strengthened Panchayati Raj institutions.",
+        "The Uttar Pradesh Legislative Assembly is one of the largest state assemblies in India.",
+        "Census of India 2011 was the 15th national census."
+      ],
+      "commonTraps": [
+        "Confusing literacy rate with effective literacy rate definitions.",
+        "Mistaking Prayagraj as the capital instead of Lucknow.",
+        "Confusing Lok Sabha representation with state legislative seats.",
+        "Using outdated district counts due to periodic administrative changes."
+      ]
+    }
+  ]
+}

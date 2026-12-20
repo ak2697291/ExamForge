@@ -1,0 +1,145 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "gs_polity",
+  "subjectName": "Indian Polity & Constitution",
+  "subjectNameHi": "भारतीय राजव्यवस्था एवं संविधान",
+  "overview": "UPESSC UP TGT Commerce revised pattern increasingly tests conceptual clarity of the Constitution along with article-based factual recall, constitutional amendments, institutions and current constitutional practices. Questions are commonly framed as analytical MCQs involving Articles, schedules, amendment procedures, constitutional bodies, landmark judgments and Centre-State administrative arrangements.",
+  "generatedAt": "2026-12-20T10:59:59.321Z",
+  "topics": [
+    {
+      "topicId": "gs_pol_preamble_rights",
+      "title": "Constitutional Framework, Preamble, Fundamental Rights & DPSP",
+      "titleHi": "संविधान, प्रस्तावना, मौलिक अधिकार एवं नीति निदेशक तत्व",
+      "summary": "The Constitution of India establishes a sovereign democratic republic with parliamentary governance, federal structure and an independent judiciary. The Preamble reflects the philosophy of the Constitution and was amended by the 42nd Constitutional Amendment Act, 1976. Fundamental Rights under Part III are enforceable by courts, while Directive Principles of State Policy under Part IV guide governance and welfare policy. Questions frequently test Articles, writs, constitutional amendments and conflicts between Rights and DPSP.",
+      "keyPoints": [
+        "The Constitution of India came into force on 26 January 1950; originally contained 395 Articles, 22 Parts and 8 Schedules.",
+        "The Preamble declares India as Sovereign, Socialist, Secular, Democratic Republic; 'Socialist', 'Secular' and 'Integrity' were added by the 42nd Amendment Act, 1976.",
+        "Fundamental Rights are contained in Part III (Articles 12-35) and are enforceable under Article 32.",
+        "Right to Equality: Articles 14-18; abolition of untouchability under Article 17.",
+        "Right to Freedom: Articles 19-22; six freedoms currently guaranteed under Article 19(1).",
+        "Right against Exploitation: Articles 23-24; prohibition of child labour below 14 years in hazardous employment under Article 24.",
+        "Freedom of Religion: Articles 25-28; Cultural and Educational Rights: Articles 29-30.",
+        "Right to Constitutional Remedies under Article 32 is termed the 'heart and soul of the Constitution' by Dr. B. R. Ambedkar.",
+        "Directive Principles are contained in Part IV (Articles 36-51); they are non-justiciable but fundamental in governance under Article 37.",
+        "Fundamental Duties are listed in Article 51A under Part IVA, added by the 42nd Amendment Act, 1976."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Kesavananda Bharati v. State of Kerala (1973): Basic Structure Doctrine established.",
+        "Golaknath v. State of Punjab (1967): Parliament cannot curtail Fundamental Rights through amendment according to original ruling.",
+        "Minerva Mills v. Union of India (1980): Harmony between Fundamental Rights and DPSP emphasized.",
+        "Maneka Gandhi v. Union of India (1978): Expanded interpretation of Article 21.",
+        "44th Constitutional Amendment Act, 1978 removed Right to Property from Fundamental Rights and made it a legal right under Article 300A.",
+        "Article 39A introduced free legal aid through 42nd Amendment Act, 1976."
+      ],
+      "commonTraps": [
+        "Confusing Article 32 with Article 226; Article 32 is itself a Fundamental Right while Article 226 is a wider High Court power.",
+        "Assuming DPSP are enforceable in courts; they are non-justiciable.",
+        "Treating Right to Property as a Fundamental Right after 1978 amendment.",
+        "Confusing Fundamental Duties with DPSP; Duties are under Part IVA while DPSP are under Part IV."
+      ]
+    },
+    {
+      "topicId": "gs_pol_union_parliament",
+      "title": "President, Parliament, Bills & Constitutional Amendments (Art. 368)",
+      "titleHi": "राष्ट्रपति, संसद, विधेयक एवं संविधान संशोधन",
+      "summary": "The Union executive is headed constitutionally by the President, while real executive authority is exercised by the Council of Ministers headed by the Prime Minister. Parliament consists of the President, Lok Sabha and Rajya Sabha, and performs legislative, financial and constitutional functions. Different types of bills and amendment procedures under Article 368 are repeatedly tested in competitive examinations. Questions also focus on parliamentary privileges, money bills and veto powers.",
+      "keyPoints": [
+        "Articles 52-78 deal with the Union Executive including President, Vice-President, Prime Minister and Council of Ministers.",
+        "The President is elected by an electoral college consisting of elected MPs and elected MLAs of states and Union Territories of Delhi and Puducherry.",
+        "Article 74 mandates a Council of Ministers with the Prime Minister at the head to aid and advise the President.",
+        "Parliament consists of the President, Rajya Sabha and Lok Sabha under Article 79.",
+        "Money Bills are defined under Article 110 and can only be introduced in Lok Sabha with prior recommendation of the President.",
+        "Rajya Sabha is a permanent house; one-third members retire every two years and tenure is six years.",
+        "Constitutional Amendment procedure is provided under Article 368.",
+        "Three types of constitutional amendments exist: simple majority, special majority and special majority plus ratification by half of the states.",
+        "Joint sitting of Parliament under Article 108 is presided over by the Speaker of Lok Sabha.",
+        "The President has suspensive veto, absolute veto and pocket veto powers in certain situations."
+      ],
+      "formulasOrRules": [
+        "Special majority under Article 368 = majority of total membership of each House + two-thirds majority of members present and voting.",
+        "Constitutional amendments affecting federal provisions require ratification by at least one-half of the state legislatures."
+      ],
+      "landmarkFacts": [
+        "24th Constitutional Amendment Act, 1971 affirmed Parliament's power to amend Fundamental Rights.",
+        "42nd Constitutional Amendment Act, 1976 is called the 'Mini Constitution'.",
+        "61st Constitutional Amendment Act, 1988 reduced voting age from 21 to 18 years.",
+        "91st Constitutional Amendment Act, 2003 limited size of Council of Ministers to 15% of Lok Sabha or State Assembly strength.",
+        "Kihoto Hollohan v. Zachillhu (1992) upheld constitutional validity of Anti-Defection Law in Tenth Schedule.",
+        "Speaker certifies a Money Bill and the decision is generally considered final under Article 110."
+      ],
+      "commonTraps": [
+        "Confusing Money Bill with Financial Bill; all Money Bills are Financial Bills but not vice versa.",
+        "Assuming Rajya Sabha can reject a Money Bill; it can only recommend changes within 14 days.",
+        "Believing every constitutional amendment requires state ratification.",
+        "Confusing ordinance-making powers of President under Article 123 with legislative powers of Parliament."
+      ]
+    },
+    {
+      "topicId": "gs_pol_judiciary_federal",
+      "title": "Supreme Court, High Courts, Centre-State Relations & Schedules",
+      "titleHi": "न्यायपालिका, केंद्र-राज्य संबंध एवं अनुसूचियाँ",
+      "summary": "India follows an integrated judicial system with the Supreme Court at the apex and High Courts at the state level. Federal relations between the Union and states are governed through legislative, administrative and financial provisions. The Seventh Schedule distributes powers through Union, State and Concurrent Lists. Questions often combine Articles, emergency provisions, judicial review and constitutional schedules.",
+      "keyPoints": [
+        "The Supreme Court is established under Article 124 and is the highest constitutional court in India.",
+        "Judicial review is a basic feature of the Constitution and allows courts to examine constitutional validity of laws.",
+        "Articles 131-136 define original, appellate and special leave jurisdiction of the Supreme Court.",
+        "High Courts are governed under Articles 214-231.",
+        "Centre-State legislative relations are mainly covered under Articles 245-255.",
+        "Seventh Schedule contains Union List, State List and Concurrent List.",
+        "Residuary powers belong to the Union Parliament under Article 248.",
+        "Inter-State Council is provided under Article 263.",
+        "Emergency provisions are contained in Articles 352, 356 and 360.",
+        "The Constitution presently contains 12 Schedules."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "S. R. Bommai v. Union of India (1994): Judicial review of President's Rule under Article 356 established.",
+        "I. R. Coelho v. State of Tamil Nadu (2007): Ninth Schedule laws subject to Basic Structure review.",
+        "Kesavananda Bharati case (1973): Basic Structure Doctrine applied to constitutional amendments.",
+        "42nd Amendment transferred five subjects from State List to Concurrent List including education and forests.",
+        "73rd and 74th Amendments added Eleventh and Twelfth Schedules respectively.",
+        "Article 141 makes Supreme Court decisions binding on all courts within India."
+      ],
+      "commonTraps": [
+        "Confusing writ jurisdiction of Supreme Court and High Courts; High Courts have wider jurisdiction under Article 226.",
+        "Assuming residuary powers belong to states as in some federations; in India they belong to Parliament.",
+        "Confusing National Emergency under Article 352 with President's Rule under Article 356.",
+        "Incorrectly identifying schedules and their subjects, especially Sixth, Ninth, Tenth and Eleventh Schedules."
+      ]
+    },
+    {
+      "topicId": "gs_pol_local_bodies",
+      "title": "Panchayati Raj, Urban Local Bodies & Constitutional Commissions",
+      "titleHi": "पंचायती राज, नगरीय निकाय एवं संवैधानिक आयोग",
+      "summary": "Local self-government institutions were constitutionally strengthened through the 73rd and 74th Constitutional Amendment Acts. Panchayats and Municipalities function as democratic decentralized institutions with constitutional status, fixed tenure and reservation provisions. Constitutional commissions such as Election Commission, Finance Commission and UPSC ensure institutional accountability and constitutional governance. Questions commonly focus on amendments, constitutional articles and composition of commissions.",
+      "keyPoints": [
+        "73rd Constitutional Amendment Act, 1992 added Part IX and Eleventh Schedule relating to Panchayats.",
+        "74th Constitutional Amendment Act, 1992 added Part IXA and Twelfth Schedule relating to Municipalities.",
+        "Article 243B provides for constitution of Panchayats at village, intermediate and district levels.",
+        "Reservation for SCs, STs and at least one-third seats for women is provided in local bodies under Articles 243D and 243T.",
+        "State Election Commission conducts elections to Panchayats and Municipalities under Articles 243K and 243ZA.",
+        "State Finance Commission is constituted every five years under Article 243I.",
+        "Election Commission of India is a constitutional body under Article 324.",
+        "Finance Commission is constituted under Article 280 to recommend distribution of revenues between Union and states.",
+        "Union Public Service Commission is established under Articles 315-323.",
+        "Comptroller and Auditor General of India is provided under Article 148 and audits government accounts."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Balwant Rai Mehta Committee (1957) recommended democratic decentralization and three-tier Panchayati Raj.",
+        "Ashok Mehta Committee (1978) recommended two-tier Panchayati Raj structure.",
+        "73rd and 74th Amendments came into force in 1993.",
+        "Eleventh Schedule contains 29 subjects related to Panchayats.",
+        "Twelfth Schedule contains 18 subjects related to Municipalities.",
+        "The Finance Commission is constituted every five years by the President of India."
+      ],
+      "commonTraps": [
+        "Confusing State Election Commission with Election Commission of India; both are separate constitutional authorities.",
+        "Assuming all states must have three-tier Panchayati Raj; states with population below 20 lakh may not have intermediate level.",
+        "Confusing Eleventh Schedule subjects with Twelfth Schedule subjects.",
+        "Treating CAG as part of executive control instead of an independent constitutional authority."
+      ]
+    }
+  ]
+}

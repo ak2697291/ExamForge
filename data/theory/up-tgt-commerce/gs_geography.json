@@ -1,0 +1,149 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "gs_geography",
+  "subjectName": "Geography (India, World & Environment)",
+  "subjectNameHi": "भूगोल (भारत, विश्व एवं पर्यावरण)",
+  "overview": "UPESSC TGT Geography questions are concept-based and focus on Indian physical geography, agriculture, world geography, ecology, environmental conventions and map-oriented factual knowledge. The revised pattern emphasizes analytical MCQs, matching questions, climate-resource relationships, and current environmental developments linked with NCERT fundamentals. Questions frequently test river systems, soils, monsoon mechanism, biosphere reserves, atmospheric layers, standard meridians and industrial-resource distribution.",
+  "generatedAt": "2026-12-20T10:59:58.832Z",
+  "topics": [
+    {
+      "topicId": "gs_geo_physical_india",
+      "title": "Physiography, Drainage Systems & Climate of India",
+      "titleHi": "भारत का भौतिक स्वरूप, अपवाह तंत्र एवं जलवायु",
+      "summary": "India’s physiography is divided into the Himalayan Mountains, Northern Plains, Peninsular Plateau, Indian Desert, Coastal Plains and Islands. Drainage systems are mainly Himalayan and Peninsular, differing in origin, flow pattern and water availability. Indian climate is governed by monsoon circulation, pressure belts, jet streams, relief and oceanic influence. Monsoon variability strongly affects agriculture, economy and water resources.",
+      "keyPoints": [
+        "The Himalayas are divided into Himadri, Himachal and Shiwalik ranges from north to south.",
+        "The Northern Plains are formed mainly by the Indus, Ganga and Brahmaputra river systems through alluvial deposition.",
+        "Peninsular Plateau is composed largely of igneous and metamorphic rocks and is one of the oldest landmasses.",
+        "The Tropic of Cancer passes through 8 Indian states including Gujarat, Madhya Pradesh, West Bengal and Tripura.",
+        "The Indian Standard Time is based on 82°30′ East longitude passing near Mirzapur in Uttar Pradesh.",
+        "Himalayan rivers are perennial due to glacier and rainfall sources, whereas most Peninsular rivers are seasonal.",
+        "The Ganga is the longest river entirely within India, while the Godavari is the longest Peninsular river.",
+        "Southwest Monsoon arrives in Kerala generally around 1 June and retreats from northwestern India by September.",
+        "Orographic rainfall occurs on the windward side of the Western Ghats and Khasi Hills.",
+        "Western Disturbances cause winter rainfall in northwestern India and are important for rabi crops."
+      ],
+      "formulasOrRules": [
+        "Normal lapse rate in troposphere: approximately 6.5°C decrease per 1000 meters.",
+        "Indian Standard Time = GMT + 5 hours 30 minutes."
+      ],
+      "landmarkFacts": [
+        "Kanchenjunga is the highest peak of India at 8586 meters.",
+        "The Sundarbans delta is the world’s largest delta formed by Ganga-Brahmaputra-Meghna rivers.",
+        "Mawsynram in Meghalaya is regarded among the wettest places on Earth.",
+        "Narmada and Tapi flow westward through rift valleys into the Arabian Sea.",
+        "The Coromandel Coast receives maximum rainfall during the retreating monsoon season."
+      ],
+      "commonTraps": [
+        "Confusing the longest river of India with the longest river flowing entirely within India.",
+        "Assuming all Peninsular rivers flow eastward; Narmada and Tapi are exceptions.",
+        "Mixing weather with climate; climate refers to long-term atmospheric conditions.",
+        "Confusing southwest monsoon onset with retreating monsoon period."
+      ]
+    },
+    {
+      "topicId": "gs_geo_resources_agri",
+      "title": "Soils, Agriculture, Minerals & Industries of India",
+      "titleHi": "मृदा, कृषि, खनिज एवं उद्योग",
+      "summary": "India possesses diverse soils and agro-climatic regions supporting varied crops and industries. Agriculture depends heavily on monsoon rainfall, irrigation, soil fertility and technological inputs. Mineral distribution is uneven and forms the base for industrial development. Industrial location depends on raw materials, power, labor, transport and market accessibility.",
+      "keyPoints": [
+        "Alluvial soil is the most widespread and agriculturally productive soil in India.",
+        "Black soil or regur is ideal for cotton cultivation due to high moisture retention capacity.",
+        "Laterite soil develops under high temperature and heavy rainfall with intense leaching.",
+        "India is a leading producer of rice, wheat, sugarcane, cotton, tea and spices.",
+        "Green Revolution in India began in the mid-1960s with HYV seeds, irrigation and fertilizers.",
+        "Punjab, Haryana and western Uttar Pradesh were major beneficiaries of the Green Revolution.",
+        "Jharkhand, Odisha and Chhattisgarh are rich in iron ore and coal resources.",
+        "The Chota Nagpur Plateau is called the mineral heartland of India.",
+        "Iron and steel industries are concentrated near coal and iron ore belts.",
+        "Information technology industries are concentrated in Bengaluru, Hyderabad, Pune and Gurugram."
+      ],
+      "formulasOrRules": [
+        "Cropping intensity = (Gross cropped area / Net sown area) × 100",
+        "Density of population = Total population / Total area"
+      ],
+      "landmarkFacts": [
+        "The first successful cotton textile mill in India was established in Mumbai in 1854.",
+        "Bokaro, Bhilai, Durgapur and Rourkela are important integrated steel plants.",
+        "Operation Flood launched in 1970 transformed India into a major milk producer.",
+        "The National Food Security Mission was launched in 2007.",
+        "Khetri in Rajasthan is known for copper deposits."
+      ],
+      "commonTraps": [
+        "Confusing black soil with laterite soil in cotton cultivation questions.",
+        "Assuming all industries are market-oriented; many heavy industries are resource-oriented.",
+        "Mixing kharif and rabi crop seasons.",
+        "Confusing plantation agriculture with subsistence farming."
+      ]
+    },
+    {
+      "topicId": "gs_geo_world",
+      "title": "World Geography, Standard Meridians & Atmospheric Layers",
+      "titleHi": "विश्व भूगोल, मानक याम्योत्तर एवं वायुमंडल",
+      "summary": "World geography includes continents, oceans, important countries, climatic regions and global time calculation. Standard meridians are used for determining national time zones and international date adjustments. The atmosphere is structured into layers based on temperature variation and composition. Atmospheric processes regulate weather, climate and life on Earth.",
+      "keyPoints": [
+        "The Earth rotates from west to east and completes one rotation in approximately 24 hours.",
+        "There are 24 standard time zones, each generally covering 15 degrees of longitude.",
+        "The Prime Meridian passes through Greenwich in the United Kingdom at 0° longitude.",
+        "The International Date Line roughly follows 180° longitude with deviations to avoid land division.",
+        "Asia is the largest continent and Australia is the smallest continent.",
+        "The Pacific Ocean is the largest and deepest ocean on Earth.",
+        "Troposphere is the lowest atmospheric layer where most weather phenomena occur.",
+        "Stratosphere contains the ozone layer which absorbs harmful ultraviolet radiation.",
+        "Mesosphere is the coldest atmospheric layer where meteors usually burn.",
+        "Thermosphere contains ionized particles important for radio communication."
+      ],
+      "formulasOrRules": [
+        "1 degree longitude corresponds to 4 minutes of time difference.",
+        "Earth rotates 15 degrees longitude per hour."
+      ],
+      "landmarkFacts": [
+        "Mount Everest at 8848.86 meters is the highest peak in the world.",
+        "The Dead Sea is among the lowest exposed land elevations on Earth.",
+        "The Sahara is the largest hot desert in the world.",
+        "The ozone hole issue gained international attention through the Montreal Protocol of 1987.",
+        "The Tropic of Cancer, Equator and Tropic of Capricorn are major latitudinal references."
+      ],
+      "commonTraps": [
+        "Confusing latitude with longitude in time calculations.",
+        "Assuming the ozone layer lies in the troposphere instead of the stratosphere.",
+        "Confusing International Date Line with Prime Meridian.",
+        "Mixing climatic zones of continents due to map orientation errors."
+      ]
+    },
+    {
+      "topicId": "gs_geo_ecology",
+      "title": "Ecology, Biosphere Reserves, Biodiversity & Climate Conventions",
+      "titleHi": "पारिस्थितिकी, बायोस्फीयर रिजर्व एवं जैव विविधता",
+      "summary": "Ecology studies interactions among organisms and their environment. Biodiversity conservation is achieved through biosphere reserves, national parks, wildlife sanctuaries and international environmental agreements. Climate change and ecosystem degradation are major global concerns addressed through conventions and sustainable development policies. India plays an important role in biodiversity conservation and climate diplomacy.",
+      "keyPoints": [
+        "An ecosystem consists of biotic and abiotic components interacting through energy flow and nutrient cycling.",
+        "Food chains and food webs explain trophic relationships in ecosystems.",
+        "Biodiversity includes genetic diversity, species diversity and ecosystem diversity.",
+        "Biosphere reserves promote conservation along with sustainable use of resources.",
+        "Nilgiri Biosphere Reserve was India’s first biosphere reserve established in 1986.",
+        "The Kyoto Protocol was adopted in 1997 under the UNFCCC framework.",
+        "The Paris Agreement was adopted in 2015 to limit global temperature rise.",
+        "Ramsar Convention focuses on conservation and wise use of wetlands.",
+        "Project Tiger was launched in India in 1973 for tiger conservation.",
+        "Deforestation, pollution, invasive species and climate change are major causes of biodiversity loss."
+      ],
+      "formulasOrRules": [
+        "10% law of energy transfer: approximately 10% of energy passes from one trophic level to the next."
+      ],
+      "landmarkFacts": [
+        "The Convention on Biological Diversity was signed at the Rio Earth Summit in 1992.",
+        "UNFCCC was opened for signature in 1992.",
+        "India enacted the Biological Diversity Act in 2002.",
+        "Sundarbans, Nanda Devi and Gulf of Mannar are important biosphere reserves.",
+        "COP meetings are annual climate conferences under the UNFCCC."
+      ],
+      "commonTraps": [
+        "Confusing national parks with biosphere reserves and wildlife sanctuaries.",
+        "Assuming all greenhouse gases are equally potent and equally abundant.",
+        "Mixing Kyoto Protocol targets with Paris Agreement commitments.",
+        "Confusing food chain direction with energy flow direction."
+      ]
+    }
+  ]
+}

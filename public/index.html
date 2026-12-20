@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamForge — UP TGT Commerce AI Paper Generator & Analytics</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Navigation Bar (hidden during focused print) -->
+    <header class="topbar no-print" id="mainHeader">
+      <div class="brand" onclick="App.navigate('dashboard')">
+        <div class="brand-logo">EF</div>
+        <div>
+          <div class="brand-title">ExamForge</div>
+          <div class="brand-sub" id="activeExamSubtitle">UP TGT Commerce • UPESSC 2026</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="mainNav">
+        <button class="nav-btn active" data-view="dashboard" onclick="App.navigate('dashboard')">Overview</button>
+        <button class="nav-btn" data-view="studio" onclick="App.navigate('studio')">Generate Paper</button>
+        <button class="nav-btn" data-view="theory" onclick="App.navigate('theory')">Theory & Formulas</button>
+        <button class="nav-btn" data-view="bank" onclick="App.navigate('bank')">Question Bank</button>
+        <button class="nav-btn" data-view="analytics" onclick="App.navigate('analytics')" id="navAnalyticsBtn">Test Analysis</button>
+      </nav>
+
+      <div class="topbar-right">
+        <select id="examSwitcher" class="exam-select" onchange="App.switchExam(this.value)" title="Extensible Exam Registry"></select>
+        <span class="ai-pill" id="aiStatusPill" title="Azure OpenAI GPT-5 Status">AI: Checking...</span>
+      </div>
+    </header>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container no-print"></div>
+
+    <!-- Main Dynamic View Container -->
+    <main id="viewContainer" class="main-container"></main>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

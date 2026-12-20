@@ -1,0 +1,95 @@
+{
+  "id": "up-pgt-commerce",
+  "name": "UP PGT Commerce (Extensible Template)",
+  "nameHi": "यूपी पीजीटी वाणिज्य (विस्तार टेम्पलेट)",
+  "conductingBody": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+  "subjectCode": "07",
+  "advtReference": "UPESSC 2026 Revised Pattern Template",
+  "languages": ["en", "hi"],
+  "defaultLanguage": "bilingual",
+  "examPattern": {
+    "totalQuestions": 120,
+    "durationMinutes": 120,
+    "marksCorrect": 3,
+    "marksIncorrect": -1,
+    "marksUnattempted": 0,
+    "maxMarks": 360,
+    "passingBenchmarkPct": 65,
+    "selectionBenchmarkPct": 78
+  },
+  "difficultyDistribution": {
+    "easy": 0.15,
+    "medium": 0.45,
+    "hard": 0.40
+  },
+  "questionTypeDistribution": {
+    "conceptual": 0.30,
+    "multi_statement": 0.30,
+    "numerical_case": 0.25,
+    "match_classification": 0.15
+  },
+  "sections": [
+    {
+      "id": "part_1_gs",
+      "name": "Part I: General Studies & GK",
+      "nameHi": "भाग I: सामान्य अध्ययन",
+      "questionCount": 30,
+      "marks": 90,
+      "subjects": [
+        {
+          "id": "pgt_gs_core",
+          "name": "General Studies Core",
+          "nameHi": "सामान्य अध्ययन",
+          "questionCount": 30,
+          "targetBankSize": 300,
+          "topics": [
+            { "id": "pgt_gs_all", "name": "History, Polity, Geography, Economy, Science, ICT, UP GK & Current Affairs", "nameHi": "इतिहास, राजव्यवस्था, भूगोल, अर्थव्यवस्था, विज्ञान एवं समसामयिकी", "quota": 30 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part_2_pgt_commerce",
+      "name": "Part II: PGT Commerce (Advanced)",
+      "nameHi": "भाग II: पीजीटी वाणिज्य (उच्च स्तरीय)",
+      "questionCount": 90,
+      "marks": 270,
+      "subjects": [
+        {
+          "id": "pgt_accounting_cost",
+          "name": "Financial, Corporate, Cost & Management Accounting",
+          "nameHi": "वित्तीय, निगमित, लागत एवं प्रबंधकीय लेखांकन",
+          "questionCount": 35,
+          "targetBankSize": 500,
+          "topics": [
+            { "id": "pgt_fin_corp_acc", "name": "Advanced Corporate Accounting, Ratios, Cash Flow & Ind AS", "nameHi": "उच्च निगमित लेखांकन एवं अनुपात विश्लेषण", "quota": 18 },
+            { "id": "pgt_cost_mgmt_acc", "name": "Cost Sheet, Differential Piece Rate, Marginal & Standard Costing", "nameHi": "लागत लेखांकन एवं प्रबंधकीय लेखांकन", "quota": 17 }
+          ]
+        },
+        {
+          "id": "pgt_taxation_law",
+          "name": "Income Tax Act (1961 & 2025), GST & Business Law",
+          "nameHi": "आयकर अधिनियम, जीएसटी एवं व्यापारिक सन्नियम",
+          "questionCount": 20,
+          "targetBankSize": 300,
+          "topics": [
+            { "id": "pgt_income_tax", "name": "Residential Status, Heads of Income, Deductions & Tax Planning", "nameHi": "निवासी स्थिति, आय के शीर्ष एवं कर नियोजन", "quota": 12 },
+            { "id": "pgt_gst_law", "name": "GST Framework, Contract Act, Sale of Goods & Companies Act", "nameHi": "जीएसटी एवं व्यापारिक सन्नियम", "quota": 8 }
+          ]
+        },
+        {
+          "id": "pgt_bom_econ_stat",
+          "name": "Management, Business Economics, Banking & Quantitative Statistics",
+          "nameHi": "प्रबंध, अर्थशास्त्र, बैंकिंग एवं सांख्यिकी",
+          "questionCount": 35,
+          "targetBankSize": 500,
+          "topics": [
+            { "id": "pgt_mgmt_finance", "name": "Business Management, Financial Management & Marketing", "nameHi": "व्यावसायिक एवं वित्तीय प्रबंध", "quota": 15 },
+            { "id": "pgt_econ_banking", "name": "Advanced Micro/Macro Economics, Money & Banking", "nameHi": "अर्थशास्त्र एवं बैंकिंग", "quota": 10 },
+            { "id": "pgt_stats_audit", "name": "Quantitative Statistics, Business Barometers & Auditing", "nameHi": "सांख्यिकी एवं अंकेक्षण", "quota": 10 }
+          ]
+        }
+      ]
+    }
+  ]
+}

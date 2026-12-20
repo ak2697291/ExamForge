@@ -1,0 +1,143 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "gs_current_affairs",
+  "subjectName": "Current Affairs (National & International)",
+  "subjectNameHi": "समसामयिकी (राष्ट्रीय एवं अंतर्राष्ट्रीय)",
+  "overview": "UPESSC UP TGT/PGT revised pattern increasingly tests current affairs through analytical MCQs linking recent events with constitutional bodies, economic developments, science initiatives, sports, awards and international institutions. Questions are commonly asked on recent Acts, reports, rankings, summits, government schemes, major appointments, Uttar Pradesh developments and India’s role in global diplomacy during 2025–2026.",
+  "generatedAt": "2026-12-20T11:00:22.040Z",
+  "topics": [
+    {
+      "topicId": "gs_ca_national_polity",
+      "title": "National Events, New Laws, Summits & Commissions (2025–2026)",
+      "titleHi": "राष्ट्रीय घटनाक्रम, नए अधिनियम एवं सम्मेलन (2025–2026)",
+      "summary": "This area covers major constitutional, legislative and administrative developments in India during 2025–2026. UPESSC frequently asks questions on Parliament sessions, constitutional bodies, commissions, major government initiatives, G20 follow-up meetings, state policies and important appointments. Focus is placed on the relationship between institutions, constitutional provisions and recent governance reforms.",
+      "keyPoints": [
+        "Article 79 of the Constitution establishes Parliament consisting of the President, Lok Sabha and Rajya Sabha.",
+        "Finance Commission is constituted under Article 280 of the Constitution of India.",
+        "NITI Aayog replaced the Planning Commission on 1 January 2015 and functions as a policy think tank.",
+        "The Election Commission of India is a constitutional body under Article 324.",
+        "Digital Personal Data Protection Act, 2023 regulates processing of digital personal data in India.",
+        "The Bharatiya Nyaya Sanhita, Bharatiya Nagarik Suraksha Sanhita and Bharatiya Sakshya Adhiniyam replaced the IPC, CrPC and Indian Evidence Act respectively from 2024 implementation phase onward.",
+        "Goods and Services Tax (GST) is governed through Article 279A and the GST Council.",
+        "The Comptroller and Auditor General (CAG) is established under Article 148.",
+        "India continued emphasis on semiconductor manufacturing, digital public infrastructure and green energy transition during 2025–2026 policy discussions.",
+        "Major national summits commonly tested include G20, SCO, BRICS and Vibrant Gujarat-type investment summits."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "42nd Constitutional Amendment Act, 1976 is known as the Mini Constitution.",
+        "101st Constitutional Amendment Act, 2016 introduced GST.",
+        "73rd and 74th Constitutional Amendments strengthened Panchayati Raj and Urban Local Bodies.",
+        "Right to Information Act was enacted in 2005.",
+        "National Human Rights Commission was established under the Protection of Human Rights Act, 1993."
+      ],
+      "commonTraps": [
+        "Confusing constitutional bodies with statutory bodies such as NITI Aayog or NHRC.",
+        "Mixing Articles related to Finance Commission, Election Commission and GST Council.",
+        "Assuming all new criminal law reforms were constitutional amendments instead of parliamentary statutes.",
+        "Confusing Rajya Sabha special powers with ordinary legislative powers."
+      ]
+    },
+    {
+      "topicId": "gs_ca_international",
+      "title": "International Organizations, Global Indices & Diplomacy (2025–2026)",
+      "titleHi": "अंतर्राष्ट्रीय संगठन, वैश्विक सूचकांक एवं कूटनीति",
+      "summary": "This section focuses on international institutions, global rankings, multilateral diplomacy and India’s strategic relations. Questions are generally framed around headquarters, reports, indices, memberships, summits and geopolitical groupings. Candidates should connect current developments with the functions of organizations and India’s foreign policy priorities.",
+      "keyPoints": [
+        "United Nations headquarters is located in New York, USA.",
+        "World Bank headquarters is in Washington, D.C., while IMF headquarters is also in Washington, D.C.",
+        "World Trade Organization headquarters is in Geneva, Switzerland.",
+        "BRICS originally included Brazil, Russia, India, China and South Africa; expansion developments became important in recent years.",
+        "G20 is a major forum of advanced and emerging economies; India hosted the G20 Summit in 2023.",
+        "Human Development Index (HDI) is published by UNDP.",
+        "Global Hunger Index is released by Concern Worldwide and Welthungerhilfe.",
+        "World Happiness Report is published under the UN Sustainable Development Solutions Network.",
+        "NATO is a military alliance formed in 1949 with headquarters in Brussels, Belgium.",
+        "International Solar Alliance was launched jointly by India and France in 2015."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "United Nations was established in 1945 after World War II.",
+        "Bretton Woods institutions include the IMF and World Bank established in 1944.",
+        "Paris Climate Agreement was adopted in 2015 under UNFCCC.",
+        "India became a founding member of the International Solar Alliance.",
+        "Shanghai Cooperation Organisation focuses on regional security and cooperation."
+      ],
+      "commonTraps": [
+        "Confusing reports issued by UNDP, World Bank and IMF.",
+        "Mixing headquarters of WTO, WHO and UN agencies.",
+        "Assuming G7 and G20 have the same membership structure.",
+        "Confusing NATO with UN peacekeeping mechanisms."
+      ]
+    },
+    {
+      "topicId": "gs_ca_awards_sports",
+      "title": "Nobel Prizes, National Awards, Books & Major Sports Events",
+      "titleHi": "नोबेल पुरस्कार, राष्ट्रीय सम्मान एवं प्रमुख खेल आयोजन",
+      "summary": "Questions from this area test awareness of prestigious awards, literary works, national honours and international sports competitions. UPESSC often asks factual combinations involving award categories, authors, venues, winners and governing organizations. Candidates should focus on recurring events, major Indian achievers and recent championship hosts.",
+      "keyPoints": [
+        "Nobel Prizes are awarded in Physics, Chemistry, Physiology or Medicine, Literature, Peace and Economic Sciences.",
+        "The Nobel Peace Prize is awarded in Oslo, Norway, while other Nobel awards are awarded in Stockholm, Sweden.",
+        "Bharat Ratna is India’s highest civilian award.",
+        "Dadasaheb Phalke Award is India’s highest award in cinema.",
+        "Jnanpith Award is a prestigious literary honour in India.",
+        "Major international sports events include the Olympic Games, FIFA World Cup, ICC Cricket World Cup and Asian Games.",
+        "The International Olympic Committee headquarters is located in Lausanne, Switzerland.",
+        "The Board of Control for Cricket in India (BCCI) governs cricket administration in India.",
+        "Chess gained major attention with Indian grandmasters performing strongly in international tournaments during 2025–2026.",
+        "Books and authors are frequently asked in matching-type MCQs in UPESSC examinations."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "The Nobel Prize was instituted through the will of Alfred Nobel.",
+        "Major Dhyan Chand Khel Ratna Award is India’s highest sporting honour.",
+        "Arjuna Awards recognize outstanding performance in sports.",
+        "The first modern Olympic Games were held in Athens in 1896.",
+        "ICC headquarters is located in Dubai, UAE."
+      ],
+      "commonTraps": [
+        "Confusing Nobel Prize venue between Oslo and Stockholm.",
+        "Mixing civilian awards with gallantry awards.",
+        "Confusing sports governing bodies and tournament organizers.",
+        "Incorrectly matching authors with recently published books."
+      ]
+    },
+    {
+      "topicId": "gs_ca_sci_economy",
+      "title": "Science/Tech Milestones, Economic Updates & UP Current Developments",
+      "titleHi": "विज्ञान-प्रौद्योगिकी, आर्थिक समाचार एवं उ.प्र. समसामयिकी",
+      "summary": "This unit includes major scientific achievements, economic indicators, digital initiatives and Uttar Pradesh specific developments. Questions are commonly asked from space missions, AI, biotechnology, inflation, GDP trends, budgets, infrastructure and state government schemes. Integration of economic concepts with recent policy announcements is a major feature of the revised pattern.",
+      "keyPoints": [
+        "Reserve Bank of India regulates monetary policy through the Monetary Policy Committee.",
+        "Repo rate is the rate at which RBI lends short-term funds to commercial banks.",
+        "GDP measures the total value of final goods and services produced within a country.",
+        "Consumer Price Index (CPI) is widely used for measuring retail inflation in India.",
+        "ISRO continues to be central to India’s space missions including satellite launches and lunar exploration programmes.",
+        "Digital India, Startup India and Make in India remain major government initiatives.",
+        "Uttar Pradesh is India’s most populous state and Lucknow is the capital city.",
+        "Noida and Greater Noida emerged as important electronics and semiconductor investment destinations.",
+        "The UP Global Investors Summit and infrastructure corridor projects are important for state economy questions.",
+        "Renewable energy, green hydrogen and artificial intelligence remained important policy themes during 2025–2026."
+      ],
+      "formulasOrRules": [
+        "GDP = Consumption + Investment + Government Expenditure + (Exports − Imports)",
+        "Inflation Rate = ((Current CPI − Previous CPI) / Previous CPI) × 100",
+        "Fiscal Deficit = Total Expenditure − Total Receipts excluding Borrowings",
+        "Repo Rate increase generally reduces liquidity and controls inflation"
+      ],
+      "landmarkFacts": [
+        "RBI was established in 1935 and nationalized in 1949.",
+        "NITI Aayog publishes several development and innovation related reports.",
+        "Chandrayaan-3 achieved successful soft landing near the lunar south pole in 2023.",
+        "GST was implemented in India from 1 July 2017.",
+        "Uttar Pradesh has major expressway projects including Purvanchal and Bundelkhand Expressways."
+      ],
+      "commonTraps": [
+        "Confusing repo rate with reverse repo rate.",
+        "Treating GDP growth and inflation as identical indicators.",
+        "Mixing fiscal deficit with revenue deficit.",
+        "Confusing central schemes with Uttar Pradesh state schemes."
+      ]
+    }
+  ]
+}

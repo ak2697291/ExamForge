@@ -1,0 +1,276 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "com_economics",
+  "subjectName": "Unit 3: Business Economics",
+  "subjectNameHi": "इकाई 3: व्यावसायिक अर्थशास्त्र",
+  "overview": "UPESSC UP TGT Commerce Unit 3 tests conceptual clarity of microeconomic theory, market behavior, production and distribution with analytical MCQs and statement-based questions. The revised pattern emphasizes graphical interpretation, elasticity calculations, market equilibrium conditions, and comparison of classical and modern theories. Questions are frequently framed around assumptions, exceptions, formulas, economists and real-life business applications.",
+  "generatedAt": "2026-12-20T11:00:36.258Z",
+  "topics": [
+    {
+      "topicId": "eco_scope_utility",
+      "title": "Business Economics Scope, Cardinal & Ordinal Utility, Indifference Curves & Consumer Surplus",
+      "titleHi": "अर्थशास्त्र का क्षेत्र, उपयोगिता विश्लेषण, उदासीनता वक्र एवं उपभोक्ता की बचत",
+      "summary": "Business economics applies economic theory to managerial decision-making under conditions of scarcity and uncertainty. Utility analysis explains consumer behavior through cardinal and ordinal approaches developed respectively by Marshall and Hicks-Allen. Indifference curve analysis studies consumer equilibrium through preferences, budget line and marginal rate of substitution. Consumer surplus measures excess satisfaction obtained over actual price paid.",
+      "keyPoints": [
+        "Business economics is also called managerial economics and combines microeconomics with business decision-making.",
+        "Cardinal utility approach assumes utility is measurable in monetary units; associated mainly with Alfred Marshall.",
+        "Ordinal utility approach assumes utility is rankable, not measurable; developed by J.R. Hicks and R.G.D. Allen.",
+        "Law of diminishing marginal utility states that MU declines as additional units are consumed continuously.",
+        "Consumer equilibrium in cardinal analysis occurs where MUx/Px = MUy/Py.",
+        "Indifference curve shows combinations of two goods yielding equal satisfaction to the consumer.",
+        "Indifference curves are downward sloping, convex to origin and cannot intersect.",
+        "Marginal Rate of Substitution (MRS) diminishes along an indifference curve.",
+        "Consumer equilibrium in ordinal analysis occurs where MRSxy = Px/Py and budget line is tangent to IC.",
+        "Consumer surplus = Total Utility − Total Expenditure; concept popularized by Alfred Marshall."
+      ],
+      "formulasOrRules": [
+        "MU = Change in TU / Change in Quantity",
+        "Consumer equilibrium (cardinal): MUx/Px = MUy/Py",
+        "MRSxy = ΔY/ΔX",
+        "Consumer surplus = Total Utility − (Price × Quantity)",
+        "Budget line equation: PxX + PyY = M"
+      ],
+      "landmarkFacts": [
+        "Alfred Marshall developed cardinal utility and consumer surplus concepts.",
+        "J.R. Hicks and R.G.D. Allen developed indifference curve analysis in the 1930s.",
+        "Giffen goods are exceptions to the law of demand.",
+        "Sir John Hicks later introduced revealed preference theory.",
+        "Consumer surplus has applications in taxation and welfare economics."
+      ],
+      "commonTraps": [
+        "Marginal utility becoming zero does not mean total utility becomes zero.",
+        "Indifference curves never intersect because it violates transitivity.",
+        "Consumer surplus is not equal to total utility.",
+        "Cardinal utility assumes measurability of utility, ordinal utility does not."
+      ]
+    },
+    {
+      "topicId": "eco_demand_elasticity",
+      "title": "Law of Demand, Demand Determinants & Elasticity (Price, Income, Cross)",
+      "titleHi": "माँग का नियम एवं माँग की लोच (मूल्य, आय एवं आड़ी लोच)",
+      "summary": "Demand analysis explains the relationship between quantity demanded and determinants such as price, income and tastes. The law of demand states that quantity demanded varies inversely with price under ceteris paribus conditions. Elasticity measures responsiveness of demand to changes in price, income or related goods. These concepts are crucial for pricing, taxation and revenue decisions.",
+      "keyPoints": [
+        "Law of demand shows inverse relation between price and quantity demanded.",
+        "Ceteris paribus means other factors remain constant.",
+        "Determinants of demand include income, tastes, expectations, prices of related goods and population.",
+        "Price elasticity of demand measures responsiveness of demand to price changes.",
+        "Elastic demand is greater than one; inelastic demand is less than one.",
+        "Income elasticity is positive for normal goods and negative for inferior goods.",
+        "Cross elasticity is positive for substitutes and negative for complementary goods.",
+        "Perfectly inelastic demand curve is vertical; perfectly elastic demand curve is horizontal.",
+        "Total expenditure method, proportionate method and geometric method are used to measure elasticity.",
+        "Demand curve shifts due to non-price factors, whereas movement along the curve occurs due to price changes."
+      ],
+      "formulasOrRules": [
+        "Price Elasticity (Ep) = Percentage change in Quantity Demanded / Percentage change in Price",
+        "Income Elasticity (Ey) = Percentage change in Demand / Percentage change in Income",
+        "Cross Elasticity (Ec) = Percentage change in Demand for X / Percentage change in Price of Y",
+        "Total Revenue = Price × Quantity",
+        "Point elasticity formula: Ep = (ΔQ/ΔP) × (P/Q)"
+      ],
+      "landmarkFacts": [
+        "Alfred Marshall extensively developed elasticity analysis.",
+        "Giffen goods and Veblen goods are major exceptions to the law of demand.",
+        "Cross elasticity helps classify substitute and complementary goods.",
+        "Price elasticity influences incidence of taxation.",
+        "Demand forecasting is a key application in managerial economics."
+      ],
+      "commonTraps": [
+        "Price increase causing higher demand in Giffen goods is an exception, not the rule.",
+        "Movement along demand curve and shift of demand curve are different concepts.",
+        "Negative sign in price elasticity is usually ignored for interpretation.",
+        "Cross elasticity of complementary goods is negative, not positive."
+      ]
+    },
+    {
+      "topicId": "eco_production",
+      "title": "Production Function, Law of Variable Proportions, Returns to Scale & Isoquants",
+      "titleHi": "उत्पादन फलन, परिवर्तनशील अनुपात का नियम एवं पैमाने के प्रतिफल",
+      "summary": "Production theory studies the relationship between inputs and output. The law of variable proportions explains output behavior in the short run when one factor is variable. Returns to scale explain output changes in the long run when all factors vary simultaneously. Isoquant analysis studies combinations of factors producing equal output.",
+      "keyPoints": [
+        "Production function expresses technological relationship between inputs and output.",
+        "Short run has at least one fixed factor; long run has all variable factors.",
+        "Total Product, Average Product and Marginal Product are key production measures.",
+        "Law of variable proportions has three stages: increasing returns, diminishing returns and negative returns.",
+        "Rational producer generally operates in Stage II where MP is positive but declining.",
+        "Returns to scale may be increasing, constant or decreasing.",
+        "Isoquant curve represents equal output combinations of labor and capital.",
+        "Isoquants are downward sloping and convex to origin.",
+        "Marginal Rate of Technical Substitution (MRTS) diminishes along an isoquant.",
+        "Iso-cost line represents different combinations of inputs with same total cost."
+      ],
+      "formulasOrRules": [
+        "AP = TP / Units of Variable Factor",
+        "MP = Change in TP / Change in Variable Factor",
+        "Production function: Q = f(L,K)",
+        "MRTS = ΔK/ΔL",
+        "Producer equilibrium: MRTS = PL/PK"
+      ],
+      "landmarkFacts": [
+        "Law of variable proportions is a short-run law.",
+        "Returns to scale is a long-run concept.",
+        "Cobb-Douglas production function was developed by Charles Cobb and Paul Douglas in 1928.",
+        "Stage II of production is called the economic stage.",
+        "Isoquant analysis was developed in modern production theory."
+      ],
+      "commonTraps": [
+        "Law of variable proportions and returns to scale are not identical concepts.",
+        "Marginal product can become negative in Stage III.",
+        "Isoquants cannot intersect for the same reason as indifference curves.",
+        "Increasing returns to scale means output rises more than proportionately to inputs."
+      ]
+    },
+    {
+      "topicId": "eco_cost_revenue",
+      "title": "Cost Curves (Short-run & Long-run), Economies of Scale & Revenue Curves",
+      "titleHi": "लागत एवं आगम वक्र (अल्पकालीन एवं दीर्घकालीन)",
+      "summary": "Cost and revenue analysis is central to firm behavior and profit maximization. Short-run costs include fixed and variable components, while long-run costs assume all factors are variable. Revenue concepts help determine equilibrium output under different market structures. Economies of scale explain cost advantages from expansion.",
+      "keyPoints": [
+        "Short-run costs include Total Fixed Cost, Total Variable Cost and Total Cost.",
+        "Average Fixed Cost continuously declines with increase in output.",
+        "Marginal Cost intersects AVC and AC at their minimum points.",
+        "Long-run average cost curve is generally U-shaped due to economies and diseconomies of scale.",
+        "Internal economies arise within the firm; external economies arise outside the firm but within industry.",
+        "Total Revenue, Average Revenue and Marginal Revenue are major revenue concepts.",
+        "Under perfect competition, AR = MR = Price.",
+        "Under monopoly, MR falls faster than AR.",
+        "Profit maximization occurs where MR = MC.",
+        "Break-even point occurs where Total Revenue equals Total Cost."
+      ],
+      "formulasOrRules": [
+        "TC = TFC + TVC",
+        "AC = TC/Q",
+        "AVC = TVC/Q",
+        "MC = Change in TC / Change in Output",
+        "TR = Price × Quantity",
+        "AR = TR/Q",
+        "MR = Change in TR / Change in Output",
+        "Profit = TR − TC"
+      ],
+      "landmarkFacts": [
+        "LAC curve is also called planning curve.",
+        "Economies of scale may be technical, managerial, financial or marketing economies.",
+        "Marginal cost curve is derived from total cost curve.",
+        "Perfect competition firm faces perfectly elastic demand curve.",
+        "Break-even analysis is widely used in managerial decision-making."
+      ],
+      "commonTraps": [
+        "Average fixed cost never becomes zero though it continuously declines.",
+        "Under perfect competition MR equals AR, but under monopoly they differ.",
+        "Marginal cost cuts average cost at its minimum point only.",
+        "Long-run has no fixed costs."
+      ]
+    },
+    {
+      "topicId": "eco_markets_pricing",
+      "title": "Market Structures & Pricing: Perfect Competition, Monopoly, Monopolistic & Oligopoly",
+      "titleHi": "बाजार के स्वरूप एवं मूल्य निर्धारण (पूर्ण प्रतियोगिता, एकाधिकार, अल्पाधिकार)",
+      "summary": "Market structure analysis studies price and output determination under varying competitive conditions. Perfect competition has many firms and homogeneous products, while monopoly has a single seller with entry barriers. Monopolistic competition involves product differentiation, and oligopoly is characterized by interdependence among few firms. Pricing policies differ across market structures.",
+      "keyPoints": [
+        "Perfect competition features many buyers and sellers with free entry and homogeneous products.",
+        "In perfect competition, firm is a price taker.",
+        "Monopoly exists when a single seller controls supply without close substitutes.",
+        "Price discrimination is possible under monopoly if markets can be separated.",
+        "Monopolistic competition was developed by Edward Chamberlin.",
+        "Product differentiation is the key feature of monopolistic competition.",
+        "Oligopoly has few firms with mutual interdependence.",
+        "Kinked demand curve theory in oligopoly is associated with Paul Sweezy.",
+        "Under perfect competition in long run, firms earn only normal profits.",
+        "Dumping refers to selling goods abroad at lower prices than domestic market."
+      ],
+      "formulasOrRules": [
+        "Profit maximization rule: MR = MC",
+        "Under perfect competition: AR = MR = Price",
+        "Degree of monopoly power (Lerner Index) = (P − MC)/P",
+        "Price discrimination requires different elasticities in separate markets"
+      ],
+      "landmarkFacts": [
+        "Edward Chamberlin developed monopolistic competition theory in 1933.",
+        "Joan Robinson contributed to imperfect competition theory.",
+        "Paul Sweezy proposed kinked demand curve model.",
+        "Monopoly may arise due to patents, legal restrictions or control over raw materials.",
+        "Perfect competition is largely a theoretical benchmark."
+      ],
+      "commonTraps": [
+        "A monopolist is a price maker but not completely free from demand conditions.",
+        "Oligopoly does not necessarily imply collusion.",
+        "Product differentiation is absent in perfect competition.",
+        "Price discrimination requires market separation and different elasticities."
+      ]
+    },
+    {
+      "topicId": "eco_distribution",
+      "title": "Factor Pricing & Distribution Theories (Rent, Wages, Interest, Profit)",
+      "titleHi": "वितरण के सिद्धांत (लगान, मजदूरी, ब्याज एवं लाभ)",
+      "summary": "Distribution theory explains determination of rewards to factors of production. Classical and modern economists proposed different theories for rent, wages, interest and profit. Factor pricing is generally determined by demand and supply of factors and their productivity. These concepts are frequently tested through economist-based matching questions.",
+      "keyPoints": [
+        "Rent is payment for use of land and other natural resources.",
+        "Ricardo's theory of rent is based on differential fertility of land.",
+        "Quasi-rent concept was introduced by Alfred Marshall.",
+        "Wages may be nominal or real.",
+        "Marginal productivity theory states factors are paid according to marginal productivity.",
+        "Subsistence wage theory is associated with David Ricardo.",
+        "Interest is payment for use of capital.",
+        "Liquidity preference theory of interest was given by J.M. Keynes.",
+        "Profit is reward for risk-bearing and uncertainty.",
+        "Knight distinguished measurable risk from unmeasurable uncertainty."
+      ],
+      "formulasOrRules": [
+        "Economic Rent = Actual Earnings − Transfer Earnings",
+        "Real Wage = Nominal Wage / Price Index × 100",
+        "Marginal Revenue Product (MRP) = Marginal Physical Product × Marginal Revenue"
+      ],
+      "landmarkFacts": [
+        "David Ricardo developed differential rent theory.",
+        "Alfred Marshall introduced quasi-rent concept.",
+        "J.B. Clark supported marginal productivity theory.",
+        "J.M. Keynes proposed liquidity preference theory in 1936.",
+        "Frank H. Knight associated profit with uncertainty-bearing."
+      ],
+      "commonTraps": [
+        "Rent is not limited only to land in modern economics.",
+        "Nominal wages and real wages are different concepts.",
+        "Interest is payment for capital, not entrepreneurship.",
+        "Profit differs from wages because entrepreneur bears uncertainty."
+      ]
+    },
+    {
+      "topicId": "eco_population_cycles",
+      "title": "Population Theories (Malthus, Optimum), Trade Cycles & National Income Concepts",
+      "titleHi": "जनसंख्या सिद्धांत, व्यापार चक्र एवं राष्ट्रीय आय",
+      "summary": "Population theories examine relation between population growth and economic resources. Trade cycle theory studies fluctuations in economic activity including boom and depression phases. National income accounting measures aggregate income and output of an economy. These areas are important for conceptual and numerical questions in competitive examinations.",
+      "keyPoints": [
+        "Malthusian theory states population grows geometrically while food supply grows arithmetically.",
+        "Preventive and positive checks control population in Malthusian theory.",
+        "Optimum population theory is associated with Edwin Cannan.",
+        "Trade cycle phases include prosperity, recession, depression and recovery.",
+        "Boom phase is characterized by high investment and employment.",
+        "National income can be measured by product, income and expenditure methods.",
+        "GDP measures domestic production within national boundaries.",
+        "GNP includes net factor income from abroad.",
+        "Personal income differs from disposable income.",
+        "Per capita income = National income divided by population."
+      ],
+      "formulasOrRules": [
+        "National Income = NNP at Factor Cost",
+        "GDP = Consumption + Investment + Government Expenditure + (Exports − Imports)",
+        "Per Capita Income = National Income / Population",
+        "Disposable Income = Personal Income − Direct Taxes",
+        "GNP = GDP + Net Factor Income from Abroad"
+      ],
+      "landmarkFacts": [
+        "Thomas Robert Malthus published Essay on the Principle of Population in 1798.",
+        "Edwin Cannan developed optimum population theory.",
+        "Simon Kuznets made major contributions to national income accounting.",
+        "In India, CSO and NSO are associated with national income estimation.",
+        "Keynesian economics emphasized trade cycle fluctuations and aggregate demand."
+      ],
+      "commonTraps": [
+        "GDP and GNP are not identical concepts.",
+        "National income at market price differs from factor cost.",
+        "Malthusian theory assumes diminishing returns in agriculture.",
+        "Personal income is not equal to disposable income because taxes are deducted."
+      ]
+    }
+  ]
+}

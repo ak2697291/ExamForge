@@ -1,0 +1,175 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "gs_history",
+  "subjectName": "Indian History & National Movement",
+  "subjectNameHi": "भारतीय इतिहास एवं राष्ट्रीय आंदोलन",
+  "overview": "UPESSC 2026 revised pattern tests Indian History through chronology-based MCQs, source-based questions, dynasty administration, cultural developments, reform movements, and nationalist phases. Questions frequently focus on founder-ruler matching, inscriptions, constitutional developments, Congress sessions, Acts, and chronological sequencing. Analytical MCQs with close factual options are common, especially from ancient inscriptions, Mughal administration, reform societies, and Gandhian movements.",
+  "generatedAt": "2026-12-20T11:00:00.438Z",
+  "topics": [
+    {
+      "topicId": "gs_hist_indus_vedic",
+      "title": "Indus Valley, Vedic & Ancient Inscriptions",
+      "titleHi": "सिंधु घाटी, वैदिक काल एवं प्राचीन अभिलेख",
+      "summary": "The Indus Valley Civilization represents India’s earliest urban culture known for planned cities, drainage systems, trade, and undeciphered script. The Vedic Age marks the transition from pastoral Rigvedic society to agrarian Later Vedic polity with emergence of varna system and janapadas. Ancient inscriptions and edicts are major historical sources for political, social, and religious history, especially under Ashoka and Gupta rulers.",
+      "keyPoints": [
+        "Harappan Civilization flourished approximately between 2500 BCE and 1750 BCE; major sites include Harappa, Mohenjo-daro, Dholavira, Lothal, Kalibangan, and Rakhigarhi.",
+        "Dholavira in Gujarat is known for water management and unique town planning; Lothal is associated with dockyard and maritime trade.",
+        "The Indus script remains undeciphered; seals mainly depict animals like unicorn, bull, and elephant.",
+        "Rigveda is the oldest Vedic text and consists of 10 mandalas; early Vedic society was tribal and pastoral.",
+        "Later Vedic period witnessed expansion toward the Ganga valley, use of iron, and rise of janapadas and mahajanapadas.",
+        "The Sabha and Samiti were important political assemblies in the Vedic period.",
+        "Ashokan inscriptions were written mainly in Prakrit using Brahmi script; northwestern inscriptions used Kharosthi.",
+        "James Prinsep deciphered Brahmi script in 1837.",
+        "Prayag Prashasti composed by Harisena describes achievements of Samudragupta.",
+        "Hathigumpha inscription of Kharavela is located in Odisha and written in Prakrit language."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Discovery of Harappa by Daya Ram Sahni in 1921.",
+        "Mohenjo-daro discovered by R.D. Banerji in 1922.",
+        "Ashoka’s Major Rock Edict XIII mentions the Kalinga War.",
+        "Bhitari Pillar Inscription is associated with Skandagupta.",
+        "Junagarh inscription of Rudradaman is among earliest Sanskrit inscriptions.",
+        "Nasik and Nanaghat inscriptions provide Satavahana history."
+      ],
+      "commonTraps": [
+        "Confusing Lothal with inland trade center instead of port city and dockyard.",
+        "Treating Rigvedic society as fully urbanized and caste-rigid.",
+        "Assuming Ashokan inscriptions were written entirely in Sanskrit; most were in Prakrit.",
+        "Confusing Brahmi with Kharosthi scripts and their regional usage."
+      ]
+    },
+    {
+      "topicId": "gs_hist_maurya_gupta",
+      "title": "Mauryan, Gupta & South Indian Dynasties (Chola/Pallava)",
+      "titleHi": "मौर्य, गुप्त एवं दक्षिण भारतीय राजवंश",
+      "summary": "The Mauryan Empire established the first large-scale political unification in India under Chandragupta Maurya and Ashoka. The Gupta period is often called the Golden Age due to advances in science, literature, art, and administration. South Indian dynasties like Pallavas and Cholas contributed significantly to temple architecture, local self-government, and maritime trade.",
+      "keyPoints": [
+        "Chandragupta Maurya founded the Mauryan Empire in 322 BCE with guidance of Chanakya or Kautilya.",
+        "Megasthenes wrote Indica during the reign of Chandragupta Maurya.",
+        "Kautilya’s Arthashastra discusses statecraft, taxation, espionage, and administration.",
+        "Ashoka adopted Buddhism after the Kalinga War fought around 261 BCE.",
+        "The Gupta era began in 319–320 CE, likely founded by Chandragupta I.",
+        "Samudragupta is known as the ‘Napoleon of India’ due to military campaigns described in Prayag Prashasti.",
+        "Aryabhata wrote Aryabhatiya and proposed rotation of Earth on its axis.",
+        "The Pallavas ruled from Kanchipuram and built rock-cut temples at Mahabalipuram.",
+        "The Brihadeshwara Temple at Thanjavur was built by Rajaraja I of the Chola dynasty.",
+        "The Uttaramerur inscriptions provide evidence of Chola local self-government and committee system."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Battle of Kalinga fought in 261 BCE.",
+        "Fa-Hien visited India during Chandragupta II’s reign.",
+        "Nalanda University flourished during Gupta and post-Gupta periods.",
+        "Mahabalipuram monuments are UNESCO World Heritage sites.",
+        "Rajarendra I conducted naval expeditions to Southeast Asia.",
+        "Allahabad Pillar inscription is key source for Gupta history."
+      ],
+      "commonTraps": [
+        "Confusing Megasthenes with Fa-Hien or Hiuen Tsang.",
+        "Attributing Brihadeshwara Temple to Pallavas instead of Cholas.",
+        "Assuming Gupta administration was as centralized as Mauryan administration.",
+        "Mixing Ashoka’s Dhamma with formal Buddhist doctrine."
+      ]
+    },
+    {
+      "topicId": "gs_hist_medieval",
+      "title": "Delhi Sultanate, Mughal Empire & Bhakti-Sufi Movement",
+      "titleHi": "दिल्ली सल्तनत, मुगल साम्राज्य एवं भक्ति-सूफी आंदोलन",
+      "summary": "The Delhi Sultanate introduced centralized administration, iqta system, and Indo-Islamic culture in medieval India. The Mughal Empire achieved political consolidation, administrative reforms, and remarkable developments in architecture, painting, and literature. Bhakti and Sufi movements emphasized devotion, equality, and spiritual unity beyond ritualism and orthodoxy.",
+      "keyPoints": [
+        "Qutb-ud-din Aibak founded the Mamluk or Slave Dynasty in 1206.",
+        "Iltutmish introduced silver tanka and copper jital coins.",
+        "Alauddin Khalji implemented market control policies and military reforms.",
+        "Muhammad bin Tughlaq shifted capital from Delhi to Daulatabad.",
+        "The Vijayanagara Empire was founded in 1336 by Harihara and Bukka.",
+        "Babur defeated Ibrahim Lodi in the First Battle of Panipat in 1526.",
+        "Akbar introduced Mansabdari system and policy of Sulh-i-Kul.",
+        "Todar Mal developed Dahsala revenue system under Akbar.",
+        "Shah Jahan built the Taj Mahal and Red Fort.",
+        "Kabir, Guru Nanak, Chaitanya Mahaprabhu, and Nizamuddin Auliya were major Bhakti-Sufi figures."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Iqta system became prominent under Delhi Sultanate.",
+        "Ain-i-Akbari was written by Abul Fazl.",
+        "Din-i-Ilahi was introduced by Akbar in 1582.",
+        "Battle of Talikota in 1565 weakened Vijayanagara Empire.",
+        "Guru Nanak founded Sikhism in the 15th century.",
+        "Amir Khusrau contributed to Persian literature and music."
+      ],
+      "commonTraps": [
+        "Confusing Din-i-Ilahi with a mass religion rather than a select ethical order.",
+        "Attributing market reforms to Muhammad bin Tughlaq instead of Alauddin Khalji.",
+        "Mixing Bhakti saints with Sufi saints in chronology and doctrine.",
+        "Assuming Mughal administration began entirely under Babur rather than evolving mainly under Akbar."
+      ]
+    },
+    {
+      "topicId": "gs_hist_modern_1857",
+      "title": "British Rule, Socio-Religious Reforms & 1857 Revolt",
+      "titleHi": "ब्रिटिश शासन, समाज सुधार एवं 1857 की क्रांति",
+      "summary": "British rule in India expanded through military conquest, subsidiary alliances, and economic policies that transformed Indian society and economy. Socio-religious reform movements emerged in response to social evils and colonial modernity. The Revolt of 1857 marked the first large-scale armed resistance against British authority, combining military and civil grievances.",
+      "keyPoints": [
+        "The Battle of Plassey in 1757 established British political dominance in Bengal.",
+        "Lord Wellesley introduced the Subsidiary Alliance system.",
+        "Lord Dalhousie implemented Doctrine of Lapse and annexed Satara, Jhansi, and Nagpur.",
+        "Raja Ram Mohan Roy founded Brahmo Sabha in 1828 and opposed Sati.",
+        "Ishwar Chandra Vidyasagar advocated widow remarriage leading to Widow Remarriage Act 1856.",
+        "Swami Dayanand Saraswati founded Arya Samaj in 1875.",
+        "The Revolt of 1857 began at Meerut on 10 May 1857.",
+        "Mangal Pandey was associated with Barrackpore incident before the revolt.",
+        "Rani Lakshmibai, Nana Sahib, Kunwar Singh, and Begum Hazrat Mahal were major leaders of 1857.",
+        "Government of India Act 1858 transferred administration from East India Company to the British Crown."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Permanent Settlement introduced by Lord Cornwallis in 1793.",
+        "Charter Act 1813 ended East India Company trade monopoly except tea and China trade.",
+        "Sati abolished in 1829 by Lord William Bentinck.",
+        "Wood’s Dispatch of 1854 is called Magna Carta of English education in India.",
+        "Hunter Commission on education appointed in 1882.",
+        "Queen Victoria’s Proclamation issued in 1858."
+      ],
+      "commonTraps": [
+        "Confusing Subsidiary Alliance with Doctrine of Lapse.",
+        "Treating 1857 revolt as completely nationalistic in modern sense without regional limitations.",
+        "Attributing Sati abolition to Raja Ram Mohan Roy alone instead of legal enactment by Bentinck.",
+        "Mixing Brahmo Samaj and Arya Samaj ideologies and founders."
+      ]
+    },
+    {
+      "topicId": "gs_hist_national_movement",
+      "title": "Indian National Movement (1885–1947)",
+      "titleHi": "भारतीय राष्ट्रीय आंदोलन (1885–1947)",
+      "summary": "The Indian National Movement evolved from moderate constitutional demands to mass-based struggle for complete independence. Congress leadership, revolutionary activities, Gandhian movements, and constitutional negotiations shaped the anti-colonial struggle. Important Acts, sessions, pacts, and commissions are repeatedly tested in competitive examinations.",
+      "keyPoints": [
+        "Indian National Congress was founded in 1885 by A.O. Hume; first session held at Bombay under W.C. Bonnerjee.",
+        "Partition of Bengal was announced by Lord Curzon in 1905 leading to Swadeshi Movement.",
+        "Muslim League was founded in 1906 at Dhaka.",
+        "Lucknow Pact between Congress and Muslim League took place in 1916.",
+        "Mahatma Gandhi launched Champaran Satyagraha in 1917, his first major movement in India.",
+        "Rowlatt Act was passed in 1919; Jallianwala Bagh massacre occurred on 13 April 1919.",
+        "Non-Cooperation Movement started in 1920 and withdrawn after Chauri Chaura incident in 1922.",
+        "Civil Disobedience Movement began with Dandi March in 1930.",
+        "Government of India Act 1935 introduced provincial autonomy and federal provisions.",
+        "Quit India Movement was launched on 8 August 1942 with slogan 'Do or Die'."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Simon Commission arrived in 1928 without Indian members.",
+        "Nehru Report was prepared in 1928 under Motilal Nehru.",
+        "Lahore Session of Congress in 1929 declared Purna Swaraj.",
+        "Poona Pact signed between Mahatma Gandhi and B.R. Ambedkar in 1932.",
+        "Cabinet Mission came to India in 1946.",
+        "Indian Independence Act passed in July 1947; independence achieved on 15 August 1947."
+      ],
+      "commonTraps": [
+        "Confusing Non-Cooperation Movement with Civil Disobedience Movement methods and timeline.",
+        "Attributing Purna Swaraj declaration to 1931 Karachi Session instead of 1929 Lahore Session.",
+        "Mixing Cripps Mission proposals with Cabinet Mission Plan.",
+        "Assuming Simon Commission was accepted widely by Indian political groups."
+      ]
+    }
+  ]
+}

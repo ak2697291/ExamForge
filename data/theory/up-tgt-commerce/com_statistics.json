@@ -1,0 +1,199 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "com_statistics",
+  "subjectName": "Unit 5: Business Statistics",
+  "subjectNameHi": "इकाई 5: व्यावसायिक सांख्यिकी",
+  "overview": "UPESSC UP TGT Commerce Business Statistics focuses on conceptual clarity, computational accuracy, interpretation of statistical results, and selection of suitable statistical tools. Questions are commonly asked from sampling methods, measures of central tendency and dispersion, correlation-regression, and index numbers with direct numerical applications and conceptual MCQs. The revised pattern emphasizes formula-based reasoning, graphical interpretation, and identification of appropriate statistical measures under business situations.",
+  "generatedAt": "2026-12-20T11:00:51.988Z",
+  "topics": [
+    {
+      "topicId": "stat_intro_sampling",
+      "title": "Nature of Statistics, Data Collection, Sampling Methods (Probability & Non-Probability)",
+      "titleHi": "सांख्यिकी की प्रकृति, समंक संकलन एवं प्रतिचयन विधियाँ",
+      "summary": "Statistics deals with collection, classification, presentation, analysis, and interpretation of numerical data for decision-making. Data may be primary or secondary and can be collected through census or sampling methods. Sampling methods are broadly classified into probability and non-probability techniques depending upon whether every unit has a known chance of selection. This topic is highly important for conceptual MCQs and method-identification questions.",
+      "keyPoints": [
+        "Statistics in singular sense means statistical methods; in plural sense it means numerical facts.",
+        "Primary data are collected first-hand; secondary data are already collected by another agency.",
+        "Census method studies every unit of population; sampling studies selected representative units.",
+        "Probability sampling includes simple random, stratified, systematic, cluster, and multistage sampling.",
+        "Non-probability sampling includes convenience, judgment, quota, and snowball sampling.",
+        "Random sampling minimizes personal bias and permits statistical inference.",
+        "Sampling error arises due to studying sample instead of entire population; non-sampling error may occur in both census and sampling.",
+        "Questionnaire and schedule are important tools of primary data collection.",
+        "National Sample Survey Office (NSSO) is an important Indian statistical agency.",
+        "Characteristics of statistics include aggregate of facts, numerical expression, reasonable accuracy, and comparability."
+      ],
+      "formulasOrRules": [
+        "Sampling Fraction = Sample Size / Population Size",
+        "Probability Sampling: Each unit has known non-zero probability of selection",
+        "Simple Random Sampling may be done by lottery method or random number tables"
+      ],
+      "landmarkFacts": [
+        "R.A. Fisher is regarded as the father of modern statistics.",
+        "Croxton and Cowden defined statistics as collection, presentation, analysis, and interpretation of numerical data.",
+        "National Sample Survey was launched in India in 1950.",
+        "Census in India is conducted every 10 years under Census Act 1948."
+      ],
+      "commonTraps": [
+        "Confusing sampling error with non-sampling error.",
+        "Treating quota sampling as probability sampling.",
+        "Assuming census method is always more accurate irrespective of cost and time.",
+        "Confusing questionnaire with schedule; schedule is filled by enumerator."
+      ]
+    },
+    {
+      "topicId": "stat_classification_graphs",
+      "title": "Classification, Frequency Distribution, Tabulation & Diagrammatic/Graphic Presentation",
+      "titleHi": "वर्गीकरण, बारंबारता बंटन, सारणीयन एवं चित्रमय प्रदर्शन",
+      "summary": "Classification arranges raw data into homogeneous groups to simplify analysis. Frequency distributions and tabulation present data systematically, while diagrams and graphs visually communicate statistical information. Questions are frequently asked on types of tables, histogram-frequency polygon relations, and suitable graphical representation methods.",
+      "keyPoints": [
+        "Classification may be chronological, geographical, qualitative, or quantitative.",
+        "Frequency distribution organizes data into class intervals with corresponding frequencies.",
+        "Inclusive and exclusive methods are used for class intervals.",
+        "Tabulation means systematic presentation of data in rows and columns.",
+        "A statistical table should have table number, title, captions, stubs, body, and source note.",
+        "Bar diagrams are suitable for discrete data comparison.",
+        "Pie diagrams represent component percentages of total value.",
+        "Histogram is used for continuous frequency distribution.",
+        "Frequency polygon is obtained by joining midpoints of histogram rectangles.",
+        "Ogives are cumulative frequency curves used to locate median, quartiles, and percentiles."
+      ],
+      "formulasOrRules": [
+        "Class Midpoint = (Upper Limit + Lower Limit) / 2",
+        "Angle in Pie Diagram = (Component Value / Total Value) × 360°",
+        "Frequency Density = Frequency / Class Width"
+      ],
+      "landmarkFacts": [
+        "Histogram and frequency polygon are used for continuous series.",
+        "Ogives are of two types: less than ogive and more than ogive.",
+        "Tabulation helps condensation and comparison of data.",
+        "Lorenz curve is used to study inequality and concentration."
+      ],
+      "commonTraps": [
+        "Using histogram for discrete data instead of continuous data.",
+        "Confusing frequency polygon with frequency curve.",
+        "Ignoring unequal class intervals while constructing histogram.",
+        "Using pie diagram when absolute comparison is required."
+      ]
+    },
+    {
+      "topicId": "stat_central_tendency",
+      "title": "Measures of Central Tendency: AM, GM, HM, Median, Mode & Partition Values",
+      "titleHi": "केंद्रीय प्रवृत्ति के माप: माध्य, माध्यिका, बहुलक एवं विभाजन मूल्य",
+      "summary": "Measures of central tendency identify the representative or central value of a dataset. Arithmetic Mean, Geometric Mean, Harmonic Mean, Median, and Mode are widely used in business and economics. Partition values such as quartiles, deciles, and percentiles divide the series into equal parts. Numerical problems and formula application are highly important in examinations.",
+      "keyPoints": [
+        "Arithmetic Mean is most commonly used average and is based on all observations.",
+        "Median is the positional average dividing the series into two equal parts.",
+        "Mode represents the value with highest frequency.",
+        "Geometric Mean is suitable for growth rates and index numbers.",
+        "Harmonic Mean is suitable for averaging rates and speeds.",
+        "For positively skewed distribution: Mean > Median > Mode.",
+        "Empirical relation: Mode = 3 Median − 2 Mean.",
+        "Quartiles divide data into 4 equal parts; deciles into 10 parts; percentiles into 100 parts.",
+        "Median is less affected by extreme values than Arithmetic Mean.",
+        "Weighted mean assigns different weights to observations."
+      ],
+      "formulasOrRules": [
+        "AM = ΣX / N",
+        "Weighted Mean = ΣWX / ΣW",
+        "GM = Antilog[(ΣlogX)/N]",
+        "HM = N / Σ(1/X)",
+        "Median for Continuous Series = L + [(N/2 − cf)/f] × h",
+        "Mode for Continuous Series = L + [(f1 − f0)/(2f1 − f0 − f2)] × h",
+        "Quartile Q1 = L + [(N/4 − cf)/f] × h"
+      ],
+      "landmarkFacts": [
+        "AM ≥ GM ≥ HM for positive observations.",
+        "Median can be graphically located using ogives.",
+        "Mode is useful in business for determining popular size or demand.",
+        "GM cannot be computed when observations are zero or negative."
+      ],
+      "commonTraps": [
+        "Applying GM to negative values.",
+        "Confusing median class with modal class.",
+        "Using simple mean instead of weighted mean in grouped importance problems.",
+        "Incorrect cumulative frequency while locating median or quartiles."
+      ]
+    },
+    {
+      "topicId": "stat_dispersion_skewness",
+      "title": "Measures of Dispersion (Range, QD, MD, SD, CV) & Skewness (Pearson, Bowley)",
+      "titleHi": "अपकिरण के माप (प्रमाप विचलन, विचरण गुणांक) एवं विषमता",
+      "summary": "Dispersion measures the degree of variability or spread in data around a central value. Standard Deviation and Coefficient of Variation are extensively used in business decision-making and risk analysis. Skewness measures asymmetry in a distribution and helps compare distributional shapes. Examination questions often combine numerical computation with interpretation.",
+      "keyPoints": [
+        "Range is the difference between maximum and minimum values.",
+        "Quartile Deviation is based on middle 50% observations.",
+        "Mean Deviation can be calculated about mean, median, or mode.",
+        "Standard Deviation is the most reliable measure of dispersion.",
+        "Variance is the square of Standard Deviation.",
+        "Coefficient of Variation is used to compare consistency between series.",
+        "Lower CV indicates greater consistency and stability.",
+        "Positive skewness means long right tail; negative skewness means long left tail.",
+        "Karl Pearson's coefficient of skewness is based on mean, mode, and standard deviation.",
+        "Bowley's coefficient of skewness is based on quartiles."
+      ],
+      "formulasOrRules": [
+        "Range = L − S",
+        "Coefficient of Range = (L − S)/(L + S)",
+        "QD = (Q3 − Q1)/2",
+        "MD = Σ|X − A| / N",
+        "SD = √[Σ(X − X̄)² / N]",
+        "Variance = σ²",
+        "CV = (SD / Mean) × 100",
+        "Karl Pearson's Skewness = (Mean − Mode)/SD",
+        "Bowley's Skewness = (Q3 + Q1 − 2Median)/(Q3 − Q1)"
+      ],
+      "landmarkFacts": [
+        "Standard Deviation was popularized by Karl Pearson.",
+        "CV is a relative measure of dispersion.",
+        "Bowley's skewness is suitable for open-end distributions.",
+        "Normal distribution has zero skewness."
+      ],
+      "commonTraps": [
+        "Comparing dispersion of series with different means using SD instead of CV.",
+        "Ignoring signs in skewness calculations.",
+        "Confusing variance with standard deviation.",
+        "Using range as a reliable measure despite sensitivity to extreme values."
+      ]
+    },
+    {
+      "topicId": "stat_corr_index",
+      "title": "Correlation (Karl Pearson, Spearman), Regression Basics & Index Numbers (Fisher/Laspeyres/Paasche)",
+      "titleHi": "सहसंबंध, प्रतीपगमन एवं सूचकांक (फिशर, लास्पेयर, पाशे)",
+      "summary": "Correlation measures the degree and direction of relationship between variables, while regression estimates functional relationships for prediction purposes. Index numbers measure changes in prices, quantities, or values over time and are essential in economic analysis. Numerical problems from correlation coefficients and price index formulas are frequently asked in UPESSC examinations.",
+      "keyPoints": [
+        "Karl Pearson's coefficient measures linear correlation between two variables.",
+        "Correlation coefficient lies between −1 and +1.",
+        "Positive correlation means variables move in same direction.",
+        "Spearman's rank correlation is used for ranked or qualitative data.",
+        "Regression analysis studies dependence of one variable on another.",
+        "Regression coefficients are independent of change of origin but not scale.",
+        "Index numbers measure relative changes over time.",
+        "Laspeyres index uses base year quantities as weights.",
+        "Paasche index uses current year quantities as weights.",
+        "Fisher's Ideal Index is geometric mean of Laspeyres and Paasche indices."
+      ],
+      "formulasOrRules": [
+        "Karl Pearson's r = Σ[(X−X̄)(Y−Ȳ)] / [√Σ(X−X̄)² × √Σ(Y−Ȳ)²]",
+        "Spearman's Rank Correlation = 1 − [6ΣD² / n(n²−1)]",
+        "Regression Equation of Y on X: Y − Ȳ = byx(X − X̄)",
+        "Laspeyres Price Index = (ΣP1Q0 / ΣP0Q0) × 100",
+        "Paasche Price Index = (ΣP1Q1 / ΣP0Q1) × 100",
+        "Fisher's Ideal Index = √(Laspeyres × Paasche)",
+        "Time Reversal Test: P01 × P10 = 1"
+      ],
+      "landmarkFacts": [
+        "Karl Pearson developed product moment correlation coefficient.",
+        "Spearman's method is also called rank difference method.",
+        "Fisher called his index number the 'Ideal Index'.",
+        "Fisher's index satisfies both time reversal and factor reversal tests."
+      ],
+      "commonTraps": [
+        "Interpreting correlation as causation.",
+        "Using Pearson's correlation for ranked data instead of Spearman's method.",
+        "Confusing regression coefficients with correlation coefficient.",
+        "Applying wrong weights in Laspeyres and Paasche formulas."
+      ]
+    }
+  ]
+}

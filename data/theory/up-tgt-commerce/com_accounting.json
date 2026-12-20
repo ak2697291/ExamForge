@@ -1,0 +1,299 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "com_accounting",
+  "subjectName": "Unit 1: Book-Keeping & Accountancy",
+  "subjectNameHi": "इकाई 1: पुस्तपालन एवं लेखाशास्त्र",
+  "overview": "UPESSC UP TGT Commerce revised pattern tests conceptual clarity, accounting treatment, journal-based application, accounting standards and adjustment-oriented numerical aptitude. Questions are frequently framed from partnership, company accounts, rectification, depreciation and final accounts with emphasis on accounting principles, legal provisions and practical problem-solving accuracy.",
+  "generatedAt": "2026-12-20T11:00:38.770Z",
+  "topics": [
+    {
+      "topicId": "acc_concepts_standards",
+      "title": "Accounting Concepts, Conventions & Indian Accounting Standards (AS / Ind AS)",
+      "titleHi": "लेखांकन की अवधारणाएँ, परंपराएँ एवं भारतीय लेखा मानक",
+      "summary": "Accounting concepts provide the theoretical foundation of financial accounting and ensure uniformity in recording and reporting transactions. Conventions guide practical application where concepts are silent or flexible. Indian Accounting Standards include traditional AS issued by ICAI and converged Ind AS aligned with IFRS under the Companies Act, 2013. UPESSC commonly tests conceptual distinctions, applicability and objective-based questions.",
+      "keyPoints": [
+        "Business Entity Concept treats business and proprietor as separate accounting entities.",
+        "Going Concern Concept assumes continuity of business operations for the foreseeable future.",
+        "Dual Aspect Concept is the basis of double-entry system: Assets = Liabilities + Capital.",
+        "Accrual Concept records incomes and expenses when earned or incurred, not when cash is received or paid.",
+        "Matching Concept matches revenue with related expenses of the same accounting period.",
+        "Convention of Conservatism anticipates losses but not anticipated profits.",
+        "Materiality Convention allows ignoring insignificant items affecting decision-making minimally.",
+        "AS are issued by ICAI through Accounting Standards Board; Ind AS are notified by Ministry of Corporate Affairs under Companies Act, 2013.",
+        "Ind AS are substantially converged with International Financial Reporting Standards (IFRS).",
+        "AS 10 deals with Property, Plant and Equipment; AS 2 with Valuation of Inventories; Ind AS 1 with Presentation of Financial Statements."
+      ],
+      "formulasOrRules": [
+        "Accounting Equation: Assets = Liabilities + Capital",
+        "Revenue Recognition Rule: Revenue is recognized when earned and measurable.",
+        "Historical Cost Principle: Assets are recorded at acquisition cost.",
+        "Accrual Basis = Outstanding + Prepaid adjustments included in accounts."
+      ],
+      "landmarkFacts": [
+        "Accounting Standards Board (ASB) was constituted by ICAI in 1977.",
+        "Companies Act, 2013 governs notification of Ind AS in India.",
+        "IFRS are issued by International Accounting Standards Board (IASB).",
+        "AS 1 relates to Disclosure of Accounting Policies.",
+        "Ind AS implementation in India started in phased manner from 2016."
+      ],
+      "commonTraps": [
+        "Confusing accounting concepts with conventions in theory questions.",
+        "Treating conservatism as deliberate undervaluation of assets instead of prudent estimation.",
+        "Assuming cash basis accounting under accrual concept.",
+        "Confusing AS applicability with Ind AS mandatory applicability."
+      ]
+    },
+    {
+      "topicId": "acc_double_entry_books",
+      "title": "Double Entry System, Journal, Subsidiary Books, Ledger & Trial Balance",
+      "titleHi": "दोहरा लेखा प्रणाली, रोजनामचा, सहायक बहियाँ, खाता बही एवं तलपट",
+      "summary": "Double-entry system records every transaction with equal debit and credit aspects, ensuring arithmetical accuracy. Journal is the book of original entry, while ledger classifies transactions account-wise. Subsidiary books simplify large-volume transactions and trial balance checks mathematical correctness. Questions generally involve journal entries, balancing and identification of errors.",
+      "keyPoints": [
+        "Double-entry system was systematically explained by Luca Pacioli in 1494.",
+        "Personal Account Rule: Debit the receiver, Credit the giver.",
+        "Real Account Rule: Debit what comes in, Credit what goes out.",
+        "Nominal Account Rule: Debit expenses and losses, Credit incomes and gains.",
+        "Cash Book acts as both journal and ledger for cash transactions.",
+        "Purchases Book records only credit purchases of goods.",
+        "Sales Return Book is also called Returns Inward Book.",
+        "Ledger posting transfers entries from journal or subsidiary books to individual accounts.",
+        "Trial Balance may be prepared by balance method, total method or total and balance method.",
+        "Agreement of trial balance does not guarantee absence of all errors."
+      ],
+      "formulasOrRules": [
+        "Total Debits = Total Credits under double-entry system.",
+        "Closing Balance = Opening Balance + Debits − Credits (for debit balance accounts).",
+        "Trade Discount is not recorded in books; Cash Discount is recorded."
+      ],
+      "landmarkFacts": [
+        "Luca Pacioli is known as the Father of Accounting.",
+        "Journal is called the Book of Original Entry.",
+        "Ledger is called the Principal Book.",
+        "Trial Balance is not an account but a statement."
+      ],
+      "commonTraps": [
+        "Recording credit purchase of asset in Purchases Book instead of Journal Proper.",
+        "Treating trial balance agreement as proof of complete accuracy.",
+        "Confusing trade discount with cash discount treatment.",
+        "Posting nominal account balances on wrong side in ledger."
+      ]
+    },
+    {
+      "topicId": "acc_errors_brs_dep",
+      "title": "Rectification of Errors, Bank Reconciliation Statement & Depreciation",
+      "titleHi": "अशुद्धियों का संशोधन, बैंक समाधान विवरण एवं मूल्यह्रास",
+      "summary": "Rectification of errors ensures accuracy of accounting records through correcting entries. Bank Reconciliation Statement reconciles differences between cash book and pass book balances. Depreciation allocates cost of fixed assets over useful life according to accepted methods and standards. Numerical questions from rectification and BRS are highly frequent in UP TGT examinations.",
+      "keyPoints": [
+        "Errors may be classified as errors of omission, commission, principle and compensating errors.",
+        "One-sided errors affect trial balance; two-sided errors may not affect trial balance.",
+        "Suspense Account is opened when trial balance does not agree temporarily.",
+        "BRS is prepared to reconcile bank column of cash book with pass book balance.",
+        "Cheques issued but not presented increase pass book balance compared to cash book.",
+        "Cheques deposited but not collected reduce pass book balance compared to cash book.",
+        "Depreciation is governed by AS 6 historically; now covered under AS 10.",
+        "Straight Line Method charges equal depreciation every year.",
+        "Written Down Value Method charges depreciation on diminishing balance.",
+        "Depreciation is a non-cash expense but reduces profit."
+      ],
+      "formulasOrRules": [
+        "SLM Depreciation = (Cost − Scrap Value) / Useful Life",
+        "WDV Depreciation = Opening Book Value × Rate / 100",
+        "Closing Book Value = Cost − Accumulated Depreciation",
+        "BRS Adjustment Rule: Add items increasing pass book balance and subtract items decreasing it."
+      ],
+      "landmarkFacts": [
+        "Depreciation accounting is guided by AS 10 (Property, Plant and Equipment).",
+        "Schedule II of Companies Act, 2013 prescribes useful lives for company assets.",
+        "BRS is a reconciliation statement, not part of double-entry records.",
+        "Provision for depreciation account may be maintained separately."
+      ],
+      "commonTraps": [
+        "Using wrong sign while preparing BRS from overdraft balance.",
+        "Treating capital expenditure as depreciation expense.",
+        "Ignoring date of purchase while calculating depreciation proportionately.",
+        "Confusing rectification entries before and after preparation of trial balance."
+      ]
+    },
+    {
+      "topicId": "acc_final_accounts",
+      "title": "Final Accounts with Adjustments & Capital vs Revenue Expenditure",
+      "titleHi": "समायोजन सहित अंतिम खाते एवं पूँजीगत बनाम आयगत व्यय",
+      "summary": "Final accounts summarize operational results and financial position of a business for an accounting period. Trading Account determines gross profit, Profit and Loss Account determines net profit and Balance Sheet shows assets and liabilities. Adjustment entries ensure application of accrual and matching principles. Distinction between capital and revenue items is essential for correct profit determination.",
+      "keyPoints": [
+        "Trading Account calculates Gross Profit or Gross Loss.",
+        "Profit and Loss Account determines Net Profit or Net Loss.",
+        "Balance Sheet is a statement of financial position on a specific date.",
+        "Outstanding expenses are added to related expense and shown as liability.",
+        "Prepaid expenses are deducted from expense and shown as asset.",
+        "Closing stock appears in trading account credit side and balance sheet asset side.",
+        "Bad debts provision is created under prudence concept.",
+        "Capital expenditure provides enduring benefit to business.",
+        "Revenue expenditure benefits only current accounting period.",
+        "Deferred revenue expenditure is written off over multiple years though modern accounting discourages extensive use."
+      ],
+      "formulasOrRules": [
+        "Gross Profit = Net Sales − Cost of Goods Sold",
+        "Net Profit = Gross Profit + Other Incomes − Indirect Expenses",
+        "Current Assets − Current Liabilities = Working Capital",
+        "Cost of Goods Sold = Opening Stock + Purchases + Direct Expenses − Closing Stock"
+      ],
+      "landmarkFacts": [
+        "Manufacturing concerns prepare Manufacturing Account before Trading Account.",
+        "Schedule III of Companies Act, 2013 prescribes company balance sheet format.",
+        "Adjustment entries follow accrual basis accounting.",
+        "Capital receipts are generally not credited to Profit and Loss Account."
+      ],
+      "commonTraps": [
+        "Treating carriage inward as indirect expense instead of direct expense.",
+        "Showing closing stock only once despite adjustment information.",
+        "Misclassifying repairs increasing life of asset as revenue expenditure.",
+        "Ignoring depreciation adjustment in final accounts."
+      ]
+    },
+    {
+      "topicId": "acc_partnership_basic_adm",
+      "title": "Partnership Accounts: Fundamentals, Goodwill & Admission of Partner",
+      "titleHi": "साझेदारी खाते: मूल सिद्धांत, ख्याति एवं साझेदार का प्रवेश",
+      "summary": "Partnership accounting deals with maintenance and adjustment of accounts among partners according to partnership deed and Indian Partnership Act, 1932. Goodwill represents reputation and earning capacity of the firm. Admission of a new partner requires reconstitution involving sacrifice ratio, goodwill adjustment and revaluation of assets and liabilities. Numerical adjustment questions are frequently asked.",
+      "keyPoints": [
+        "Indian Partnership Act, 1932 governs partnership firms in India.",
+        "In absence of agreement, profits are shared equally among partners.",
+        "Interest on capital is allowed only if provided in partnership deed.",
+        "Goodwill is an intangible asset representing firm's reputation.",
+        "Average Profit Method and Super Profit Method are common goodwill valuation methods.",
+        "Sacrificing Ratio = Old Ratio − New Ratio.",
+        "Revaluation Account records increase or decrease in asset and liability values at admission.",
+        "Memorandum Revaluation Account is used when book values are not to be altered permanently.",
+        "Hidden goodwill may be calculated from capitalized value implied by new partner contribution.",
+        "New partner may bring premium for goodwill in cash or adjustment form."
+      ],
+      "formulasOrRules": [
+        "Average Profit = Total Profits / Number of Years",
+        "Goodwill = Average Profit × Number of Years Purchase",
+        "Super Profit = Actual Average Profit − Normal Profit",
+        "Normal Profit = Capital Employed × Normal Rate of Return / 100",
+        "Sacrificing Ratio = Old Ratio − New Ratio"
+      ],
+      "landmarkFacts": [
+        "Section 4 of Indian Partnership Act, 1932 defines partnership.",
+        "Goodwill treatment is covered under AS 26 for intangible assets.",
+        "Profit and Loss Appropriation Account is prepared after P&L Account.",
+        "Partnership firm has no separate legal entity unlike company."
+      ],
+      "commonTraps": [
+        "Using gaining ratio instead of sacrificing ratio at admission.",
+        "Crediting goodwill to all partners equally despite unequal sacrifice.",
+        "Ignoring accumulated reserves during admission adjustments.",
+        "Treating partner salary as expense instead of appropriation."
+      ]
+    },
+    {
+      "topicId": "acc_partnership_ret_diss",
+      "title": "Partnership Accounts: Retirement, Death & Dissolution (Garner vs Murray)",
+      "titleHi": "साझेदारी खाते: अवकाश ग्रहण, मृत्यु एवं फर्म का विघटन",
+      "summary": "Retirement and death of a partner require settlement of claims and reconstitution of partnership accounts. Dissolution involves realization of assets, payment of liabilities and distribution of remaining cash among partners. Garner v. Murray principle applies in specific insolvency situations during dissolution. Questions are commonly numerical and adjustment-oriented.",
+      "keyPoints": [
+        "Retiring partner is entitled to share of goodwill and reserves.",
+        "Gaining Ratio = New Ratio − Old Ratio at retirement.",
+        "Executor of deceased partner receives amount due including share of profit till death.",
+        "Joint Life Policy may be maintained to compensate loss on death of partner.",
+        "Realization Account is prepared on dissolution to ascertain profit or loss on realization.",
+        "Unrecorded assets when realized are credited to Realization Account.",
+        "Garner v. Murray rule applies when insolvent partner's deficiency is borne by solvent partners in capital ratio.",
+        "Garner v. Murray is applicable only in absence of contrary agreement.",
+        "Partners' loan is paid after external liabilities but before capital repayment.",
+        "Piecemeal distribution may follow maximum loss method."
+      ],
+      "formulasOrRules": [
+        "Gaining Ratio = New Ratio − Old Ratio",
+        "Executor's Share of Profit = Profit till death × Time/Product Basis",
+        "Realization Profit or Loss transferred to partners in profit-sharing ratio."
+      ],
+      "landmarkFacts": [
+        "Garner v. Murray is an English legal case decided in 1904.",
+        "Section 37 of Indian Partnership Act relates to outgoing partner's subsequent profits.",
+        "Dissolution of partnership differs from dissolution of firm.",
+        "Indian Partnership Act, 1932 governs retirement and dissolution provisions."
+      ],
+      "commonTraps": [
+        "Applying Garner v. Murray despite agreement among partners.",
+        "Using profit-sharing ratio instead of capital ratio under Garner v. Murray.",
+        "Ignoring partner loan priority during dissolution.",
+        "Confusing retirement with dissolution of firm."
+      ]
+    },
+    {
+      "topicId": "acc_company_shares_deb",
+      "title": "Company Accounts: Issue, Forfeiture & Reissue of Shares and Debentures",
+      "titleHi": "कंपनी खाते: अंशों का निर्गमन, हरण, पुनर्निर्गमन एवं ऋणपत्र",
+      "summary": "Company accounts deal with accounting treatment of share capital and debenture transactions according to Companies Act, 2013. Accounting entries are required for issue at par, premium or discount, forfeiture and reissue of shares. Debentures represent borrowed capital and may be issued or redeemed under various conditions. Numerical journal-entry questions are highly important.",
+      "keyPoints": [
+        "Share capital may be equity share capital or preference share capital.",
+        "Securities Premium Account is governed by Section 52 of Companies Act, 2013.",
+        "Issue of shares at discount is generally prohibited except specified cases under law.",
+        "Calls in Arrears represent unpaid amount by shareholders.",
+        "Forfeiture occurs due to non-payment of allotment or call money.",
+        "Reissue of forfeited shares at discount cannot exceed amount forfeited on those shares.",
+        "Debentures are written acknowledgements of debt.",
+        "Debentures may be secured, unsecured, convertible or redeemable.",
+        "Interest on debentures is a charge against profit, not appropriation.",
+        "Loss on issue of debentures is a fictitious asset written off over time."
+      ],
+      "formulasOrRules": [
+        "Maximum Reissue Discount ≤ Amount Forfeited on Reissued Shares",
+        "Interest on Debentures = Face Value × Rate × Time / 100",
+        "Capital Reserve on Reissue = Forfeited Amount − Discount on Reissue"
+      ],
+      "landmarkFacts": [
+        "Companies Act, 2013 regulates issue and management of shares and debentures.",
+        "Section 53 prohibits issue of shares at discount except sweat equity shares.",
+        "Section 71 deals with debentures.",
+        "SEBI regulates listed company capital issues in India."
+      ],
+      "commonTraps": [
+        "Transferring entire forfeited amount to Capital Reserve before reissue.",
+        "Treating debenture interest as dividend appropriation.",
+        "Ignoring securities premium treatment separately.",
+        "Allowing reissue discount beyond forfeited amount."
+      ]
+    },
+    {
+      "topicId": "acc_special_npo_hp_royalty",
+      "title": "Non-Profit Organisations, Hire Purchase, Installment, Royalty & Ratio Analysis",
+      "titleHi": "गैर-व्यापारिक संस्थाएँ, किराया-क्रय, स्वामी-शुल्क एवं अनुपात विश्लेषण",
+      "summary": "Specialized accounting topics include accounting for non-profit organizations, hire purchase transactions, royalty agreements and financial ratio analysis. Non-profit entities prepare Receipts and Payments Account, Income and Expenditure Account and Balance Sheet. Hire purchase and installment systems involve deferred payment accounting with interest treatment. Ratio analysis evaluates financial performance and liquidity using accounting data.",
+      "keyPoints": [
+        "Receipts and Payments Account is a summary of cash and bank transactions irrespective of period.",
+        "Income and Expenditure Account is prepared on accrual basis similar to Profit and Loss Account.",
+        "Capital Fund of NPO equals excess of assets over liabilities.",
+        "Under hire purchase system, ownership passes after final installment payment.",
+        "Interest suspense method may be used in hire purchase accounting.",
+        "Royalty is payment made to owner for use of rights, patents or resources.",
+        "Minimum Rent is guaranteed payment to landlord irrespective of output or sales.",
+        "Shortworkings arise when actual royalty is less than minimum rent.",
+        "Current Ratio measures short-term solvency.",
+        "Ratio analysis includes liquidity, profitability, activity and solvency ratios."
+      ],
+      "formulasOrRules": [
+        "Current Ratio = Current Assets / Current Liabilities",
+        "Quick Ratio = Liquid Assets / Current Liabilities",
+        "Gross Profit Ratio = Gross Profit / Net Sales × 100",
+        "Debt Equity Ratio = Outsiders' Funds / Shareholders' Funds",
+        "Stock Turnover Ratio = Cost of Goods Sold / Average Stock",
+        "Capital Fund = Total Assets − Outside Liabilities"
+      ],
+      "landmarkFacts": [
+        "Income and Expenditure Account excludes capital receipts and payments.",
+        "Hire purchase differs from installment system in ownership transfer timing.",
+        "Royalty agreements often include recoupment provisions for shortworkings.",
+        "Ratio analysis gained importance through financial statement analysis techniques."
+      ],
+      "commonTraps": [
+        "Treating subscriptions received in advance as income of current year.",
+        "Confusing hire purchase with installment purchase regarding ownership.",
+        "Ignoring recoupment period for shortworkings.",
+        "Using closing stock instead of average stock in turnover ratio."
+      ]
+    }
+  ]
+}

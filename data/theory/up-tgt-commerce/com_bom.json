@@ -1,0 +1,289 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "com_bom",
+  "subjectName": "Unit 2: Business Organisation & Management",
+  "subjectNameHi": "इकाई 2: व्यावसायिक संगठन एवं प्रबंधन",
+  "overview": "UPESSC UP TGT Commerce Unit 2 focuses on conceptual clarity, statutory provisions, management theories, and application-based MCQs under the revised analytical pattern. Questions frequently compare business forms, management thinkers, marketing concepts, WTO provisions, consumer rights, and functions of management through assertion-reason and case-based formats. High-weightage areas include management theories, business organisation forms, motivation theories, marketing mix, and Consumer Protection Act, 2019.",
+  "generatedAt": "2026-12-20T11:00:39.786Z",
+  "topics": [
+    {
+      "topicId": "bom_trade_env",
+      "title": "Nature of Business, Auxiliaries to Trade & Business Environment",
+      "titleHi": "व्यापार की प्रकृति, सहायक क्रियाएँ एवं व्यावसायिक परिवेश",
+      "summary": "Business refers to economic activities involving production and distribution of goods and services with the objective of earning profit. Trade and auxiliaries to trade facilitate exchange by overcoming barriers of place, time, finance, and risk. Business environment consists of internal and external forces affecting enterprise decisions and performance. UPESSC frequently asks conceptual distinctions among business, profession, employment, and components of environment.",
+      "keyPoints": [
+        "Business includes industry and trade; trade is classified into internal and external trade.",
+        "Characteristics of business include economic activity, regularity, profit motive, uncertainty of return, and element of risk.",
+        "Auxiliaries to trade include transport, warehousing, banking, insurance, communication, advertising, and packaging.",
+        "Industry is classified into primary, secondary, and tertiary industries.",
+        "Business risk arises due to demand fluctuations, competition, technology change, and government policy.",
+        "Business environment includes economic, social, political, legal, technological, and global dimensions.",
+        "Micro environment includes customers, competitors, suppliers, and intermediaries.",
+        "Liberalisation, Privatisation, and Globalisation (LPG) reforms in India began in 1991.",
+        "Social responsibility of business includes responsibilities toward consumers, employees, government, and society.",
+        "Business ethics refer to moral principles guiding business decisions and conduct."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "New Economic Policy introduced in India in 1991 under Finance Minister Dr. Manmohan Singh.",
+        "Business environment is dynamic, multifaceted, and uncertain.",
+        "Insurance contracts are contracts of indemnity except life insurance.",
+        "Warehousing creates time utility; transport creates place utility.",
+        "SEBI was established in 1988 and given statutory status in 1992."
+      ],
+      "commonTraps": [
+        "Confusing profession with business; profession requires specialised qualification and code of conduct.",
+        "Assuming all business activities are trade; industry is also a component of business.",
+        "Mixing up internal environment with external environment factors.",
+        "Treating advertising as trade instead of auxiliary to trade."
+      ]
+    },
+    {
+      "topicId": "bom_forms_org",
+      "title": "Forms of Business Organisation: Sole Proprietorship, Partnership, Company & Cooperatives",
+      "titleHi": "व्यावसायिक संगठन के स्वरूप: एकाकी, साझेदारी, कंपनी एवं सहकारी समितियाँ",
+      "summary": "Business organisations differ on the basis of ownership, liability, legal status, capital formation, and continuity. Sole proprietorship is suitable for small-scale operations, while partnership allows pooling of resources and skills. Joint stock companies provide separate legal entity and limited liability, whereas cooperatives focus on mutual assistance and service motive. Comparative and legal feature-based questions are highly common in UP TGT examinations.",
+      "keyPoints": [
+        "Sole proprietorship has single ownership, unlimited liability, and no separate legal entity.",
+        "Indian Partnership Act, 1932 governs partnership firms in India.",
+        "Maximum number of partners in banking business is 10 and in other businesses is 20 under Companies Act provisions.",
+        "Partnership arises through agreement, not status.",
+        "A company is an artificial legal person created under Companies Act, 2013.",
+        "Private company minimum members: 2; public company minimum members: 7.",
+        "Doctrine of separate legal entity established in Salomon v. Salomon & Co. Ltd. (1897).",
+        "Cooperative societies are governed by Cooperative Societies Act, 1912 and state cooperative laws.",
+        "Features of cooperatives include voluntary membership, democratic control, and service motive.",
+        "Company capital may be authorised, issued, subscribed, called-up, and paid-up capital."
+      ],
+      "formulasOrRules": [
+        "Partnership deed generally specifies profit-sharing ratio, interest on capital, salary, and admission rules.",
+        "Limited liability of shareholders in a company extends only up to unpaid value of shares held."
+      ],
+      "landmarkFacts": [
+        "Salomon v. Salomon & Co. Ltd. (1897) established separate corporate personality.",
+        "Companies Act, 2013 replaced Companies Act, 1956.",
+        "Partnership firm registration is optional under Indian Partnership Act, 1932.",
+        "Hindu Undivided Family business is governed by Hindu Succession laws.",
+        "One Person Company (OPC) introduced under Companies Act, 2013."
+      ],
+      "commonTraps": [
+        "Assuming partnership registration is compulsory; it is optional though advantageous.",
+        "Confusing unlimited liability of sole proprietor with limited liability company structure.",
+        "Treating cooperative societies as profit-maximising organisations.",
+        "Confusing public company minimum members with private company minimum members."
+      ]
+    },
+    {
+      "topicId": "bom_domestic_foreign",
+      "title": "Domestic Trade (Wholesale/Retail) & Foreign Trade (Import-Export, WTO)",
+      "titleHi": "देशी एवं विदेशी व्यापार (आयात-निर्यात प्रक्रिया एवं WTO)",
+      "summary": "Domestic trade involves buying and selling goods within a country and includes wholesale and retail trade. Foreign trade refers to import, export, and entrepot trade across national boundaries. WTO regulates global trade through multilateral agreements and principles. UPESSC questions commonly focus on distinctions between wholesale and retail trade, import-export documents, and WTO functions.",
+      "keyPoints": [
+        "Internal trade is classified into wholesale trade and retail trade.",
+        "Wholesalers buy in bulk from producers and sell to retailers.",
+        "Retailers sell goods directly to final consumers.",
+        "Foreign trade includes import trade, export trade, and entrepot trade.",
+        "Import procedure includes trade enquiry, import licence where required, letter of credit, customs clearance, and payment.",
+        "Export procedure includes receiving order, packing, shipment, insurance, and documentation.",
+        "Balance of trade means difference between exports and imports of goods.",
+        "WTO was established on 1 January 1995 replacing GATT.",
+        "WTO headquarters is located in Geneva, Switzerland.",
+        "Most Favoured Nation (MFN) principle ensures non-discriminatory trade among member nations."
+      ],
+      "formulasOrRules": [
+        "Balance of Trade = Exports of Goods − Imports of Goods.",
+        "Positive balance of trade indicates trade surplus; negative indicates trade deficit."
+      ],
+      "landmarkFacts": [
+        "General Agreement on Tariffs and Trade (GATT) was established in 1947.",
+        "Uruguay Round negotiations led to creation of WTO in 1995.",
+        "Bill of Lading is issued by shipping company as receipt of goods.",
+        "Letter of Credit is issued by importer’s bank guaranteeing payment.",
+        "EXIM Bank of India was established in 1982."
+      ],
+      "commonTraps": [
+        "Confusing balance of trade with balance of payments.",
+        "Treating WTO as part of United Nations; it is an independent international organisation.",
+        "Assuming wholesalers always sell to consumers directly.",
+        "Confusing entrepot trade with export trade."
+      ]
+    },
+    {
+      "topicId": "bom_marketing_adv",
+      "title": "Marketing Mix (4Ps), Promotion Mix, Advertising & Salesmanship",
+      "titleHi": "विपणन मिश्र, संवर्धन मिश्र, विज्ञापन एवं विक्रय कला",
+      "summary": "Marketing involves identifying consumer needs and satisfying them profitably through exchange processes. Marketing mix consists of product, price, place, and promotion decisions. Promotion mix includes advertising, sales promotion, personal selling, publicity, and direct marketing. Questions frequently test differences between advertising and personal selling, objectives of promotion, and elements of the 4Ps.",
+      "keyPoints": [
+        "Marketing mix concept was popularised by E. Jerome McCarthy through 4Ps.",
+        "Product includes quality, branding, packaging, and after-sales services.",
+        "Price is the amount charged from customers for a product or service.",
+        "Place refers to channels of distribution and physical movement of goods.",
+        "Promotion includes advertising, personal selling, publicity, and sales promotion.",
+        "Advertising is paid non-personal communication through identified sponsor.",
+        "Salesmanship involves persuasive personal communication with customers.",
+        "Branding helps product identification and differentiation.",
+        "Packaging provides protection, convenience, and promotional value.",
+        "Market segmentation divides market into homogeneous consumer groups."
+      ],
+      "formulasOrRules": [
+        "Consumer surplus-oriented pricing and cost-plus pricing are common pricing methods.",
+        "Sales Promotion = Short-term incentives to stimulate sales.",
+        "AIDA model in selling: Attention, Interest, Desire, Action."
+      ],
+      "landmarkFacts": [
+        "4Ps framework developed by E. Jerome McCarthy.",
+        "Philip Kotler is regarded as the father of modern marketing.",
+        "Advertising media include print, broadcast, outdoor, and digital media.",
+        "ISI mark certifies industrial product quality in India.",
+        "AGMARK certifies agricultural products."
+      ],
+      "commonTraps": [
+        "Confusing marketing with selling; marketing begins before production and continues after sale.",
+        "Treating advertising and publicity as identical; publicity may be unpaid.",
+        "Assuming packaging and packing are same concepts.",
+        "Confusing personal selling with sales promotion."
+      ]
+    },
+    {
+      "topicId": "bom_mgmt_theories",
+      "title": "Management Nature, Scope & Theories (Taylor, Fayol, Weber, Mayo)",
+      "titleHi": "प्रबंध की प्रकृति, क्षेत्र एवं सिद्धांत (टेलर, फेयोल, वेबर, मेयो)",
+      "summary": "Management is the process of planning, organising, staffing, directing, and controlling organisational resources to achieve objectives efficiently and effectively. Classical and behavioural theories explain management principles and organisational behaviour. Taylor emphasised scientific management, Fayol proposed administrative principles, Weber explained bureaucracy, and Mayo highlighted human relations. Analytical comparison of thinkers and principles is frequently tested.",
+      "keyPoints": [
+        "Management is both an art and a science.",
+        "Frederick Winslow Taylor is known as the father of scientific management.",
+        "Taylor’s principles include science not rule of thumb, harmony not discord, cooperation not individualism, and maximum output.",
+        "Henry Fayol proposed 14 principles of management.",
+        "Fayol identified five functions of management: planning, organising, commanding, coordinating, and controlling.",
+        "Max Weber developed Bureaucratic Theory emphasising hierarchy, rules, and impersonality.",
+        "Elton Mayo conducted Hawthorne Experiments at Western Electric Company.",
+        "Human Relations Approach highlighted importance of morale and informal groups.",
+        "Management levels are top, middle, and lower supervisory management.",
+        "Coordination is considered the essence of management."
+      ],
+      "formulasOrRules": [
+        "Unity of Command: one subordinate should receive orders from one superior only.",
+        "Span of Management refers to number of subordinates supervised by one manager."
+      ],
+      "landmarkFacts": [
+        "Taylor’s work: Principles of Scientific Management (1911).",
+        "Fayol’s work: General and Industrial Management (1916).",
+        "Hawthorne Studies were conducted during 1924–1932.",
+        "Differential Piece Rate System was proposed by Taylor.",
+        "Gang Plank concept was given by Fayol for quick communication."
+      ],
+      "commonTraps": [
+        "Confusing Taylor’s scientific management with Fayol’s administrative theory.",
+        "Attributing Hawthorne experiments to Taylor instead of Elton Mayo.",
+        "Assuming bureaucracy always means inefficiency; Weber viewed it as rational organisation.",
+        "Mixing unity of direction with unity of command."
+      ]
+    },
+    {
+      "topicId": "bom_mgmt_functions",
+      "title": "Functions of Management: Planning, Organising, Staffing, Coordination & Control",
+      "titleHi": "प्रबंध के कार्य: नियोजन, संगठन, नियुक्तिकरण, समन्वय एवं नियंत्रण",
+      "summary": "Management functions are interrelated activities necessary for achieving organisational objectives. Planning determines future actions, organising establishes authority relationships, staffing ensures proper manpower, coordination integrates efforts, and control measures performance. Questions generally assess sequence, definitions, and application of management functions in business situations.",
+      "keyPoints": [
+        "Planning is deciding in advance what to do, how to do, and who will do it.",
+        "Planning reduces uncertainty and provides direction.",
+        "Organising involves identification and grouping of activities.",
+        "Delegation includes authority, responsibility, and accountability.",
+        "Staffing includes recruitment, selection, training, promotion, and appraisal.",
+        "Coordination integrates individual and departmental efforts toward common objectives.",
+        "Control compares actual performance with standards and takes corrective action.",
+        "Management by Exception focuses managerial attention on significant deviations.",
+        "Budgetary control and standard costing are control techniques.",
+        "Decision-making is a core managerial activity."
+      ],
+      "formulasOrRules": [
+        "Control Process: Establish standards → Measure performance → Compare → Correct deviations.",
+        "Authority flows downward while accountability flows upward.",
+        "Scalar chain represents formal line of authority from top to bottom."
+      ],
+      "landmarkFacts": [
+        "Coordination was called the essence of management by many management scholars.",
+        "Management by Objectives (MBO) was developed by Peter Drucker.",
+        "POSDCORB concept was given by Luther Gulick and Lyndall Urwick.",
+        "Recruitment creates a pool of candidates; selection chooses suitable candidate.",
+        "Formal organisation arises from organisational structure while informal organisation develops naturally."
+      ],
+      "commonTraps": [
+        "Confusing delegation with decentralisation.",
+        "Assuming staffing is only recruitment; it includes training and appraisal also.",
+        "Treating coordination as separate from all functions rather than inherent in all.",
+        "Confusing authority with responsibility."
+      ]
+    },
+    {
+      "topicId": "bom_motivation_leadership",
+      "title": "Motivation Theories (Maslow, Herzberg, McGregor, Vroom) & Leadership Styles",
+      "titleHi": "अभिप्रेरणा एवं नेतृत्व के सिद्धांत",
+      "summary": "Motivation explains forces that stimulate individuals to work toward organisational goals. Leadership influences behaviour and guides employees toward achievement of objectives. Maslow, Herzberg, McGregor, and Vroom developed influential theories explaining human motivation and managerial assumptions. Comparative questions on theory assumptions and leadership styles are highly important for UPESSC.",
+      "keyPoints": [
+        "Maslow proposed hierarchy of needs theory with five levels of needs.",
+        "Maslow’s hierarchy order: physiological, safety, social, esteem, self-actualisation.",
+        "Herzberg developed Two-Factor Theory distinguishing hygiene and motivator factors.",
+        "McGregor proposed Theory X and Theory Y assumptions about workers.",
+        "Vroom developed Expectancy Theory based on expectancy, instrumentality, and valence.",
+        "Leadership styles include autocratic, democratic, and laissez-faire leadership.",
+        "Motivation may be financial or non-financial.",
+        "Morale reflects employee attitude and satisfaction toward organisation.",
+        "Communication is essential for effective leadership.",
+        "Informal leaders emerge naturally within groups."
+      ],
+      "formulasOrRules": [
+        "Vroom Motivation Force = Expectancy × Instrumentality × Valence.",
+        "Herzberg hygiene factors prevent dissatisfaction but do not create high motivation."
+      ],
+      "landmarkFacts": [
+        "Maslow’s theory was presented in 1943.",
+        "Herzberg’s theory is also called Motivation-Hygiene Theory.",
+        "Douglas McGregor introduced Theory X and Theory Y in 1960.",
+        "Victor Vroom proposed Expectancy Theory in 1964.",
+        "Democratic leadership encourages participation in decision-making."
+      ],
+      "commonTraps": [
+        "Confusing Herzberg motivators with hygiene factors.",
+        "Assuming Theory X and Theory Y are leadership styles rather than managerial assumptions.",
+        "Treating morale and motivation as identical concepts.",
+        "Believing laissez-faire leadership means absence of leadership responsibility."
+      ]
+    },
+    {
+      "topicId": "bom_entrep_cpa",
+      "title": "Entrepreneurship, Office Organisation & Consumer Protection Act, 2019",
+      "titleHi": "उद्यमिता, कार्यालय संगठन एवं उपभोक्ता संरक्षण अधिनियम 2019",
+      "summary": "Entrepreneurship involves innovation, risk-bearing, and organisation of business resources to create value. Office organisation ensures efficient handling of communication, records, and administrative work. Consumer Protection Act, 2019 strengthened consumer rights, introduced Central Consumer Protection Authority, and recognised e-commerce liabilities. Questions commonly focus on consumer rights, redressal commissions, and entrepreneur characteristics.",
+      "keyPoints": [
+        "Entrepreneur bears risk and organises factors of production.",
+        "Joseph Schumpeter associated entrepreneurship with innovation.",
+        "Office functions include communication, record keeping, filing, coordination, and clerical support.",
+        "Office layout should ensure efficiency, supervision, and economy of space.",
+        "Consumer Protection Act, 2019 replaced Consumer Protection Act, 1986.",
+        "Consumer rights include right to safety, information, choice, hearing, redressal, and consumer education.",
+        "Central Consumer Protection Authority (CCPA) was established under CPA 2019.",
+        "CPA 2019 introduced provisions for product liability and e-commerce.",
+        "District Consumer Disputes Redressal Commission jurisdiction under CPA 2019 is up to ₹50 lakh.",
+        "National Commission hears appeals against State Commission orders."
+      ],
+      "formulasOrRules": [
+        "Entrepreneurship = Innovation + Risk-bearing + Organisation.",
+        "Product liability may arise against manufacturer, service provider, or seller under CPA 2019."
+      ],
+      "landmarkFacts": [
+        "Consumer Protection Act, 2019 came into force on 20 July 2020.",
+        "CCPA can order recall of unsafe goods and discontinuation of unfair practices.",
+        "E-commerce entities are covered under Consumer Protection (E-Commerce) Rules, 2020.",
+        "National Consumer Helpline operates for consumer grievance assistance.",
+        "Schumpeter called entrepreneur an innovator responsible for creative destruction."
+      ],
+      "commonTraps": [
+        "Confusing CPA 1986 provisions with CPA 2019 revised provisions.",
+        "Assuming only buyers of goods are consumers; service users are also consumers under conditions.",
+        "Treating entrepreneur and manager as identical roles.",
+        "Confusing District Commission pecuniary jurisdiction limits."
+      ]
+    }
+  ]
+}

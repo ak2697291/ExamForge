@@ -1,0 +1,237 @@
+{
+  "id": "up-tgt-commerce",
+  "name": "UP TGT Commerce (2026 Revised Pattern)",
+  "nameHi": "यूपी टीजीटी वाणिज्य (UPESSC 2026 संशोधित पैटर्न)",
+  "conductingBody": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+  "subjectCode": "10",
+  "advtReference": "UPESSC Advt. No. 07/2026",
+  "languages": ["en", "hi"],
+  "defaultLanguage": "bilingual",
+  "examPattern": {
+    "totalQuestions": 120,
+    "durationMinutes": 120,
+    "marksCorrect": 3,
+    "marksIncorrect": -1,
+    "marksUnattempted": 0,
+    "maxMarks": 360,
+    "passingBenchmarkPct": 65,
+    "selectionBenchmarkPct": 78
+  },
+  "difficultyDistribution": {
+    "easy": 0.25,
+    "medium": 0.50,
+    "hard": 0.25
+  },
+  "questionTypeDistribution": {
+    "conceptual": 0.40,
+    "multi_statement": 0.25,
+    "numerical_case": 0.20,
+    "match_classification": 0.15
+  },
+  "sections": [
+    {
+      "id": "part_1_gs",
+      "name": "Part I: General Studies & GK",
+      "nameHi": "भाग I: सामान्य अध्ययन एवं सामान्य ज्ञान",
+      "questionCount": 30,
+      "marks": 90,
+      "subjects": [
+        {
+          "id": "gs_history",
+          "name": "Indian History & National Movement",
+          "nameHi": "भारतीय इतिहास एवं राष्ट्रीय आंदोलन",
+          "questionCount": 5,
+          "targetBankSize": 120,
+          "topics": [
+            { "id": "gs_hist_indus_vedic", "name": "Indus Valley, Vedic & Ancient Inscriptions", "nameHi": "सिंधु घाटी, वैदिक काल एवं प्राचीन अभिलेख", "quota": 1 },
+            { "id": "gs_hist_maurya_gupta", "name": "Mauryan, Gupta & South Indian Dynasties (Chola/Pallava)", "nameHi": "मौर्य, गुप्त एवं दक्षिण भारतीय राजवंश", "quota": 1 },
+            { "id": "gs_hist_medieval", "name": "Delhi Sultanate, Mughal Empire & Bhakti-Sufi Movement", "nameHi": "दिल्ली सल्तनत, मुगल साम्राज्य एवं भक्ति-सूफी आंदोलन", "quota": 1 },
+            { "id": "gs_hist_modern_1857", "name": "British Rule, Socio-Religious Reforms & 1857 Revolt", "nameHi": "ब्रिटिश शासन, समाज सुधार एवं 1857 की क्रांति", "quota": 1 },
+            { "id": "gs_hist_national_movement", "name": "Indian National Movement (1885–1947)", "nameHi": "भारतीय राष्ट्रीय आंदोलन (1885–1947)", "quota": 1 }
+          ]
+        },
+        {
+          "id": "gs_geography",
+          "name": "Geography (India, World & Environment)",
+          "nameHi": "भूगोल (भारत, विश्व एवं पर्यावरण)",
+          "questionCount": 4,
+          "targetBankSize": 100,
+          "topics": [
+            { "id": "gs_geo_physical_india", "name": "Physiography, Drainage Systems & Climate of India", "nameHi": "भारत का भौतिक स्वरूप, अपवाह तंत्र एवं जलवायु", "quota": 1 },
+            { "id": "gs_geo_resources_agri", "name": "Soils, Agriculture, Minerals & Industries of India", "nameHi": "मृदा, कृषि, खनिज एवं उद्योग", "quota": 1 },
+            { "id": "gs_geo_world", "name": "World Geography, Standard Meridians & Atmospheric Layers", "nameHi": "विश्व भूगोल, मानक याम्योत्तर एवं वायुमंडल", "quota": 1 },
+            { "id": "gs_geo_ecology", "name": "Ecology, Biosphere Reserves, Biodiversity & Climate Conventions", "nameHi": "पारिस्थितिकी, बायोस्फीयर रिजर्व एवं जैव विविधता", "quota": 1 }
+          ]
+        },
+        {
+          "id": "gs_polity",
+          "name": "Indian Polity & Constitution",
+          "nameHi": "भारतीय राजव्यवस्था एवं संविधान",
+          "questionCount": 4,
+          "targetBankSize": 100,
+          "topics": [
+            { "id": "gs_pol_preamble_rights", "name": "Constitutional Framework, Preamble, Fundamental Rights & DPSP", "nameHi": "संविधान, प्रस्तावना, मौलिक अधिकार एवं नीति निदेशक तत्व", "quota": 1 },
+            { "id": "gs_pol_union_parliament", "name": "President, Parliament, Bills & Constitutional Amendments (Art. 368)", "nameHi": "राष्ट्रपति, संसद, विधेयक एवं संविधान संशोधन", "quota": 1 },
+            { "id": "gs_pol_judiciary_federal", "name": "Supreme Court, High Courts, Centre-State Relations & Schedules", "nameHi": "न्यायपालिका, केंद्र-राज्य संबंध एवं अनुसूचियाँ", "quota": 1 },
+            { "id": "gs_pol_local_bodies", "name": "Panchayati Raj, Urban Local Bodies & Constitutional Commissions", "nameHi": "पंचायती राज, नगरीय निकाय एवं संवैधानिक आयोग", "quota": 1 }
+          ]
+        },
+        {
+          "id": "gs_economy",
+          "name": "Indian Economy & Sustainable Development",
+          "nameHi": "भारतीय अर्थव्यवस्था एवं सतत विकास",
+          "questionCount": 4,
+          "targetBankSize": 100,
+          "topics": [
+            { "id": "gs_eco_ni_planning", "name": "National Income Aggregates, Five-Year Plans & NITI Aayog", "nameHi": "राष्ट्रीय आय, पंचवर्षीय योजनाएँ एवं नीति आयोग", "quota": 1 },
+            { "id": "gs_eco_reforms_budget", "name": "LPG Reforms 1991, Union Budget, GST & Fiscal Policy", "nameHi": "आर्थिक सुधार, केंद्रीय बजट, जीएसटी एवं राजकोषीय नीति", "quota": 1 },
+            { "id": "gs_eco_poverty_sdg", "name": "Poverty, Unemployment, Inflation & Sustainable Development Goals", "nameHi": "निर्धनता, बेरोजगारी, मुद्रास्फीति एवं सतत विकास लक्ष्य", "quota": 1 },
+            { "id": "gs_eco_schemes_trade", "name": "Flagship Welfare Schemes, Financial Inclusion & External Sector", "nameHi": "प्रमुख कल्याणकारी योजनाएँ एवं वित्तीय समावेशन", "quota": 1 }
+          ]
+        },
+        {
+          "id": "gs_science_ict",
+          "name": "General Science, Technology & ICT",
+          "nameHi": "सामान्य विज्ञान, प्रौद्योगिकी एवं आईसीटी",
+          "questionCount": 5,
+          "targetBankSize": 120,
+          "topics": [
+            { "id": "gs_sci_physics", "name": "Everyday Physics: Optics, Electricity, Units & Mechanics", "nameHi": "दैनिक भौतिकी: प्रकाशिकी, विद्युत एवं यांत्रिकी", "quota": 1 },
+            { "id": "gs_sci_chemistry", "name": "Everyday Chemistry: Acids-Bases, Alloys, Polymers & Environment", "nameHi": "दैनिक रसायन: अम्ल-क्षार, मिश्रधातु एवं बहुलक", "quota": 1 },
+            { "id": "gs_sci_biology", "name": "Human Physiology, Hormones, Vitamins, Diseases & Genetics", "nameHi": "मानव शरीर क्रिया विज्ञान, हार्मोन, विटामिन एवं रोग", "quota": 1 },
+            { "id": "gs_sci_ict_basics", "name": "ICT & Computers: RAM/ROM, Networking, Web, Cybersecurity & AI", "nameHi": "कंप्यूटर एवं आईसीटी: मेमोरी, नेटवर्किंग एवं साइबर सुरक्षा", "quota": 1 },
+            { "id": "gs_sci_edtech_space", "name": "Digital Education (MOOC, SWAYAM, NEP 2020) & Space/Defence Tech", "nameHi": "डिजिटल शिक्षा (MOOC, SWAYAM, NEP 2020) एवं अंतरिक्ष प्रौद्योगिकी", "quota": 1 }
+          ]
+        },
+        {
+          "id": "gs_up_gk",
+          "name": "Uttar Pradesh Specific GK",
+          "nameHi": "उत्तर प्रदेश विशेष सामान्य ज्ञान",
+          "questionCount": 4,
+          "targetBankSize": 100,
+          "topics": [
+            { "id": "gs_up_history_culture", "name": "UP History, Heritage, Folk Dances, Fairs & Gharana Traditions", "nameHi": "उ.प्र. का इतिहास, संस्कृति, लोक नृत्य, मेले एवं घराने", "quota": 1 },
+            { "id": "gs_up_geography_rivers", "name": "UP Geography, Rivers, Wildlife Sanctuaries & Agro-Climatic Zones", "nameHi": "उ.प्र. का भूगोल, नदियाँ, वन्यजीव अभयारण्य एवं जलवायु क्षेत्र", "quota": 1 },
+            { "id": "gs_up_economy_odop", "name": "UP Economy, ODOP (One District One Product), Industries & Expressways", "nameHi": "उ.प्र. की अर्थव्यवस्था, ODOP, उद्योग एवं एक्सप्रेसवे", "quota": 1 },
+            { "id": "gs_up_polity_demographics", "name": "UP Census 2011 Demographics, Administration & State Schemes", "nameHi": "उ.प्र. जनगणना, प्रशासन एवं राज्य योजनाएँ", "quota": 1 }
+          ]
+        },
+        {
+          "id": "gs_current_affairs",
+          "name": "Current Affairs (National & International)",
+          "nameHi": "समसामयिकी (राष्ट्रीय एवं अंतर्राष्ट्रीय)",
+          "questionCount": 4,
+          "targetBankSize": 100,
+          "topics": [
+            { "id": "gs_ca_national_polity", "name": "National Events, New Laws, Summits & Commissions (2025–2026)", "nameHi": "राष्ट्रीय घटनाक्रम, नए अधिनियम एवं सम्मेलन (2025–2026)", "quota": 1 },
+            { "id": "gs_ca_international", "name": "International Organizations, Global Indices & Diplomacy (2025–2026)", "nameHi": "अंतर्राष्ट्रीय संगठन, वैश्विक सूचकांक एवं कूटनीति", "quota": 1 },
+            { "id": "gs_ca_awards_sports", "name": "Nobel Prizes, National Awards, Books & Major Sports Events", "nameHi": "नोबेल पुरस्कार, राष्ट्रीय सम्मान एवं प्रमुख खेल आयोजन", "quota": 1 },
+            { "id": "gs_ca_sci_economy", "name": "Science/Tech Milestones, Economic Updates & UP Current Developments", "nameHi": "विज्ञान-प्रौद्योगिकी, आर्थिक समाचार एवं उ.प्र. समसामयिकी", "quota": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part_2_commerce",
+      "name": "Part II: Commerce (Subject Code 10)",
+      "nameHi": "भाग II: वाणिज्य (विषय कोड 10)",
+      "questionCount": 90,
+      "marks": 270,
+      "subjects": [
+        {
+          "id": "com_accounting",
+          "name": "Unit 1: Book-Keeping & Accountancy",
+          "nameHi": "इकाई 1: पुस्तपालन एवं लेखाशास्त्र",
+          "questionCount": 20,
+          "targetBankSize": 480,
+          "topics": [
+            { "id": "acc_concepts_standards", "name": "Accounting Concepts, Conventions & Indian Accounting Standards (AS / Ind AS)", "nameHi": "लेखांकन की अवधारणाएँ, परंपराएँ एवं भारतीय लेखा मानक", "quota": 3 },
+            { "id": "acc_double_entry_books", "name": "Double Entry System, Journal, Subsidiary Books, Ledger & Trial Balance", "nameHi": "दोहरा लेखा प्रणाली, रोजनामचा, सहायक बहियाँ, खाता बही एवं तलपट", "quota": 3 },
+            { "id": "acc_errors_brs_dep", "name": "Rectification of Errors, Bank Reconciliation Statement & Depreciation", "nameHi": "अशुद्धियों का संशोधन, बैंक समाधान विवरण एवं मूल्यह्रास", "quota": 2 },
+            { "id": "acc_final_accounts", "name": "Final Accounts with Adjustments & Capital vs Revenue Expenditure", "nameHi": "समायोजन सहित अंतिम खाते एवं पूँजीगत बनाम आयगत व्यय", "quota": 3 },
+            { "id": "acc_partnership_basic_adm", "name": "Partnership Accounts: Fundamentals, Goodwill & Admission of Partner", "nameHi": "साझेदारी खाते: मूल सिद्धांत, ख्याति एवं साझेदार का प्रवेश", "quota": 3 },
+            { "id": "acc_partnership_ret_diss", "name": "Partnership Accounts: Retirement, Death & Dissolution (Garner vs Murray)", "nameHi": "साझेदारी खाते: अवकाश ग्रहण, मृत्यु एवं फर्म का विघटन", "quota": 2 },
+            { "id": "acc_company_shares_deb", "name": "Company Accounts: Issue, Forfeiture & Reissue of Shares and Debentures", "nameHi": "कंपनी खाते: अंशों का निर्गमन, हरण, पुनर्निर्गमन एवं ऋणपत्र", "quota": 2 },
+            { "id": "acc_special_npo_hp_royalty", "name": "Non-Profit Organisations, Hire Purchase, Installment, Royalty & Ratio Analysis", "nameHi": "गैर-व्यापारिक संस्थाएँ, किराया-क्रय, स्वामी-शुल्क एवं अनुपात विश्लेषण", "quota": 2 }
+          ]
+        },
+        {
+          "id": "com_bom",
+          "name": "Unit 2: Business Organisation & Management",
+          "nameHi": "इकाई 2: व्यावसायिक संगठन एवं प्रबंधन",
+          "questionCount": 18,
+          "targetBankSize": 420,
+          "topics": [
+            { "id": "bom_trade_env", "name": "Nature of Business, Auxiliaries to Trade & Business Environment", "nameHi": "व्यापार की प्रकृति, सहायक क्रियाएँ एवं व्यावसायिक परिवेश", "quota": 2 },
+            { "id": "bom_forms_org", "name": "Forms of Business Organisation: Sole Proprietorship, Partnership, Company & Cooperatives", "nameHi": "व्यावसायिक संगठन के स्वरूप: एकाकी, साझेदारी, कंपनी एवं सहकारी समितियाँ", "quota": 3 },
+            { "id": "bom_domestic_foreign", "name": "Domestic Trade (Wholesale/Retail) & Foreign Trade (Import-Export, WTO)", "nameHi": "देशी एवं विदेशी व्यापार (आयात-निर्यात प्रक्रिया एवं WTO)", "quota": 2 },
+            { "id": "bom_marketing_adv", "name": "Marketing Mix (4Ps), Promotion Mix, Advertising & Salesmanship", "nameHi": "विपणन मिश्र, संवर्धन मिश्र, विज्ञापन एवं विक्रय कला", "quota": 2 },
+            { "id": "bom_mgmt_theories", "name": "Management Nature, Scope & Theories (Taylor, Fayol, Weber, Mayo)", "nameHi": "प्रबंध की प्रकृति, क्षेत्र एवं सिद्धांत (टेलर, फेयोल, वेबर, मेयो)", "quota": 3 },
+            { "id": "bom_mgmt_functions", "name": "Functions of Management: Planning, Organising, Staffing, Coordination & Control", "nameHi": "प्रबंध के कार्य: नियोजन, संगठन, नियुक्तिकरण, समन्वय एवं नियंत्रण", "quota": 2 },
+            { "id": "bom_motivation_leadership", "name": "Motivation Theories (Maslow, Herzberg, McGregor, Vroom) & Leadership Styles", "nameHi": "अभिप्रेरणा एवं नेतृत्व के सिद्धांत", "quota": 2 },
+            { "id": "bom_entrep_cpa", "name": "Entrepreneurship, Office Organisation & Consumer Protection Act, 2019", "nameHi": "उद्यमिता, कार्यालय संगठन एवं उपभोक्ता संरक्षण अधिनियम 2019", "quota": 2 }
+          ]
+        },
+        {
+          "id": "com_economics",
+          "name": "Unit 3: Business Economics",
+          "nameHi": "इकाई 3: व्यावसायिक अर्थशास्त्र",
+          "questionCount": 16,
+          "targetBankSize": 380,
+          "topics": [
+            { "id": "eco_scope_utility", "name": "Business Economics Scope, Cardinal & Ordinal Utility, Indifference Curves & Consumer Surplus", "nameHi": "अर्थशास्त्र का क्षेत्र, उपयोगिता विश्लेषण, उदासीनता वक्र एवं उपभोक्ता की बचत", "quota": 3 },
+            { "id": "eco_demand_elasticity", "name": "Law of Demand, Demand Determinants & Elasticity (Price, Income, Cross)", "nameHi": "माँग का नियम एवं माँग की लोच (मूल्य, आय एवं आड़ी लोच)", "quota": 3 },
+            { "id": "eco_production", "name": "Production Function, Law of Variable Proportions, Returns to Scale & Isoquants", "nameHi": "उत्पादन फलन, परिवर्तनशील अनुपात का नियम एवं पैमाने के प्रतिफल", "quota": 2 },
+            { "id": "eco_cost_revenue", "name": "Cost Curves (Short-run & Long-run), Economies of Scale & Revenue Curves", "nameHi": "लागत एवं आगम वक्र (अल्पकालीन एवं दीर्घकालीन)", "quota": 2 },
+            { "id": "eco_markets_pricing", "name": "Market Structures & Pricing: Perfect Competition, Monopoly, Monopolistic & Oligopoly", "nameHi": "बाजार के स्वरूप एवं मूल्य निर्धारण (पूर्ण प्रतियोगिता, एकाधिकार, अल्पाधिकार)", "quota": 3 },
+            { "id": "eco_distribution", "name": "Factor Pricing & Distribution Theories (Rent, Wages, Interest, Profit)", "nameHi": "वितरण के सिद्धांत (लगान, मजदूरी, ब्याज एवं लाभ)", "quota": 2 },
+            { "id": "eco_population_cycles", "name": "Population Theories (Malthus, Optimum), Trade Cycles & National Income Concepts", "nameHi": "जनसंख्या सिद्धांत, व्यापार चक्र एवं राष्ट्रीय आय", "quota": 1 }
+          ]
+        },
+        {
+          "id": "com_money_banking",
+          "name": "Unit 4: Money, Banking & International Finance",
+          "nameHi": "इकाई 4: मुद्रा, बैंकिंग एवं अंतर्राष्ट्रीय वित्त",
+          "questionCount": 14,
+          "targetBankSize": 320,
+          "topics": [
+            { "id": "mb_money_gresham", "name": "Money: Evolution, Functions, Types, Monetary Standards & Gresham's Law", "nameHi": "मुद्रा के कार्य, प्रकार, मौद्रिक मान एवं ग्रेशम का नियम", "quota": 2 },
+            { "id": "mb_qtm_inflation", "name": "Quantity Theory of Money (Fisher, Cambridge, Keynes), Inflation & Deflation", "nameHi": "मुद्रा का परिमाण सिद्धांत, मुद्रास्फीति एवं अवस्फीति", "quota": 3 },
+            { "id": "mb_commercial_banks", "name": "Commercial Banks: Functions, Credit Creation, NPAs & Basel Norms", "nameHi": "व्यावसायिक बैंक: कार्य, साख सृजन, एनपीए एवं बेसल मानक", "quota": 3 },
+            { "id": "mb_rbi_monetary", "name": "Central Banking & RBI: Functions, Quantitative & Qualitative Credit Control Tools", "nameHi": "केंद्रीय बैंकिंग एवं आरबीआई के कार्य तथा मौद्रिक नीति उपकरण", "quota": 3 },
+            { "id": "mb_digital_banking", "name": "Digital Banking, E-Banking (NEFT, RTGS, IMPS, UPI, CBDC) & Indian Financial Markets", "nameHi": "डिजिटल बैंकिंग, ई-बैंकिंग एवं भारतीय वित्तीय बाजार", "quota": 1 },
+            { "id": "mb_imf_worldbank", "name": "IMF, World Bank Group, Balance of Payments & Exchange Rate Systems", "nameHi": "आईएमएफ, विश्व बैंक, भुगतान संतुलन एवं विनिमय दर प्रणाली", "quota": 2 }
+          ]
+        },
+        {
+          "id": "com_statistics",
+          "name": "Unit 5: Business Statistics",
+          "nameHi": "इकाई 5: व्यावसायिक सांख्यिकी",
+          "questionCount": 12,
+          "targetBankSize": 280,
+          "topics": [
+            { "id": "stat_intro_sampling", "name": "Nature of Statistics, Data Collection, Sampling Methods (Probability & Non-Probability)", "nameHi": "सांख्यिकी की प्रकृति, समंक संकलन एवं प्रतिचयन विधियाँ", "quota": 2 },
+            { "id": "stat_classification_graphs", "name": "Classification, Frequency Distribution, Tabulation & Diagrammatic/Graphic Presentation", "nameHi": "वर्गीकरण, बारंबारता बंटन, सारणीयन एवं चित्रमय प्रदर्शन", "quota": 2 },
+            { "id": "stat_central_tendency", "name": "Measures of Central Tendency: AM, GM, HM, Median, Mode & Partition Values", "nameHi": "केंद्रीय प्रवृत्ति के माप: माध्य, माध्यिका, बहुलक एवं विभाजन मूल्य", "quota": 3 },
+            { "id": "stat_dispersion_skewness", "name": "Measures of Dispersion (Range, QD, MD, SD, CV) & Skewness (Pearson, Bowley)", "nameHi": "अपकिरण के माप (प्रमाप विचलन, विचरण गुणांक) एवं विषमता", "quota": 3 },
+            { "id": "stat_corr_index", "name": "Correlation (Karl Pearson, Spearman), Regression Basics & Index Numbers (Fisher/Laspeyres/Paasche)", "nameHi": "सहसंबंध, प्रतीपगमन एवं सूचकांक (फिशर, लास्पेयर, पाशे)", "quota": 2 }
+          ]
+        },
+        {
+          "id": "com_auditing",
+          "name": "Unit 6: Auditing",
+          "nameHi": "इकाई 6: अंकेक्षण",
+          "questionCount": 10,
+          "targetBankSize": 240,
+          "topics": [
+            { "id": "aud_intro_types", "name": "Auditing Meaning, Objectives, Scope, Book-keeping vs Auditing & Types of Audit", "nameHi": "अंकेक्षण का अर्थ, उद्देश्य, क्षेत्र एवं अंकेक्षण के प्रकार", "quota": 2 },
+            { "id": "aud_internal_control", "name": "Internal Check, Internal Control, Internal Audit, Audit Programme & Working Papers", "nameHi": "आंतरिक निरीक्षण, आंतरिक नियंत्रण, अंकेक्षण कार्यक्रम एवं कार्यपत्रक", "quota": 2 },
+            { "id": "aud_vouching", "name": "Vouching: Meaning, Importance & Vouching of Cash Book, Purchases, Sales & Wages", "nameHi": "प्रमाणन (Vouching): अर्थ, महत्व एवं प्रारंभिक बहियों का प्रमाणन", "quota": 2 },
+            { "id": "aud_verification_val", "name": "Verification & Valuation of Assets and Liabilities (Fixed, Current, Intangible)", "nameHi": "संपत्तियों एवं दायित्वों का सत्यापन एवं मूल्यांकन", "quota": 2 },
+            { "id": "aud_company_auditor", "name": "Company Auditor (Companies Act 2013), Audit Reports (Opinions) & Landmark Legal Cases", "nameHi": "कंपनी अंकेक्षक, अंकेक्षण प्रतिवेदन (राय के प्रकार) एवं प्रमुख न्यायिक निर्णय", "quota": 2 }
+          ]
+        }
+      ]
+    }
+  ]
+}

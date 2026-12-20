@@ -1,0 +1,17 @@
+{
+  "defaultExamId": "up-tgt-commerce",
+  "exams": [
+    {
+      "id": "up-tgt-commerce",
+      "configFile": "up-tgt-commerce.json",
+      "status": "active",
+      "badge": "UPESSC 2026 Pattern"
+    },
+    {
+      "id": "up-pgt-commerce",
+      "configFile": "up-pgt-commerce.template.json",
+      "status": "template",
+      "badge": "Extensible Template"
+    }
+  ]
+}

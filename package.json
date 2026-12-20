@@ -1,0 +1,17 @@
+{
+  "name": "examforge-up-tgt-commerce",
+  "version": "1.0.0",
+  "description": "Extensible AI Exam Paper Generator, Verified Question Bank, Theory Library & Calibration Analytics Platform (UPESSC UP TGT Commerce 2026 Ready)",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "seed": "node scripts/seed_db.mjs",
+    "generate:theory": "node scripts/generate_theory.mjs",
+    "generate:questions": "node scripts/generate_questions.mjs",
+    "verify:questions": "node scripts/verify_questions.mjs",
+    "stats": "node scripts/bank_stats.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

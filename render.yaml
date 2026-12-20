@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: examforge-up-tgt-commerce
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 3080
+      - key: HOST
+        value: 0.0.0.0
+      - key: AZURE_OPENAI_ENDPOINT
+        sync: false
+      - key: AZURE_OPENAI_API_KEY
+        sync: false
+      - key: AZURE_OPENAI_MAX_TOKENS
+        value: 10000

@@ -1,0 +1,174 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "com_auditing",
+  "subjectName": "Unit 6: Auditing",
+  "subjectNameHi": "इकाई 6: अंकेक्षण",
+  "overview": "UPESSC UP TGT Commerce Unit 6 focuses on conceptual clarity, statutory provisions of the Companies Act, 2013, practical audit procedures and distinction-based MCQs. Questions are frequently asked on objectives and types of audit, internal control systems, vouching, verification and valuation of assets, auditor’s appointment and audit report opinions. Analytical questions often test differences among bookkeeping, auditing, internal audit and internal control along with legal provisions and landmark case laws.",
+  "generatedAt": "2026-12-20T11:01:04.789Z",
+  "topics": [
+    {
+      "topicId": "aud_intro_types",
+      "title": "Auditing Meaning, Objectives, Scope, Book-keeping vs Auditing & Types of Audit",
+      "titleHi": "अंकेक्षण का अर्थ, उद्देश्य, क्षेत्र एवं अंकेक्षण के प्रकार",
+      "summary": "Auditing is the independent examination of books of accounts and financial statements to express an opinion on their truth and fairness. The primary objective is to detect and prevent errors and frauds and ensure reliability of financial statements. Scope of auditing has widened from mere checking of arithmetical accuracy to evaluation of internal controls, compliance and operational efficiency. Questions commonly test definitions, objectives, distinctions from bookkeeping and classification of audits.",
+      "keyPoints": [
+        "The term audit is derived from the Latin word 'Audire' meaning 'to hear'.",
+        "According to ICAI, auditing is an independent examination of financial information of any entity with a view to express an opinion.",
+        "Primary objective of audit is expression of opinion on true and fair view of financial statements.",
+        "Secondary objectives include detection and prevention of frauds and errors.",
+        "Bookkeeping records financial transactions whereas auditing examines and verifies recorded transactions.",
+        "Audit may be classified as statutory audit, internal audit, continuous audit, periodical audit, interim audit and management audit.",
+        "Statutory audit of companies is mandatory under the Companies Act, 2013.",
+        "Continuous audit is conducted throughout the year and is suitable for large organizations.",
+        "Management audit evaluates managerial efficiency and operational effectiveness.",
+        "Cost audit is governed by Section 148 of the Companies Act, 2013."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Companies Act, 2013 governs statutory audit of companies in India.",
+        "Cost Audit provisions are covered under Section 148 of the Companies Act, 2013.",
+        "ICAI issues Standards on Auditing (SAs) applicable in India.",
+        "Difference between bookkeeping and auditing is a frequently repeated UP TGT conceptual question."
+      ],
+      "commonTraps": [
+        "Confusing bookkeeping with auditing; bookkeeping records transactions while auditing verifies them.",
+        "Assuming fraud detection is the sole objective of audit; main objective is expression of opinion.",
+        "Treating internal audit as compulsory for all entities; applicability depends on prescribed criteria.",
+        "Confusing continuous audit with interim audit; interim audit relates to part of accounting year only."
+      ]
+    },
+    {
+      "topicId": "aud_internal_control",
+      "title": "Internal Check, Internal Control, Internal Audit, Audit Programme & Working Papers",
+      "titleHi": "आंतरिक निरीक्षण, आंतरिक नियंत्रण, अंकेक्षण कार्यक्रम एवं कार्यपत्रक",
+      "summary": "Internal control refers to the overall system designed to safeguard assets, ensure accuracy and promote operational efficiency. Internal check is a part of internal control under which work of one employee is automatically checked by another. Internal audit is an independent appraisal function within the organization. Audit programme and working papers provide systematic guidance and documentary evidence of audit work performed.",
+      "keyPoints": [
+        "Internal control includes organization plan, methods and procedures adopted by management.",
+        "Internal check is a system of allocation of duties where no single person completes an entire transaction.",
+        "Objectives of internal control include safeguarding assets, prevention of fraud and accuracy of accounting records.",
+        "Internal audit is an independent evaluation function conducted within the organization.",
+        "Section 138 of the Companies Act, 2013 deals with internal audit.",
+        "Audit programme is a written plan specifying audit procedures to be followed.",
+        "Advantages of audit programme include division of work, fixation of responsibility and uniformity in audit work.",
+        "Working papers are documents prepared or obtained by auditor during audit.",
+        "Working papers serve as evidence in legal disputes and support audit opinion.",
+        "Good internal control reduces the extent of detailed checking by auditor."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Section 138 of the Companies Act, 2013 prescribes internal audit requirements.",
+        "SA 230 deals with Audit Documentation and working papers.",
+        "Internal check is a subset of internal control.",
+        "Audit programme may be fixed or flexible depending on nature of audit."
+      ],
+      "commonTraps": [
+        "Treating internal check and internal audit as identical concepts.",
+        "Assuming working papers belong to client; they are property of auditor.",
+        "Believing strong internal control eliminates need for audit completely.",
+        "Confusing audit programme with audit report."
+      ]
+    },
+    {
+      "topicId": "aud_vouching",
+      "title": "Vouching: Meaning, Importance & Vouching of Cash Book, Purchases, Sales & Wages",
+      "titleHi": "प्रमाणन (Vouching): अर्थ, महत्व एवं प्रारंभिक बहियों का प्रमाणन",
+      "summary": "Vouching is the examination of documentary evidence supporting accounting entries to establish authenticity and accuracy of transactions. It is considered the backbone of auditing because it helps detect frauds, errors and fictitious entries. In practice, auditors verify cash book transactions, purchase and sales records and wage payments through supporting vouchers and internal checks. UPESSC questions often focus on audit procedures and fraud detection techniques in vouching.",
+      "keyPoints": [
+        "Vouching means verification of entries in books of accounts with documentary evidence.",
+        "The main objective of vouching is to establish authenticity, authority and accuracy of transactions.",
+        "Cash receipts should be vouched with counterfoils, receipt books and bank pay-in slips.",
+        "Cash payments are verified with vouchers, invoices, receipts and authorization signatures.",
+        "Purchases are vouched with purchase invoices, goods inward register and purchase orders.",
+        "Sales are checked with sales invoices, dispatch documents and sales register.",
+        "Wages are vouched with wage sheets, attendance records and time cards.",
+        "Auditor should verify cancellation of paid vouchers to prevent duplicate payments.",
+        "Internal check over cash transactions is essential due to high risk of misappropriation.",
+        "Missing vouchers require alternative evidence and auditor’s inquiry."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Vouching is traditionally called the backbone or essence of auditing.",
+        "Frauds in wages often occur through ghost workers or inflated overtime claims.",
+        "Cash transactions require stricter scrutiny because of higher fraud risk.",
+        "Properly authorized vouchers are essential audit evidence."
+      ],
+      "commonTraps": [
+        "Assuming vouching and verification are identical; vouching relates to transactions while verification relates to assets and liabilities.",
+        "Ignoring authorization signatures on vouchers.",
+        "Confusing capital expenditure with revenue expenditure during vouching.",
+        "Treating photocopies as sufficient audit evidence without verification."
+      ]
+    },
+    {
+      "topicId": "aud_verification_val",
+      "title": "Verification & Valuation of Assets and Liabilities (Fixed, Current, Intangible)",
+      "titleHi": "संपत्तियों एवं दायित्वों का सत्यापन एवं मूल्यांकन",
+      "summary": "Verification means confirming the existence, ownership and proper disclosure of assets and liabilities. Valuation refers to determining the correct monetary value of assets and liabilities according to accepted accounting principles. Auditors verify fixed assets, current assets and intangible assets through physical inspection, documentary evidence and valuation rules. Examination questions often test distinction between verification and valuation along with treatment of depreciation, stock and contingent liabilities.",
+      "keyPoints": [
+        "Verification establishes existence, ownership and possession of assets.",
+        "Valuation determines correct monetary value of assets and liabilities.",
+        "Fixed assets are verified through title deeds, physical inspection and asset registers.",
+        "Current assets such as stock are generally valued at cost or net realizable value whichever is lower as per accounting principles.",
+        "Intangible assets include goodwill, patents, trademarks and copyrights.",
+        "Depreciation on fixed assets must comply with Schedule II of the Companies Act, 2013.",
+        "Auditor should confirm liabilities from external evidence and supporting documents.",
+        "Contingent liabilities must be disclosed in notes to accounts.",
+        "Verification of cash in hand requires physical counting by auditor.",
+        "Provision for doubtful debts should be created for expected bad debts."
+      ],
+      "formulasOrRules": [
+        "Closing Stock Value = Cost or Net Realizable Value, whichever is lower",
+        "Depreciation under Straight Line Method = (Cost of Asset – Residual Value) / Useful Life",
+        "Depreciation under Written Down Value Method = Opening Book Value × Rate of Depreciation"
+      ],
+      "landmarkFacts": [
+        "Schedule II of Companies Act, 2013 provides useful life for depreciation purposes.",
+        "AS 2 / Ind AS 2 prescribes valuation of inventories at cost or NRV whichever is lower.",
+        "Verification and valuation are distinct but interrelated audit functions.",
+        "Intangible assets may require impairment assessment."
+      ],
+      "commonTraps": [
+        "Confusing verification with valuation.",
+        "Ignoring contingent liabilities because they are not actual liabilities.",
+        "Valuing stock at selling price instead of cost or NRV whichever is lower.",
+        "Assuming physical existence alone proves ownership of asset."
+      ]
+    },
+    {
+      "topicId": "aud_company_auditor",
+      "title": "Company Auditor (Companies Act 2013), Audit Reports (Opinions) & Landmark Legal Cases",
+      "titleHi": "कंपनी अंकेक्षक, अंकेक्षण प्रतिवेदन (राय के प्रकार) एवं प्रमुख न्यायिक निर्णय",
+      "summary": "The Companies Act, 2013 contains detailed provisions regarding appointment, qualifications, powers, duties and removal of company auditors. The auditor issues an audit report expressing opinion on the truth and fairness of financial statements. Audit opinions may be unmodified or modified depending upon material misstatements or scope limitations. Landmark legal cases define the auditor’s duties, negligence and standard of care expected in professional practice.",
+      "keyPoints": [
+        "Section 139 of the Companies Act, 2013 deals with appointment of auditors.",
+        "Section 141 specifies qualifications and disqualifications of auditors.",
+        "Section 143 prescribes powers and duties of auditors.",
+        "Section 147 provides punishment for contravention related to audit provisions.",
+        "An auditor has right of access to books of accounts and vouchers at all times.",
+        "Audit report may contain unmodified opinion, qualified opinion, adverse opinion or disclaimer of opinion.",
+        "Qualified opinion is issued when misstatement is material but not pervasive.",
+        "Adverse opinion is issued when misstatement is both material and pervasive.",
+        "Disclaimer of opinion is issued when auditor cannot obtain sufficient appropriate audit evidence.",
+        "Rotation of auditors is mandatory for specified classes of companies under the Companies Act, 2013."
+      ],
+      "formulasOrRules": [
+        "Individual Auditor Tenure in Listed Prescribed Companies = 1 term of 5 consecutive years",
+        "Audit Firm Tenure in Listed Prescribed Companies = 2 terms of 5 consecutive years each"
+      ],
+      "landmarkFacts": [
+        "Section 139: Appointment of auditors.",
+        "Section 141: Eligibility and disqualifications of auditors.",
+        "Section 143: Powers and duties of auditors.",
+        "Kingston Cotton Mill Co. case (1896): Auditor is a watchdog, not a bloodhound.",
+        "London and General Bank case (1895): Auditor must report true financial position to shareholders.",
+        "SA 700 deals with forming an opinion and reporting on financial statements."
+      ],
+      "commonTraps": [
+        "Confusing qualified opinion with adverse opinion.",
+        "Assuming auditor guarantees absolute accuracy of accounts.",
+        "Ignoring statutory disqualifications under Section 141.",
+        "Believing disclaimer of opinion means accounts are incorrect; it indicates inability to obtain sufficient evidence."
+      ]
+    }
+  ]
+}

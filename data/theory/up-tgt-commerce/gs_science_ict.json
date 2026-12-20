@@ -1,0 +1,195 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "gs_science_ict",
+  "subjectName": "General Science, Technology & ICT",
+  "subjectNameHi": "सामान्य विज्ञान, प्रौद्योगिकी एवं आईसीटी",
+  "overview": "UPESSC UP TGT revised pattern tests conceptual clarity in everyday science, ICT literacy, educational technology and current Indian scientific developments through analytical MCQs. Questions are commonly asked from applications of physics, chemistry and biology in daily life, computer fundamentals, cybersecurity, NEP 2020 initiatives and India’s space-defence achievements. Emphasis is placed on factual accuracy, scientific reasoning, abbreviations, units, definitions and technology-based government initiatives.",
+  "generatedAt": "2026-12-20T11:00:01.050Z",
+  "topics": [
+    {
+      "topicId": "gs_sci_physics",
+      "title": "Everyday Physics: Optics, Electricity, Units & Mechanics",
+      "titleHi": "दैनिक भौतिकी: प्रकाशिकी, विद्युत एवं यांत्रिकी",
+      "summary": "This topic covers practical applications of mechanics, optics, electricity and measurement systems used in daily life. Questions frequently test SI units, laws of motion, current electricity, household appliances and behavior of light through mirrors and lenses. Numerical reasoning and unit conversion are common in analytical MCQs. Conceptual differentiation between scalar-vector quantities and conductors-insulators is also important.",
+      "keyPoints": [
+        "SI unit system was internationally adopted in 1960 by the General Conference on Weights and Measures (CGPM).",
+        "Speed is a scalar quantity whereas velocity is a vector quantity.",
+        "Newton’s First Law explains inertia; Second Law gives F = ma; Third Law states action and reaction are equal and opposite.",
+        "Ohm’s Law states V = IR where V is voltage, I current and R resistance.",
+        "Electric power consumed by an appliance is measured in watt; commercial unit of energy is kilowatt-hour (kWh).",
+        "Convex lens is converging whereas concave lens is diverging.",
+        "Image formed by a plane mirror is virtual, erect and laterally inverted.",
+        "White light disperses into seven colours through a prism due to refraction.",
+        "Good conductors of electricity include copper and aluminium; rubber and plastic are insulators.",
+        "Acceleration due to gravity on Earth is approximately 9.8 m/s²."
+      ],
+      "formulasOrRules": [
+        "Force = mass × acceleration (F = ma)",
+        "Ohm’s Law: V = IR",
+        "Electric Power: P = VI",
+        "Kinetic Energy = 1/2 mv²",
+        "Density = Mass/Volume",
+        "Speed = Distance/Time",
+        "Magnification = Image height/Object height"
+      ],
+      "landmarkFacts": [
+        "Isaac Newton published laws of motion in 1687 in Principia Mathematica.",
+        "James Clerk Maxwell unified electricity and magnetism through Maxwell’s equations.",
+        "Anders Celsius proposed Celsius temperature scale in 1742.",
+        "The SI system contains seven base units including metre, kilogram and second.",
+        "Thomas Edison is associated with practical incandescent electric bulb development."
+      ],
+      "commonTraps": [
+        "Confusing mass with weight; weight changes with gravity while mass remains constant.",
+        "Treating watt and kilowatt-hour as identical units; watt measures power whereas kWh measures energy.",
+        "Assuming concave lenses always magnify objects; they generally form diminished virtual images.",
+        "Confusing conductor with semiconductor; semiconductors have intermediate conductivity and are temperature sensitive."
+      ]
+    },
+    {
+      "topicId": "gs_sci_chemistry",
+      "title": "Everyday Chemistry: Acids-Bases, Alloys, Polymers & Environment",
+      "titleHi": "दैनिक रसायन: अम्ल-क्षार, मिश्रधातु एवं बहुलक",
+      "summary": "This unit focuses on common chemical substances and their applications in industry, health and environment. Questions are often asked on pH scale, properties of acids and bases, important alloys, polymers and environmental chemistry. Candidates should know examples of biodegradable and non-biodegradable substances along with pollution control concepts. Everyday industrial chemicals and synthetic materials are highly relevant.",
+      "keyPoints": [
+        "Acids release H+ ions in aqueous solution whereas bases release OH− ions.",
+        "pH scale ranges from 0 to 14; pH 7 indicates neutrality.",
+        "Brass is an alloy of copper and zinc; bronze is copper and tin.",
+        "Stainless steel mainly contains iron, chromium and nickel.",
+        "Polythene is a polymer formed from ethene monomers.",
+        "PVC stands for Polyvinyl Chloride and is widely used in pipes and insulation.",
+        "Biodegradable substances can be decomposed by microorganisms whereas plastics generally are non-biodegradable.",
+        "Acid rain is mainly caused by sulphur dioxide and nitrogen oxides.",
+        "Catalysts increase reaction rate without being consumed permanently.",
+        "Water hardness is mainly due to calcium and magnesium salts."
+      ],
+      "formulasOrRules": [
+        "pH = -log[H+]",
+        "Neutralization: Acid + Base → Salt + Water",
+        "Rusting requires oxygen and moisture",
+        "Addition polymerization joins unsaturated monomers into long chains"
+      ],
+      "landmarkFacts": [
+        "Dmitri Mendeleev proposed the periodic table in 1869.",
+        "Bakelite was among the earliest synthetic plastics developed by Leo Baekeland in 1907.",
+        "Montreal Protocol was adopted in 1987 for protection of the ozone layer.",
+        "The Bhopal Gas Tragedy occurred in 1984 due to methyl isocyanate leakage.",
+        "Green chemistry emphasizes environmentally sustainable chemical processes."
+      ],
+      "commonTraps": [
+        "Confusing strong acids with concentrated acids; strength and concentration are different concepts.",
+        "Assuming all plastics are thermoplastics; Bakelite is a thermosetting plastic.",
+        "Interchanging brass and bronze compositions in alloy questions.",
+        "Believing distilled water conducts electricity efficiently; pure distilled water is a poor conductor."
+      ]
+    },
+    {
+      "topicId": "gs_sci_biology",
+      "title": "Human Physiology, Hormones, Vitamins, Diseases & Genetics",
+      "titleHi": "मानव शरीर क्रिया विज्ञान, हार्मोन, विटामिन एवं रोग",
+      "summary": "This section evaluates understanding of the human body, endocrine system, nutrition, diseases and basic genetics. Questions commonly involve deficiency diseases, functions of hormones, blood groups and heredity principles. Preventive healthcare, communicable diseases and biotechnology-based concepts are also important. Application-oriented biology questions are frequent in revised pattern exams.",
+      "keyPoints": [
+        "Insulin is secreted by the pancreas and regulates blood glucose level.",
+        "Thyroxine hormone is secreted by the thyroid gland and requires iodine.",
+        "Vitamin C deficiency causes scurvy while Vitamin D deficiency causes rickets.",
+        "Hemoglobin present in red blood cells transports oxygen.",
+        "ABO blood group system was discovered by Karl Landsteiner.",
+        "Genes are hereditary units located on chromosomes.",
+        "DNA stands for Deoxyribonucleic Acid and carries genetic information.",
+        "Malaria is caused by Plasmodium parasite and transmitted by female Anopheles mosquito.",
+        "AIDS is caused by Human Immunodeficiency Virus (HIV).",
+        "Vaccination develops immunity against specific diseases."
+      ],
+      "formulasOrRules": [
+        "Normal human body temperature is approximately 37°C or 98.6°F",
+        "Human heart normally has four chambers",
+        "Mendel’s monohybrid phenotypic ratio = 3:1"
+      ],
+      "landmarkFacts": [
+        "Gregor Mendel is known as the Father of Genetics for pea plant experiments.",
+        "Edward Jenner developed the first successful vaccine against smallpox in 1796.",
+        "The Human Genome Project was substantially completed in 2003.",
+        "World Health Organization (WHO) was established in 1948.",
+        "Louis Pasteur developed pasteurization and advanced germ theory."
+      ],
+      "commonTraps": [
+        "Confusing hormones with enzymes; hormones act as chemical messengers whereas enzymes are biocatalysts.",
+        "Mistaking Vitamin B12 deficiency disease with Vitamin C deficiency disease.",
+        "Assuming all bacteria are harmful; many bacteria are beneficial.",
+        "Confusing universal donor and universal recipient blood groups; O negative is universal donor and AB positive is universal recipient."
+      ]
+    },
+    {
+      "topicId": "gs_sci_ict_basics",
+      "title": "ICT & Computers: RAM/ROM, Networking, Web, Cybersecurity & AI",
+      "titleHi": "कंप्यूटर एवं आईसीटी: मेमोरी, नेटवर्किंग एवं साइबर सुरक्षा",
+      "summary": "This topic covers computer fundamentals, memory devices, networking concepts, internet technologies, cybersecurity and artificial intelligence basics. Questions generally test hardware-software differences, types of memory, web protocols, cyber threats and emerging digital technologies. Government digital initiatives and practical ICT literacy are also important. Analytical MCQs often involve abbreviations and applications of AI and networking.",
+      "keyPoints": [
+        "RAM is volatile memory whereas ROM is non-volatile memory.",
+        "CPU consists mainly of Arithmetic Logic Unit (ALU) and Control Unit (CU).",
+        "HTTP stands for HyperText Transfer Protocol; HTTPS provides encrypted communication.",
+        "IP address uniquely identifies a device on a network.",
+        "LAN covers a limited geographical area whereas WAN covers large distances.",
+        "Phishing is a cyberattack that attempts to steal sensitive information through deceptive communication.",
+        "Firewall helps monitor and control incoming and outgoing network traffic.",
+        "Artificial Intelligence enables machines to perform tasks requiring human-like intelligence.",
+        "Cloud computing provides on-demand computing resources over the internet.",
+        "India’s Digital India programme was launched in 2015."
+      ],
+      "formulasOrRules": [
+        "1 Byte = 8 bits",
+        "Binary number system uses base 2",
+        "URL stands for Uniform Resource Locator",
+        "Full form of Wi-Fi is Wireless Fidelity"
+      ],
+      "landmarkFacts": [
+        "Charles Babbage is known as the Father of the Computer.",
+        "Alan Turing proposed the Turing Test for machine intelligence.",
+        "The Information Technology Act, 2000 is India’s primary cyber law.",
+        "ARPANET is considered the precursor to the modern internet.",
+        "Generative AI systems create text, images or other content from learned patterns."
+      ],
+      "commonTraps": [
+        "Confusing RAM with storage devices like hard disks or SSDs.",
+        "Assuming internet and World Wide Web are identical; the web is a service on the internet.",
+        "Mistaking malware for hardware malfunction.",
+        "Believing AI systems possess human consciousness or emotions inherently."
+      ]
+    },
+    {
+      "topicId": "gs_sci_edtech_space",
+      "title": "Digital Education (MOOC, SWAYAM, NEP 2020) & Space/Defence Tech",
+      "titleHi": "डिजिटल शिक्षा (MOOC, SWAYAM, NEP 2020) एवं अंतरिक्ष प्रौद्योगिकी",
+      "summary": "This topic includes educational technology initiatives, online learning platforms, NEP 2020 reforms and major Indian developments in space and defence technology. Questions often focus on government schemes, satellites, missile systems and digital learning ecosystems. Candidates should know important organizations, missions and policy objectives. Current affairs linked with ISRO and educational digitization are highly relevant.",
+      "keyPoints": [
+        "SWAYAM is India’s national MOOC platform launched by the Ministry of Education.",
+        "MOOC stands for Massive Open Online Course.",
+        "NEP 2020 emphasizes multidisciplinary education, digital learning and flexibility in curriculum.",
+        "DIKSHA is a digital infrastructure platform for school education.",
+        "ISRO stands for Indian Space Research Organisation and was established in 1969.",
+        "Chandrayaan missions are India’s lunar exploration missions.",
+        "Mangalyaan refers to Mars Orbiter Mission launched by ISRO in 2013.",
+        "DRDO stands for Defence Research and Development Organisation.",
+        "Agni and Prithvi are important Indian missile series.",
+        "Gaganyaan is India’s planned human spaceflight mission."
+      ],
+      "formulasOrRules": [
+        "Geostationary satellite orbital period is approximately 24 hours",
+        "Remote sensing satellites collect data about Earth’s surface from space"
+      ],
+      "landmarkFacts": [
+        "National Education Policy (NEP) was approved in 2020.",
+        "UGC launched SWAYAM for online higher education courses.",
+        "Chandrayaan-3 achieved successful soft landing near the Moon’s south polar region in 2023.",
+        "Indian National Satellite System (INSAT) supports communication and meteorology.",
+        "DRDO was established in 1958 for defence research in India."
+      ],
+      "commonTraps": [
+        "Confusing SWAYAM with DIKSHA; SWAYAM focuses on MOOCs while DIKSHA mainly supports school education resources.",
+        "Assuming all satellites are geostationary; many operate in polar or low Earth orbits.",
+        "Mixing roles of ISRO and DRDO; ISRO handles space research while DRDO focuses on defence technology.",
+        "Believing NEP 2020 abolished board examinations entirely; it recommends reform and flexibility, not complete removal."
+      ]
+    }
+  ]
+}

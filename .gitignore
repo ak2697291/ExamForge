@@ -1,0 +1,8 @@
+node_modules/
+.env
+data/examforge.db
+data/examforge.db-wal
+data/examforge.db-shm
+reference_papers/
+*.log
+.DS_Store

@@ -1,0 +1,225 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "com_money_banking",
+  "subjectName": "Unit 4: Money, Banking & International Finance",
+  "subjectNameHi": "इकाई 4: मुद्रा, बैंकिंग एवं अंतर्राष्ट्रीय वित्त",
+  "overview": "This unit is heavily tested through conceptual MCQs, statement-based assertions and application-oriented questions on banking operations, monetary theories, inflation, RBI tools and international financial institutions. UPESSC revised pattern emphasizes current banking developments such as UPI, CBDC, Basel norms and monetary policy transmission along with classical theories like Fisher’s equation and Gresham’s Law. Numerical applications related to money supply, credit creation and balance of payments are also important.",
+  "generatedAt": "2026-12-20T11:00:54.818Z",
+  "topics": [
+    {
+      "topicId": "mb_money_gresham",
+      "title": "Money: Evolution, Functions, Types, Monetary Standards & Gresham's Law",
+      "titleHi": "मुद्रा के कार्य, प्रकार, मौद्रिक मान एवं ग्रेशम का नियम",
+      "summary": "Money evolved from barter to metallic money, paper currency, bank money and digital money to overcome the limitations of direct exchange. Its primary functions are medium of exchange, measure of value, standard of deferred payment and store of value. Monetary standards determine the basis of currency valuation such as gold standard and managed paper standard. Gresham's Law explains the circulation behavior of good and bad money under legal tender conditions.",
+      "keyPoints": [
+        "Barter system suffered from lack of double coincidence of wants, indivisibility and absence of common measure of value.",
+        "Primary functions of money are medium of exchange and measure of value; secondary functions include store of value and transfer of value.",
+        "Standard of deferred payment is essential for credit transactions and modern banking.",
+        "Fiat money derives value from government legal sanction and not from intrinsic metallic value.",
+        "Near money includes treasury bills, bills of exchange and time deposits but is not legal tender.",
+        "Legal tender money is compulsory for debt settlement; unlimited legal tender in India includes currency notes and ₹1 coin.",
+        "Gold standard types include gold specie standard, gold bullion standard and gold exchange standard.",
+        "India follows managed paper currency standard since the Reserve Bank of India Act, 1934.",
+        "Gresham's Law states: 'Bad money drives good money out of circulation' when both are legal tender at fixed exchange ratio.",
+        "Representative money is backed by reserves whereas token money has face value greater than intrinsic value."
+      ],
+      "formulasOrRules": [
+        "Gresham's Law operates only when two forms of money are accepted as legal tender at an officially fixed ratio.",
+        "Money supply commonly measured as M1 = Currency with public + Demand deposits + Other deposits with RBI."
+      ],
+      "landmarkFacts": [
+        "Reserve Bank of India established under RBI Act, 1934 and commenced operations in 1935.",
+        "Decimal coinage system introduced in India in 1957.",
+        "One rupee note is issued by Ministry of Finance, not RBI.",
+        "Article 246 and Union List empower Parliament over currency and coinage.",
+        "India abandoned silver standard during the British period due to instability in silver prices."
+      ],
+      "commonTraps": [
+        "Confusing token money with fiat money; token money may still be metallic.",
+        "Assuming all bank deposits are legal tender; only currency has compulsory legal acceptance.",
+        "Treating store of value as the primary function instead of medium of exchange.",
+        "Applying Gresham's Law in freely floating exchange systems without fixed legal ratio."
+      ]
+    },
+    {
+      "topicId": "mb_qtm_inflation",
+      "title": "Quantity Theory of Money (Fisher, Cambridge, Keynes), Inflation & Deflation",
+      "titleHi": "मुद्रा का परिमाण सिद्धांत, मुद्रास्फीति एवं अवस्फीति",
+      "summary": "Quantity Theory of Money explains the relationship between money supply and price level. Fisher emphasized transactions and velocity of circulation, Cambridge economists focused on cash balances and Keynes highlighted liquidity preference and effective demand. Inflation refers to persistent rise in general price level while deflation indicates sustained fall in prices. Modern policy aims at controlling inflation without reducing growth and employment.",
+      "keyPoints": [
+        "Irving Fisher's equation of exchange is MV = PT where M is money supply, V velocity, P price level and T transaction volume.",
+        "Cambridge cash balance equation is M = kPY where k is fraction of income held as cash.",
+        "Cambridge economists included Marshall, Pigou, Robertson and Keynes in his early phase.",
+        "Keynes criticized classical QTM for assuming full employment and constant velocity.",
+        "Demand-pull inflation arises due to excess aggregate demand while cost-push inflation results from rising production costs.",
+        "Creeping inflation is mild, galloping inflation is rapid and hyperinflation is extremely high inflation.",
+        "Deflation increases real burden of debt and may cause unemployment and recession.",
+        "Stagflation means simultaneous inflation and unemployment.",
+        "Consumer Price Index measures retail inflation while Wholesale Price Index measures wholesale price changes.",
+        "In India, Monetary Policy Committee aims at CPI inflation target of 4% with tolerance band of +/-2% under amended RBI Act."
+      ],
+      "formulasOrRules": [
+        "Fisher Equation: MV = PT",
+        "Cambridge Equation: M = kPY",
+        "Inflation Rate = ((Current Price Index - Previous Price Index) / Previous Price Index) × 100",
+        "Real Interest Rate ≈ Nominal Interest Rate - Inflation Rate"
+      ],
+      "landmarkFacts": [
+        "Monetary Policy Framework Agreement signed in 2015 in India.",
+        "Monetary Policy Committee constituted under RBI Act amendment, 2016.",
+        "Phillips Curve shows inverse relation between inflation and unemployment in short run.",
+        "Keynesian theory explained underemployment equilibrium in 'General Theory' published in 1936.",
+        "Hyperinflation in Germany during 1923 is a classic historical example."
+      ],
+      "commonTraps": [
+        "Confusing disinflation with deflation; disinflation means slowing inflation rate, not falling prices.",
+        "Assuming inflation always benefits all producers; high inflation may reduce purchasing power and savings.",
+        "Treating CPI and WPI as identical indices.",
+        "Ignoring velocity of money in Fisher's equation."
+      ]
+    },
+    {
+      "topicId": "mb_commercial_banks",
+      "title": "Commercial Banks: Functions, Credit Creation, NPAs & Basel Norms",
+      "titleHi": "व्यावसायिक बैंक: कार्य, साख सृजन, एनपीए एवं बेसल मानक",
+      "summary": "Commercial banks mobilize deposits and provide loans, thereby facilitating economic development and payment systems. Through fractional reserve banking they create credit by multiple expansion of deposits. Banking stability depends on prudent asset management, NPA control and capital adequacy under Basel norms. Indian banking regulation is supervised primarily by RBI under the Banking Regulation Act, 1949.",
+      "keyPoints": [
+        "Primary functions of commercial banks are accepting deposits and lending loans.",
+        "Secondary functions include agency services, utility services and credit creation.",
+        "Credit creation depends on cash reserve ratio, excess reserves and banking habits.",
+        "Credit multiplier = 1 / Reserve Ratio under simplified assumptions.",
+        "Non-Performing Asset is a loan where interest or principal remains overdue for more than 90 days.",
+        "Types of NPAs include substandard assets, doubtful assets and loss assets.",
+        "Capital Adequacy Ratio under Basel norms measures bank capital relative to risk-weighted assets.",
+        "Basel I focused on credit risk, Basel II added supervisory review and market discipline, Basel III strengthened liquidity and capital standards.",
+        "Statutory Liquidity Ratio and Cash Reserve Ratio are mandatory reserve requirements in India.",
+        "Scheduled banks are listed in Second Schedule of RBI Act, 1934."
+      ],
+      "formulasOrRules": [
+        "Credit Multiplier = 1 / Required Reserve Ratio",
+        "Capital Adequacy Ratio = (Tier 1 Capital + Tier 2 Capital) / Risk Weighted Assets × 100",
+        "NPA criterion in India: overdue for more than 90 days"
+      ],
+      "landmarkFacts": [
+        "Banking Regulation Act enacted in 1949.",
+        "Major commercial banks nationalized in 1969 and 1980.",
+        "Basel Committee on Banking Supervision formed in 1974 at Bank for International Settlements.",
+        "Narasimham Committee reports of 1991 and 1998 recommended banking reforms in India.",
+        "Prompt Corrective Action framework used by RBI for weak banks."
+      ],
+      "commonTraps": [
+        "Confusing CRR with SLR; CRR is maintained with RBI while SLR is maintained by banks themselves.",
+        "Assuming all overdue loans are NPAs immediately; 90-day norm is applicable.",
+        "Treating cooperative banks and commercial banks as identical under all regulations.",
+        "Ignoring risk-weighted assets while calculating capital adequacy."
+      ]
+    },
+    {
+      "topicId": "mb_rbi_monetary",
+      "title": "Central Banking & RBI: Functions, Quantitative & Qualitative Credit Control Tools",
+      "titleHi": "केंद्रीय बैंकिंग एवं आरबीआई के कार्य तथा मौद्रिक नीति उपकरण",
+      "summary": "A central bank regulates currency, credit and banking systems to maintain monetary stability. The Reserve Bank of India performs functions such as note issue, banker to government, banker’s bank and custodian of foreign exchange reserves. RBI controls credit through quantitative tools like repo rate and CRR and qualitative measures like moral suasion and selective credit control. Monetary policy aims at price stability, growth and financial stability.",
+      "keyPoints": [
+        "Reserve Bank of India was established under RBI Act, 1934 and nationalized in 1949.",
+        "RBI has monopoly of note issue except one rupee note and coins issued by Government of India.",
+        "Repo rate is the rate at which RBI lends short-term funds to commercial banks against securities.",
+        "Reverse repo rate is the rate at which RBI absorbs liquidity from banks.",
+        "Cash Reserve Ratio is percentage of deposits banks maintain with RBI.",
+        "Open Market Operations involve purchase and sale of government securities by RBI.",
+        "Bank Rate is long-term rediscounting rate and signals monetary stance.",
+        "Selective credit controls include margin requirements, credit rationing and moral suasion.",
+        "Marginal Standing Facility allows scheduled banks to borrow overnight from RBI against approved securities.",
+        "Monetary Policy Committee consists of 6 members with RBI Governor as ex-officio chairperson."
+      ],
+      "formulasOrRules": [
+        "Higher CRR reduces credit creation; lower CRR increases liquidity.",
+        "Repo rate increase generally contracts money supply and inflationary pressure.",
+        "SLR = Liquid Assets maintained by banks / Net Demand and Time Liabilities × 100"
+      ],
+      "landmarkFacts": [
+        "RBI nationalized on 1 January 1949.",
+        "Monetary Policy Committee introduced through Finance Act, 2016.",
+        "Urjit Patel Committee recommended flexible inflation targeting.",
+        "Banking Ombudsman Scheme launched in 1995 and integrated into RBI Ombudsman framework later.",
+        "LAF (Liquidity Adjustment Facility) introduced in 2000."
+      ],
+      "commonTraps": [
+        "Confusing repo with reverse repo direction of fund flow.",
+        "Treating bank rate and repo rate as exactly identical instruments.",
+        "Assuming RBI can issue one rupee note.",
+        "Confusing quantitative tools with qualitative controls."
+      ]
+    },
+    {
+      "topicId": "mb_digital_banking",
+      "title": "Digital Banking, E-Banking (NEFT, RTGS, IMPS, UPI, CBDC) & Indian Financial Markets",
+      "titleHi": "डिजिटल बैंकिंग, ई-बैंकिंग एवं भारतीय वित्तीय बाजार",
+      "summary": "Digital banking enables electronic delivery of banking and payment services through internet and mobile platforms. India has developed advanced retail payment systems such as NEFT, RTGS, IMPS and UPI under RBI and NPCI frameworks. CBDC represents sovereign digital currency issued by the central bank. Financial markets channel funds through money market and capital market instruments for economic growth.",
+      "keyPoints": [
+        "NEFT operates on deferred net settlement basis and is available 24x7 in India.",
+        "RTGS settles transactions individually in real time and is used for high-value transfers.",
+        "IMPS provides immediate interbank mobile payment service through NPCI.",
+        "UPI enables interoperable instant payments using virtual payment addresses.",
+        "NPCI was incorporated in 2008 for retail payment and settlement systems in India.",
+        "CBDC is Central Bank Digital Currency issued and regulated by RBI.",
+        "Digital banking includes internet banking, mobile banking, ATM services and electronic fund transfer.",
+        "Money market deals in short-term funds and instruments such as treasury bills and commercial paper.",
+        "Capital market includes primary and secondary markets for long-term securities.",
+        "SEBI regulates capital market in India under SEBI Act, 1992."
+      ],
+      "formulasOrRules": [
+        "RTGS transactions are settled individually without netting.",
+        "NEFT uses deferred net settlement batches.",
+        "CBDC is legal tender in digital form issued by central bank."
+      ],
+      "landmarkFacts": [
+        "Unified Payments Interface launched in 2016.",
+        "Digital Rupee pilot launched by RBI in 2022.",
+        "SEBI established in 1988 and given statutory powers in 1992.",
+        "National Stock Exchange established in 1992.",
+        "Depositories Act enacted in 1996 enabling dematerialization."
+      ],
+      "commonTraps": [
+        "Confusing RTGS with NEFT settlement mechanism.",
+        "Assuming UPI is operated directly by RBI instead of NPCI.",
+        "Treating CBDC and cryptocurrency as identical; CBDC is sovereign legal tender.",
+        "Classifying treasury bills as capital market instruments instead of money market instruments."
+      ]
+    },
+    {
+      "topicId": "mb_imf_worldbank",
+      "title": "IMF, World Bank Group, Balance of Payments & Exchange Rate Systems",
+      "titleHi": "आईएमएफ, विश्व बैंक, भुगतान संतुलन एवं विनिमय दर प्रणाली",
+      "summary": "International financial institutions support global monetary stability, development finance and balance of payments adjustment. IMF provides short-term financial assistance and exchange stability while the World Bank Group focuses on long-term development projects. Balance of Payments records all economic transactions between residents and rest of the world. Exchange rate systems may be fixed, flexible or managed floating depending on government and market intervention.",
+      "keyPoints": [
+        "IMF and World Bank were established under Bretton Woods Agreement of 1944.",
+        "IMF aims at exchange rate stability, balanced trade growth and temporary financial assistance.",
+        "World Bank Group includes IBRD, IDA, IFC, MIGA and ICSID.",
+        "Balance of Payments consists of current account and capital/financial account.",
+        "Balance of Trade refers only to exports and imports of goods.",
+        "Current account includes merchandise trade, invisibles, remittances and services.",
+        "Exchange rate depreciation means fall in value of domestic currency under flexible system.",
+        "Devaluation is official reduction in currency value under fixed exchange rate system.",
+        "India follows managed floating exchange rate system.",
+        "Special Drawing Rights are international reserve assets created by IMF in 1969."
+      ],
+      "formulasOrRules": [
+        "Balance of Payments identity: Current Account + Capital Account + Financial Account + Errors and Omissions = Change in Foreign Exchange Reserves",
+        "Exchange Rate = Price of one currency in terms of another currency"
+      ],
+      "landmarkFacts": [
+        "Bretton Woods Conference held in 1944 at New Hampshire, USA.",
+        "India became IMF member in 1945.",
+        "World Trade Organization established in 1995 replacing GATT.",
+        "1991 Balance of Payments crisis led to economic reforms in India.",
+        "SDRs are also called paper gold."
+      ],
+      "commonTraps": [
+        "Confusing balance of trade with balance of payments.",
+        "Using depreciation and devaluation interchangeably despite different exchange systems.",
+        "Assuming World Bank provides only emergency short-term loans; that is mainly IMF's role.",
+        "Ignoring invisibles while calculating current account balance."
+      ]
+    }
+  ]
+}

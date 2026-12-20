@@ -1,0 +1,162 @@
+{
+  "examId": "up-tgt-commerce",
+  "subjectId": "gs_economy",
+  "subjectName": "Indian Economy & Sustainable Development",
+  "subjectNameHi": "भारतीय अर्थव्यवस्था एवं सतत विकास",
+  "overview": "UPESSC UP TGT Commerce revised pattern increasingly asks analytical MCQs from macroeconomic concepts, economic reforms, fiscal institutions, welfare schemes and sustainable development indicators. Questions are frequently framed around current institutional changes, budget terminology, GDP estimation methods, inflation indices, flagship schemes and SDG-linked policy initiatives. Comparative facts, committee recommendations, constitutional provisions and economic indicators are highly important for scoring.",
+  "generatedAt": "2026-12-20T10:59:59.280Z",
+  "topics": [
+    {
+      "topicId": "gs_eco_ni_planning",
+      "title": "National Income Aggregates, Five-Year Plans & NITI Aayog",
+      "titleHi": "राष्ट्रीय आय, पंचवर्षीय योजनाएँ एवं नीति आयोग",
+      "summary": "National income accounting measures the aggregate economic activity of a country through GDP, GNP, NNP and related aggregates. India earlier followed centralized planning through Five-Year Plans under the Planning Commission, but since 2015 policy coordination has shifted to NITI Aayog. Questions generally test concepts, calculation methods, planning chronology and institutional differences between Planning Commission and NITI Aayog.",
+      "keyPoints": [
+        "GDP measures the monetary value of all final goods and services produced within domestic territory during an accounting year.",
+        "Gross Value Added (GVA) at basic prices became the principal production-side measure in India after the new GDP series with base year 2011-12.",
+        "National Statistical Office (NSO) under Ministry of Statistics and Programme Implementation compiles national income estimates.",
+        "Nominal GDP is measured at current prices while Real GDP is measured at constant prices.",
+        "NDP = GDP − Depreciation; NNP at factor cost is traditionally called National Income.",
+        "Three methods of measuring national income are Product Method, Income Method and Expenditure Method.",
+        "First Five-Year Plan (1951-56) emphasized agriculture and irrigation; Second Plan followed Mahalanobis heavy-industry strategy.",
+        "Planning Commission was established in 1950 by executive resolution and replaced by NITI Aayog on 1 January 2015.",
+        "NITI Aayog stands for National Institution for Transforming India and promotes cooperative and competitive federalism.",
+        "Gadgil Formula and later Gadgil-Mukherjee Formula were used for central assistance allocation among states."
+      ],
+      "formulasOrRules": [
+        "GDP = C + I + G + (X − M)",
+        "GNP = GDP + Net Factor Income from Abroad (NFIA)",
+        "NNP = GNP − Depreciation",
+        "Per Capita Income = National Income ÷ Population",
+        "Personal Income = National Income − Undistributed Profits − Corporate Taxes − Social Security Contributions + Transfer Payments",
+        "Disposable Income = Personal Income − Direct Taxes"
+      ],
+      "landmarkFacts": [
+        "First Five-Year Plan launched in 1951 during Prime Minister Jawaharlal Nehru’s tenure.",
+        "Second Five-Year Plan based on P.C. Mahalanobis model.",
+        "Twelfth Five-Year Plan covered 2012-17 and targeted faster, sustainable and inclusive growth.",
+        "Planning Commission Chairman was the Prime Minister; NITI Aayog Chairperson is also the Prime Minister.",
+        "NITI Aayog Governing Council includes Chief Ministers and Lieutenant Governors.",
+        "India shifted GDP base year from 2004-05 to 2011-12 in 2015."
+      ],
+      "commonTraps": [
+        "Confusing GDP with GNP by ignoring Net Factor Income from Abroad.",
+        "Treating intermediate goods as final goods causing double counting.",
+        "Assuming NITI Aayog has financial allocation powers like Planning Commission.",
+        "Mixing factor cost and market price concepts after tax-subsidy adjustments."
+      ]
+    },
+    {
+      "topicId": "gs_eco_reforms_budget",
+      "title": "LPG Reforms 1991, Union Budget, GST & Fiscal Policy",
+      "titleHi": "आर्थिक सुधार, केंद्रीय बजट, जीएसटी एवं राजकोषीय नीति",
+      "summary": "The 1991 economic reforms transformed India from a regulated economy to a liberalized and globally integrated system. Union Budget and fiscal policy are central instruments for resource mobilization, redistribution and economic stabilization. GST created a unified indirect tax system, and questions often focus on tax structure, fiscal deficit, constitutional amendments and reform outcomes.",
+      "keyPoints": [
+        "LPG stands for Liberalization, Privatization and Globalization introduced in 1991 during Prime Minister P.V. Narasimha Rao and Finance Minister Dr. Manmohan Singh.",
+        "Industrial licensing was largely abolished under the New Industrial Policy 1991.",
+        "Fiscal policy refers to government policy regarding taxation, expenditure and borrowing.",
+        "Union Budget is presented under Article 112 of the Constitution as Annual Financial Statement.",
+        "FRBM Act, 2003 aims at fiscal discipline and reduction of fiscal deficit.",
+        "Goods and Services Tax (GST) was introduced from 1 July 2017 through the 101st Constitutional Amendment Act, 2016.",
+        "GST is a destination-based indirect tax on consumption of goods and services.",
+        "CGST is levied by Centre, SGST by States and IGST on inter-state supplies.",
+        "Revenue Deficit occurs when revenue expenditure exceeds revenue receipts.",
+        "Disinvestment refers to sale of government equity in public sector enterprises."
+      ],
+      "formulasOrRules": [
+        "Fiscal Deficit = Total Expenditure − (Revenue Receipts + Non-debt Capital Receipts)",
+        "Revenue Deficit = Revenue Expenditure − Revenue Receipts",
+        "Primary Deficit = Fiscal Deficit − Interest Payments",
+        "GST Input Tax Credit allows tax paid on inputs to be adjusted against output tax liability"
+      ],
+      "landmarkFacts": [
+        "Balance of Payments crisis of 1991 triggered structural reforms.",
+        "Dr. Manmohan Singh presented reform budget in July 1991.",
+        "101st Constitutional Amendment enabled GST framework.",
+        "GST Council established under Article 279A.",
+        "FRBM Review Committee chaired by N.K. Singh submitted report in 2017.",
+        "Rail Budget merged with General Budget from 2017-18."
+      ],
+      "commonTraps": [
+        "Confusing fiscal deficit with revenue deficit.",
+        "Assuming GST is origin-based instead of destination-based.",
+        "Treating privatization and disinvestment as identical in all contexts.",
+        "Ignoring that customs duties continue outside GST framework for imports."
+      ]
+    },
+    {
+      "topicId": "gs_eco_poverty_sdg",
+      "title": "Poverty, Unemployment, Inflation & Sustainable Development Goals",
+      "titleHi": "निर्धनता, बेरोजगारी, मुद्रास्फीति एवं सतत विकास लक्ष्य",
+      "summary": "Poverty, unemployment and inflation are major macroeconomic challenges affecting growth and welfare in India. Sustainable development seeks balance between economic progress, social justice and environmental protection. Questions generally test poverty estimation committees, inflation indices, unemployment types and SDG targets adopted by the United Nations.",
+      "keyPoints": [
+        "Absolute poverty refers to inability to meet minimum consumption needs while relative poverty compares income inequalities.",
+        "Tendulkar Committee (2009) and Rangarajan Committee (2014) revised poverty estimation methodology in India.",
+        "Unemployment types include seasonal, disguised, structural, frictional and cyclical unemployment.",
+        "Periodic Labour Force Survey (PLFS) is conducted by NSO to estimate employment indicators.",
+        "Inflation means sustained increase in general price level reducing purchasing power.",
+        "Consumer Price Index (CPI Combined) is the main inflation target indicator for RBI monetary policy.",
+        "Reserve Bank of India follows flexible inflation targeting under amended RBI Act, 1934.",
+        "Sustainable development concept was popularized by Brundtland Commission Report 'Our Common Future' in 1987.",
+        "United Nations adopted 17 Sustainable Development Goals (SDGs) in 2015 under Agenda 2030.",
+        "SDG India Index is released by NITI Aayog."
+      ],
+      "formulasOrRules": [
+        "Inflation Rate = ((Current Price Index − Previous Price Index) ÷ Previous Price Index) × 100",
+        "Unemployment Rate = (Number of Unemployed ÷ Labour Force) × 100",
+        "Dependency Ratio = (Dependent Population ÷ Working-age Population) × 100"
+      ],
+      "landmarkFacts": [
+        "Brundtland Commission formally known as World Commission on Environment and Development.",
+        "Mahatma Gandhi National Rural Employment Guarantee Act enacted in 2005 guarantees 100 days wage employment.",
+        "RBI inflation target currently fixed at 4% with tolerance band of ±2%.",
+        "Global Multidimensional Poverty Index is released by UNDP and Oxford Poverty and Human Development Initiative.",
+        "SDG Goal 1 relates to No Poverty and Goal 13 relates to Climate Action.",
+        "Phillips Curve shows inverse relationship between inflation and unemployment in short run."
+      ],
+      "commonTraps": [
+        "Confusing CPI with WPI as RBI’s primary inflation target.",
+        "Treating disguised unemployment as open unemployment.",
+        "Assuming all inflation is demand-pull inflation while cost-push inflation also exists.",
+        "Mixing Millennium Development Goals with Sustainable Development Goals."
+      ]
+    },
+    {
+      "topicId": "gs_eco_schemes_trade",
+      "title": "Flagship Welfare Schemes, Financial Inclusion & External Sector",
+      "titleHi": "प्रमुख कल्याणकारी योजनाएँ एवं वित्तीय समावेशन",
+      "summary": "Government welfare schemes and financial inclusion initiatives aim to improve social security, banking access and inclusive growth. External sector topics include foreign trade, exchange rate, balance of payments and export promotion. Questions frequently cover scheme launch years, implementing ministries, digital payment systems and trade-related institutions.",
+      "keyPoints": [
+        "Pradhan Mantri Jan Dhan Yojana (PMJDY) launched in 2014 for universal banking access and financial inclusion.",
+        "Direct Benefit Transfer (DBT) system transfers subsidies directly into beneficiary bank accounts using Aadhaar-linked platforms.",
+        "Pradhan Mantri Mudra Yojana provides collateral-free loans to micro and small enterprises under Shishu, Kishor and Tarun categories.",
+        "Ayushman Bharat-Pradhan Mantri Jan Arogya Yojana launched in 2018 provides health insurance cover to eligible families.",
+        "Unified Payments Interface (UPI) developed by National Payments Corporation of India revolutionized digital payments.",
+        "Balance of Payments records all economic transactions between residents and rest of the world.",
+        "Current Account includes trade in goods, services, income and transfers.",
+        "Foreign Direct Investment (FDI) implies long-term investment with management control, unlike Foreign Portfolio Investment (FPI).",
+        "Exchange rate may be fixed, floating or managed floating.",
+        "World Trade Organization (WTO) was established in 1995 replacing GATT."
+      ],
+      "formulasOrRules": [
+        "Balance of Trade = Exports of Goods − Imports of Goods",
+        "Current Account Balance = Net Trade in Goods and Services + Net Income + Net Transfers",
+        "Foreign Exchange Reserves include Foreign Currency Assets, Gold, SDRs and Reserve Tranche Position in IMF"
+      ],
+      "landmarkFacts": [
+        "PMJDY launched on 28 August 2014.",
+        "Aadhaar issued under Unique Identification Authority of India established in 2009.",
+        "Atal Pension Yojana launched in 2015 for unorganized sector workers.",
+        "WTO headquarters located at Geneva, Switzerland.",
+        "Special Drawing Rights (SDRs) are international reserve assets created by IMF.",
+        "Foreign Exchange Management Act (FEMA) replaced FERA in 1999."
+      ],
+      "commonTraps": [
+        "Confusing FDI with FPI based only on foreign origin rather than management control.",
+        "Treating Balance of Trade and Balance of Payments as identical.",
+        "Assuming all government transfers are subsidies rather than broader welfare payments.",
+        "Mixing PMJDY banking inclusion objectives with MUDRA enterprise-credit objectives."
+      ]
+    }
+  ]
+}
