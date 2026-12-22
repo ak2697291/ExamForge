@@ -1,12 +1,16 @@
 // ExamForge SPA — Extensible AI Paper Generator, CBT Arena & Confident/Guess Calibration Analytics
 
+const LOCAL_SESSION_KEY = 'examforge_active_session_v1';
+
 const state = {
   exams: [],
   activeExamId: 'up-tgt-commerce',
   blueprint: null,
   progress: null,
+  inProgressAttempts: [],
   papers: [],
   theory: [],
+  supabaseConfigured: false,
   currentView: 'dashboard',
   // Paper Studio
   selectedMode: 'full_mock',
@@ -16,7 +20,7 @@ const state = {
   autoAiFallback: true,
   generatingPaper: false,
   // CBT Exam Session
-  examSession: null, // { attemptId, paper, currentIndex, langMode, answers: Map, startedMs, remainingSec, timerHandle, qEnteredMs }
+  examSession: null, // { attemptId, paper, currentIndex, langMode, answers: Map, startedAt, elapsedBaseSec, sessionStartMs, remainingSec, timerHandle, heartbeatHandle, saveDebounceHandle, qEnteredMs, saveStatus, submitting }
   mobilePaletteOpen: false,
   // Analytics
   activeAnalytics: null,
@@ -72,12 +76,13 @@ async function init() {
   try {
     const [{ exams }, health] = await Promise.all([api('/api/exams'), api('/api/health')]);
     state.exams = exams;
+    state.supabaseConfigured = Boolean(health.supabaseConfigured);
     const pill = document.getElementById('aiStatusPill');
     if (health.aiConfigured) {
-      pill.textContent = 'AI: GPT-5 Connected';
+      pill.textContent = state.supabaseConfigured ? 'AI + Cloud DB' : 'AI: GPT-5 Connected';
       pill.classList.remove('offline');
     } else {
-      pill.textContent = 'AI: Bank-Only Mode';
+      pill.textContent = state.supabaseConfigured ? 'Cloud DB Active' : 'AI: Bank-Only Mode';
       pill.classList.add('offline');
     }
 
@@ -92,6 +97,14 @@ async function init() {
       .join('');
 
     await loadExamData(state.activeExamId);
+
+    // Auto-resume seamlessly if user refreshed the tab during an active exam (#exam/<attemptId>)
+    const hashMatch = window.location.hash.match(/^#exam\/([^/?#]+)/);
+    if (hashMatch) {
+      const resumed = await resumeAttemptById(decodeURIComponent(hashMatch[1]), true);
+      if (resumed) return;
+    }
+
     render();
   } catch (err) {
     document.getElementById('viewContainer').innerHTML = `<div class="card"><h3>Failed to initialize ExamForge</h3><p>${esc(err.message)}</p></div>`;
@@ -99,20 +112,129 @@ async function init() {
 }
 
 async function loadExamData(examId) {
-  const [blueprint, progress, papersRes, theoryRes] = await Promise.all([
+  const [blueprint, progress, papersRes, theoryRes, inProgRes] = await Promise.all([
     api(`/api/exams/${examId}/blueprint`),
     api(`/api/exams/${examId}/progress`),
     api(`/api/exams/${examId}/papers`),
     api(`/api/exams/${examId}/theory`),
+    api(`/api/exams/${examId}/attempts/in-progress`).catch(() => ({ attempts: [] })),
   ]);
   state.blueprint = blueprint;
   state.progress = progress;
   state.papers = papersRes.papers || [];
   state.theory = theoryRes.subjects || [];
+  state.inProgressAttempts = mergeLocalBackupIntoInProgress(examId, inProgRes.attempts || []);
   if (!state.activeTheorySubjectId && state.theory.length) {
     state.activeTheorySubjectId = state.theory[0].subjectId;
   }
   document.getElementById('activeExamSubtitle').textContent = `${blueprint.exam.name} • +${blueprint.exam.examPattern.marksCorrect} / ${blueprint.exam.examPattern.marksIncorrect}`;
+}
+
+function readLocalBackup() {
+  try {
+    const raw = localStorage.getItem(LOCAL_SESSION_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeLocalBackup(sess) {
+  if (!sess) return;
+  try {
+    const answers = sess.paper.questions
+      .map((q) => {
+        const a = sess.answers.get(q.id);
+        if (!a) return null;
+        if (!a.selectedOption && !a.markedForReview && !a.timeSpentSec) return null;
+        return {
+          questionId: q.id,
+          selectedOption: a.selectedOption || null,
+          confidenceTag: a.confidenceTag || 'confident',
+          markedForReview: Boolean(a.markedForReview),
+          timeSpentSec: a.timeSpentSec || 0,
+        };
+      })
+      .filter(Boolean);
+
+    const payload = {
+      attemptId: sess.attemptId,
+      paperId: sess.paper.id,
+      examId: sess.paper.examId,
+      paperTitle: sess.paper.title,
+      mode: sess.paper.mode,
+      totalQuestions: sess.paper.questions.length,
+      durationMinutes: sess.paper.durationMinutes,
+      marksCorrect: sess.paper.marksCorrect,
+      marksIncorrect: sess.paper.marksIncorrect,
+      questionIds: sess.paper.questions.map((q) => q.id),
+      currentIndex: sess.currentIndex,
+      langMode: sess.langMode,
+      remainingSec: sess.remainingSec,
+      totalTimeSpentSec: getTotalElapsedSec(sess),
+      startedAt: sess.startedAt,
+      answers,
+      updatedAt: new Date().toISOString(),
+    };
+    localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(payload));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function clearLocalBackup(attemptId = null) {
+  try {
+    if (!attemptId) {
+      localStorage.removeItem(LOCAL_SESSION_KEY);
+      return;
+    }
+    const existing = readLocalBackup();
+    if (existing && existing.attemptId === attemptId) {
+      localStorage.removeItem(LOCAL_SESSION_KEY);
+    }
+  } catch {
+    // ignore
+  }
+}
+
+function mergeLocalBackupIntoInProgress(examId, serverList) {
+  const list = [...serverList];
+  const local = readLocalBackup();
+  if (local && local.examId === examId && local.attemptId) {
+    const idx = list.findIndex((x) => x.attemptId === local.attemptId);
+    const answeredCount = (local.answers || []).filter((a) => a.selectedOption).length;
+    if (idx === -1) {
+      list.unshift({
+        attemptId: local.attemptId,
+        paperId: local.paperId,
+        examId: local.examId,
+        paperTitle: local.paperTitle,
+        totalQuestions: local.totalQuestions,
+        answeredCount,
+        durationMinutes: local.durationMinutes,
+        currentIndex: local.currentIndex || 0,
+        remainingSec: local.remainingSec,
+        langMode: local.langMode || 'bilingual',
+        startedAt: local.startedAt,
+        lastSavedAt: local.updatedAt,
+        fromLocalBackup: true,
+      });
+    } else {
+      // Show fresher count/timer if local backup is newer
+      const srvTs = new Date(list[idx].lastSavedAt || 0).getTime();
+      const locTs = new Date(local.updatedAt || 0).getTime();
+      if (locTs > srvTs) {
+        list[idx] = {
+          ...list[idx],
+          answeredCount: Math.max(list[idx].answeredCount, answeredCount),
+          currentIndex: local.currentIndex ?? list[idx].currentIndex,
+          remainingSec: local.remainingSec ?? list[idx].remainingSec,
+          lastSavedAt: local.updatedAt,
+        };
+      }
+    }
+  }
+  return list;
 }
 
 function setActiveNav(view) {
@@ -123,9 +245,16 @@ function setActiveNav(view) {
 
 function navigate(view) {
   if (state.examSession && view !== 'exam') {
-    if (!confirm('You have an active exam in progress. Leave without submitting?')) return;
-    stopExamTimer();
+    if (!confirm('Pause and leave the exam screen? Your answers & timer are auto-saved — you can resume anytime from Overview.')) return;
+    recordTimeOnCurrentQuestion();
+    writeLocalBackup(state.examSession);
+    syncProgressToServer(state.examSession, true).catch(() => {});
+    stopExamTimers();
     state.examSession = null;
+    if (window.location.hash.startsWith('#exam/')) {
+      history.replaceState(null, '', window.location.pathname);
+    }
+    loadExamData(state.activeExamId).then(() => render()).catch(() => render());
   }
   state.currentView = view;
   setActiveNav(view);
@@ -200,6 +329,37 @@ function renderDashboard(root) {
         <button class="btn btn-outline" onclick="App.navigate('studio')">Custom / AI Paper Studio</button>
       </div>
     </div>
+
+    ${
+      state.inProgressAttempts.length > 0
+        ? `<div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1.5px solid #818cf8;">
+            <div class="card-title" style="margin-bottom:10px;">
+              <span style="color:var(--primary);">⏸ In-Progress Tests (Auto-Saved — Continue Where You Left Off)</span>
+              <span class="badge badge-indigo">Refresh & Idle Safe</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${state.inProgressAttempts
+                .slice(0, 3)
+                .map(
+                  (ip) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#fff;padding:12px 14px;border-radius:10px;border:1px solid #c7d2fe;">
+                  <div>
+                    <div style="font-weight:750;font-size:14.5px;">${esc(ip.paperTitle)}</div>
+                    <div style="font-size:12.5px;color:var(--text-muted);">
+                      Answered <strong>${ip.answeredCount}/${ip.totalQuestions}</strong> • On <strong>Q.${(ip.currentIndex || 0) + 1}</strong> • Time Left: <strong>${fmtTime(ip.remainingSec || 0)}</strong> • Saved ${new Date(ip.lastSavedAt).toLocaleTimeString()}
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" onclick="App.resumeAttemptById('${esc(ip.attemptId)}')">▶ Resume Test</button>
+                    <button class="btn btn-outline btn-sm" style="color:var(--crimson);border-color:var(--crimson-border);" onclick="App.deleteAttemptById('${esc(ip.attemptId)}', '${esc(ip.paperTitle)}')">🗑 Discard</button>
+                  </div>
+                </div>`
+                )
+                .join('')}
+            </div>
+          </div>`
+        : ''
+    }
 
     <div class="grid-4" style="margin-bottom:20px;">
       <div class="kpi-card">
@@ -566,8 +726,11 @@ function renderExamArena(root) {
         <button class="btn btn-outline btn-sm mobile-palette-toggle" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="App.toggleMobilePalette()">
           ${state.mobilePaletteOpen ? '✕ Hide Palette' : `☰ Palette (${confCount + guessCount}/${paper.questions.length})`}
         </button>
+        <span id="examSaveStatus" style="font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,0.12);color:${sess.saveStatus === 'saved' ? '#6ee7b7' : sess.saveStatus === 'local' ? '#fcd34d' : '#cbd5e1'};">
+          ${sess.saveStatus === 'saving' ? '↻ Saving...' : sess.saveStatus === 'local' ? '💾 Local Backup' : '☁ Auto-Saved'}
+        </span>
         <div class="timer-box ${timerClass}" id="examTimerDisplay">⏱ ${fmtTime(remainingSec)}</div>
-        <button class="btn btn-emerald" onclick="App.confirmSubmitExam()">Submit</button>
+        <button class="btn btn-emerald" ${sess.submitting ? 'disabled' : ''} onclick="App.confirmSubmitExam()">${sess.submitting ? 'Submitting...' : 'Submit'}</button>
       </div>
     </div>
 
@@ -1388,6 +1551,96 @@ function renderPrintablePaper(root) {
 }
 
 /* ==================== ACTIONS & EXAM CONTROLLER ==================== */
+function getTotalElapsedSec(sess) {
+  if (!sess) return 0;
+  return (sess.elapsedBaseSec || 0) + Math.max(0, Math.round((Date.now() - sess.sessionStartMs) / 1000));
+}
+
+function buildPaperRecovery(sess) {
+  return {
+    paperId: sess.paper.id,
+    examId: sess.paper.examId,
+    title: sess.paper.title,
+    mode: sess.paper.mode,
+    durationMinutes: sess.paper.durationMinutes,
+    marksCorrect: sess.paper.marksCorrect,
+    marksIncorrect: sess.paper.marksIncorrect,
+    questionIds: sess.paper.questions.map((q) => q.id),
+    startedAt: sess.startedAt,
+    currentIndex: sess.currentIndex,
+    remainingSec: sess.remainingSec,
+    langMode: sess.langMode,
+    totalTimeSpentSec: getTotalElapsedSec(sess),
+  };
+}
+
+function buildAnswersArray(sess) {
+  return sess.paper.questions.map((q) => {
+    const a = sess.answers.get(q.id) || {};
+    return {
+      questionId: q.id,
+      selectedOption: a.selectedOption || null,
+      confidenceTag: a.confidenceTag || 'confident',
+      markedForReview: Boolean(a.markedForReview),
+      timeSpentSec: a.timeSpentSec || 0,
+    };
+  });
+}
+
+function updateSaveIndicator(status) {
+  if (!state.examSession) return;
+  state.examSession.saveStatus = status;
+  const el = document.getElementById('examSaveStatus');
+  if (!el) return;
+  if (status === 'saving') {
+    el.textContent = '↻ Saving...';
+    el.style.color = '#cbd5e1';
+  } else if (status === 'local') {
+    el.textContent = '💾 Local Backup';
+    el.style.color = '#fcd34d';
+  } else {
+    el.textContent = '☁ Auto-Saved';
+    el.style.color = '#6ee7b7';
+  }
+}
+
+async function syncProgressToServer(sess, keepalive = false) {
+  if (!sess || sess.submitting) return;
+  updateSaveIndicator('saving');
+  const body = JSON.stringify({
+    currentIndex: sess.currentIndex,
+    remainingSec: sess.remainingSec,
+    langMode: sess.langMode,
+    totalTimeSpentSec: getTotalElapsedSec(sess),
+    answers: buildAnswersArray(sess).filter((a) => a.selectedOption || a.markedForReview || a.timeSpentSec > 0),
+    paperRecovery: buildPaperRecovery(sess),
+  });
+  try {
+    const res = await fetch(`/api/attempts/${encodeURIComponent(sess.attemptId)}/progress`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+      keepalive,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    updateSaveIndicator('saved');
+  } catch {
+    updateSaveIndicator('local');
+  }
+}
+
+function scheduleCloudSave() {
+  const sess = state.examSession;
+  if (!sess) return;
+  writeLocalBackup(sess);
+  clearTimeout(sess.saveDebounceHandle);
+  sess.saveDebounceHandle = setTimeout(() => {
+    if (state.examSession && state.examSession.attemptId === sess.attemptId) {
+      syncProgressToServer(state.examSession).catch(() => {});
+    }
+  }, 1500);
+}
+
 function recordTimeOnCurrentQuestion() {
   const sess = state.examSession;
   if (!sess) return;
@@ -1401,84 +1654,261 @@ function recordTimeOnCurrentQuestion() {
   sess.qEnteredMs = Date.now();
 }
 
-function stopExamTimer() {
-  if (state.examSession?.timerHandle) {
-    clearInterval(state.examSession.timerHandle);
-    state.examSession.timerHandle = null;
-  }
+function stopExamTimers() {
+  const sess = state.examSession;
+  if (!sess) return;
+  if (sess.timerHandle) clearInterval(sess.timerHandle);
+  if (sess.heartbeatHandle) clearInterval(sess.heartbeatHandle);
+  if (sess.saveDebounceHandle) clearTimeout(sess.saveDebounceHandle);
+  sess.timerHandle = null;
+  sess.heartbeatHandle = null;
+  sess.saveDebounceHandle = null;
+}
+
+function mountExamSession({ attemptId, paper, currentIndex = 0, langMode = 'bilingual', remainingSec, elapsedBaseSec = 0, startedAt, answersMap }) {
+  stopExamTimers();
+  const safeIndex = Math.max(0, Math.min(paper.questions.length - 1, Number(currentIndex) || 0));
+  const safeRemaining = remainingSec !== undefined && remainingSec !== null ? Math.max(1, Number(remainingSec)) : paper.durationMinutes * 60;
+
+  let tickCounter = 0;
+  const sess = {
+    attemptId,
+    paper,
+    currentIndex: safeIndex,
+    langMode: ['bilingual', 'en', 'hi'].includes(langMode) ? langMode : 'bilingual',
+    answers: answersMap || new Map(),
+    startedAt: startedAt || new Date().toISOString(),
+    elapsedBaseSec,
+    sessionStartMs: Date.now(),
+    qEnteredMs: Date.now(),
+    remainingSec: safeRemaining,
+    saveStatus: 'saved',
+    submitting: false,
+    timerHandle: null,
+    heartbeatHandle: null,
+    saveDebounceHandle: null,
+  };
+  state.examSession = sess;
+  window.location.hash = `#exam/${encodeURIComponent(attemptId)}`;
+  writeLocalBackup(sess);
+
+  // 1-second exam countdown + 10-second localStorage backup
+  sess.timerHandle = setInterval(() => {
+    if (!state.examSession || state.examSession.attemptId !== attemptId) return;
+    state.examSession.remainingSec--;
+    tickCounter++;
+    const el = document.getElementById('examTimerDisplay');
+    if (el) {
+      el.textContent = `⏱ ${fmtTime(state.examSession.remainingSec)}`;
+      if (state.examSession.remainingSec < 180) el.className = 'timer-box danger';
+      else if (state.examSession.remainingSec < 600) el.className = 'timer-box warn';
+    }
+    if (tickCounter % 10 === 0) {
+      writeLocalBackup(state.examSession);
+    }
+    if (state.examSession.remainingSec <= 0) {
+      submitExamNow();
+    }
+  }, 1000);
+
+  // 3-minute cloud auto-save & keep-alive heartbeat (prevents Render 15-min idle sleep during 2-hr exams!)
+  sess.heartbeatHandle = setInterval(() => {
+    if (!state.examSession || state.examSession.attemptId !== attemptId) return;
+    recordTimeOnCurrentQuestion();
+    writeLocalBackup(state.examSession);
+    syncProgressToServer(state.examSession).catch(() => {});
+  }, 180_000);
+
+  state.currentView = 'exam';
+  render();
 }
 
 async function startPaperAttempt(paperId) {
   try {
     const { attempt, paper } = await api(`/api/papers/${paperId}/attempts`, { method: 'POST', body: '{}' });
-    stopExamTimer();
-    state.examSession = {
+    mountExamSession({
       attemptId: attempt.attemptId,
       paper,
       currentIndex: 0,
       langMode: 'bilingual',
-      answers: new Map(),
-      startedMs: Date.now(),
-      qEnteredMs: Date.now(),
-      remainingSec: paper.durationMinutes * 60,
-      timerHandle: null,
-    };
-    state.examSession.timerHandle = setInterval(() => {
-      if (!state.examSession) return;
-      state.examSession.remainingSec--;
-      const el = document.getElementById('examTimerDisplay');
-      if (el) {
-        el.textContent = `⏱ ${fmtTime(state.examSession.remainingSec)}`;
-        if (state.examSession.remainingSec < 180) el.className = 'timer-box danger';
-        else if (state.examSession.remainingSec < 600) el.className = 'timer-box warn';
-      }
-      if (state.examSession.remainingSec <= 0) {
-        submitExamNow();
-      }
-    }, 1000);
-    state.currentView = 'exam';
-    render();
+      remainingSec: attempt.remainingSec ?? paper.durationMinutes * 60,
+      elapsedBaseSec: 0,
+      startedAt: attempt.startedAt,
+      answersMap: new Map(),
+    });
   } catch (err) {
     toast(err.message, 'error');
   }
 }
 
-async function submitExamNow() {
-  const sess = state.examSession;
-  if (!sess) return;
-  recordTimeOnCurrentQuestion();
-  stopExamTimer();
-
-  const totalTimeSpentSec = Math.round((Date.now() - sess.startedMs) / 1000);
-  const answersArr = sess.paper.questions.map((q) => {
-    const a = sess.answers.get(q.id) || {};
-    return {
-      questionId: q.id,
-      selectedOption: a.selectedOption || null,
-      confidenceTag: a.confidenceTag || 'confident',
-      markedForReview: Boolean(a.markedForReview),
-      timeSpentSec: a.timeSpentSec || 0,
-    };
-  });
+async function resumeAttemptById(attemptId, silentIfMissing = false) {
+  const local = readLocalBackup();
+  const hasMatchingLocal = local && local.attemptId === attemptId;
 
   try {
-    const { analytics } = await api(`/api/attempts/${sess.attemptId}/submit`, {
-      method: 'POST',
-      body: JSON.stringify({ answers: answersArr, totalTimeSpentSec }),
+    const data = await api(`/api/attempts/${encodeURIComponent(attemptId)}`);
+    if (data.attempt?.status === 'submitted' && data.analytics) {
+      clearLocalBackup(attemptId);
+      state.activeAnalytics = data.analytics;
+      state.currentView = 'analytics';
+      setActiveNav('analytics');
+      if (window.location.hash.startsWith('#exam/')) history.replaceState(null, '', window.location.pathname);
+      render();
+      return true;
+    }
+
+    const att = data.attempt;
+    const paper = data.paper;
+    const answersMap = new Map();
+    for (const a of att.answers || []) {
+      answersMap.set(a.questionId, {
+        selectedOption: a.selectedOption || null,
+        confidenceTag: a.confidenceTag || 'confident',
+        markedForReview: Boolean(a.markedForReview),
+        timeSpentSec: a.timeSpentSec || 0,
+      });
+    }
+
+    // Merge fresher localStorage backup if browser had unsynced clicks right before refresh
+    let curIdx = att.currentIndex || 0;
+    let remSec = att.remainingSec ?? paper.durationMinutes * 60;
+    let langMode = att.langMode || 'bilingual';
+    let elapsedBase = att.timeSpentSec || 0;
+
+    if (hasMatchingLocal) {
+      const srvTs = new Date(att.lastSavedAt || 0).getTime();
+      const locTs = new Date(local.updatedAt || 0).getTime();
+      if (locTs >= srvTs) {
+        curIdx = local.currentIndex ?? curIdx;
+        remSec = local.remainingSec ?? remSec;
+        langMode = local.langMode || langMode;
+        elapsedBase = Math.max(elapsedBase, local.totalTimeSpentSec || 0);
+        for (const a of local.answers || []) {
+          answersMap.set(a.questionId, {
+            selectedOption: a.selectedOption || null,
+            confidenceTag: a.confidenceTag || 'confident',
+            markedForReview: Boolean(a.markedForReview),
+            timeSpentSec: a.timeSpentSec || 0,
+          });
+        }
+      }
+    }
+
+    mountExamSession({
+      attemptId: att.attemptId,
+      paper,
+      currentIndex: curIdx,
+      langMode,
+      remainingSec: remSec,
+      elapsedBaseSec: elapsedBase,
+      startedAt: att.startedAt,
+      answersMap,
     });
-    state.examSession = null;
-    state.activeAnalytics = analytics;
-    state.reviewFilter = 'all';
-    state.reviewSubjectFilter = 'all';
-    await loadExamData(state.activeExamId);
-    state.currentView = 'analytics';
-    setActiveNav('analytics');
-    toast(`Test submitted! Score: ${analytics.summary.score}/${analytics.summary.maxMarks}`, 'success');
-    render();
+    toast(`Resumed "${paper.title}" at Q.${curIdx + 1} (${fmtTime(remSec)} left)`, 'success');
+    return true;
   } catch (err) {
-    toast(`Submit failed: ${err.message}`, 'error');
+    // Self-healing fallback: if Render restarted without Supabase yet, recover paper & attempt via localStorage!
+    if (hasMatchingLocal) {
+      try {
+        await api(`/api/attempts/${encodeURIComponent(attemptId)}/progress`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            currentIndex: local.currentIndex,
+            remainingSec: local.remainingSec,
+            langMode: local.langMode,
+            totalTimeSpentSec: local.totalTimeSpentSec,
+            answers: local.answers,
+            paperRecovery: local,
+          }),
+        });
+        return await resumeAttemptById(attemptId, silentIfMissing);
+      } catch {
+        // fall through
+      }
+    }
+    if (!silentIfMissing) {
+      toast(`Could not resume test: ${err.message}`, 'error');
+    }
+    if (window.location.hash.startsWith('#exam/')) history.replaceState(null, '', window.location.pathname);
+    return false;
   }
 }
+
+async function submitExamNow() {
+  const sess = state.examSession;
+  if (!sess || sess.submitting) return;
+  recordTimeOnCurrentQuestion();
+  writeLocalBackup(sess);
+  sess.submitting = true;
+  stopExamTimers();
+  render();
+
+  const payload = {
+    answers: buildAnswersArray(sess),
+    totalTimeSpentSec: getTotalElapsedSec(sess),
+    paperRecovery: buildPaperRecovery(sess),
+  };
+
+  // Automatic retry loop (handles Render cold-start wakeups cleanly without losing a 2-hour exam!)
+  let lastErr;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const { analytics } = await api(`/api/attempts/${encodeURIComponent(sess.attemptId)}/submit`, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+      clearLocalBackup(sess.attemptId);
+      state.examSession = null;
+      state.activeAnalytics = analytics;
+      state.reviewFilter = 'all';
+      state.reviewSubjectFilter = 'all';
+      if (window.location.hash.startsWith('#exam/')) history.replaceState(null, '', window.location.pathname);
+      await loadExamData(state.activeExamId);
+      state.currentView = 'analytics';
+      setActiveNav('analytics');
+      toast(`Test submitted & saved! Score: ${analytics.summary.score}/${analytics.summary.maxMarks}`, 'success');
+      render();
+      return;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 3) {
+        toast(`Server waking up... retrying submit (${attempt + 1}/3)`, 'info');
+        await new Promise((r) => setTimeout(r, 2500 * attempt));
+      }
+    }
+  }
+
+  // Keep user's session & localStorage intact so nothing is ever lost!
+  sess.submitting = false;
+  toast(`Submit paused (${lastErr.message}). Your answers are safely backed up — click Submit again!`, 'error');
+  mountExamSession({
+    attemptId: sess.attemptId,
+    paper: sess.paper,
+    currentIndex: sess.currentIndex,
+    langMode: sess.langMode,
+    remainingSec: Math.max(60, sess.remainingSec),
+    elapsedBaseSec: getTotalElapsedSec(sess),
+    startedAt: sess.startedAt,
+    answersMap: sess.answers,
+  });
+}
+
+// Persist immediately when switching tabs / locking Redmi Pad screen / closing tab
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && state.examSession && !state.examSession.submitting) {
+    recordTimeOnCurrentQuestion();
+    writeLocalBackup(state.examSession);
+    syncProgressToServer(state.examSession, true).catch(() => {});
+  }
+});
+
+window.addEventListener('pagehide', () => {
+  if (state.examSession && !state.examSession.submitting) {
+    recordTimeOnCurrentQuestion();
+    writeLocalBackup(state.examSession);
+    syncProgressToServer(state.examSession, true).catch(() => {});
+  }
+});
 
 // Keyboard shortcuts inside live CBT exam
 window.addEventListener('keydown', (e) => {
@@ -1564,6 +1994,7 @@ window.App = {
     }
   },
   startPaperAttempt,
+  resumeAttemptById,
   async openPrintable(paperId) {
     try {
       const { paper } = await api(`/api/papers/${paperId}?withAnswers=1`);
@@ -1577,6 +2008,7 @@ window.App = {
   setLangMode(mode) {
     if (!state.examSession) return;
     state.examSession.langMode = mode;
+    scheduleCloudSave();
     render();
   },
   jumpToQuestion(idx) {
@@ -1584,6 +2016,7 @@ window.App = {
     recordTimeOnCurrentQuestion();
     state.examSession.currentIndex = idx;
     state.mobilePaletteOpen = false;
+    scheduleCloudSave();
     render();
   },
   toggleMobilePalette() {
@@ -1597,6 +2030,7 @@ window.App = {
     const cur = sess.answers.get(q.id) || { selectedOption: null, confidenceTag: 'confident', markedForReview: false, timeSpentSec: 0 };
     cur.selectedOption = key;
     sess.answers.set(q.id, cur);
+    scheduleCloudSave();
     render();
   },
   setConfidence(tag) {
@@ -1606,6 +2040,7 @@ window.App = {
     const cur = sess.answers.get(q.id) || { selectedOption: null, confidenceTag: 'confident', markedForReview: false, timeSpentSec: 0 };
     cur.confidenceTag = tag;
     sess.answers.set(q.id, cur);
+    scheduleCloudSave();
     render();
   },
   clearAnswer() {
@@ -1617,6 +2052,7 @@ window.App = {
       cur.selectedOption = null;
       sess.answers.set(q.id, cur);
     }
+    scheduleCloudSave();
     render();
   },
   toggleReview() {
@@ -1626,6 +2062,7 @@ window.App = {
     const cur = sess.answers.get(q.id) || { selectedOption: null, confidenceTag: 'confident', markedForReview: false, timeSpentSec: 0 };
     cur.markedForReview = !cur.markedForReview;
     sess.answers.set(q.id, cur);
+    scheduleCloudSave();
     render();
   },
   confirmSubmitExam() {
@@ -1662,7 +2099,8 @@ window.App = {
     );
     if (!ok) return;
     try {
-      await api(`/api/attempts/${encodeURIComponent(attemptId)}`, { method: 'DELETE' });
+      await api(`/api/attempts/${encodeURIComponent(attemptId)}`, { method: 'DELETE' }).catch(() => {});
+      clearLocalBackup(attemptId);
       if (state.activeAnalytics?.attemptId === attemptId) {
         state.activeAnalytics = null;
       }

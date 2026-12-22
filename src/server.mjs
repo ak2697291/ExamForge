@@ -22,11 +22,15 @@ import {
 import {
   startAttempt,
   submitAttempt,
+  saveAttemptProgress,
+  listInProgressAttempts,
+  getAttemptResumeState,
   getAttemptAnalytics,
   getOverallProgress,
   updateQuestionAnswerKey,
   deleteAttempt,
 } from './analyticsEngine.mjs';
+import { hydrateSqliteFromSupabase, isSupabaseConfigured } from './supabaseStore.mjs';
 
 const PORT = Number(process.env.PORT || 3080);
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
@@ -119,6 +123,7 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, {
       ok: true,
       aiConfigured: isAIConfigured(),
+      supabaseConfigured: isSupabaseConfigured(),
       timestamp: new Date().toISOString(),
     });
   }
@@ -352,17 +357,43 @@ async function handleApi(req, res, url) {
     return sendJson(res, 201, { attempt, paper });
   }
 
+  // List resumable in-progress attempts for an exam
+  m = p.match(/^\/api\/exams\/([^/]+)\/attempts\/in-progress$/);
+  if (method === 'GET' && m) {
+    const examId = decodeURIComponent(m[1]);
+    return sendJson(res, 200, { attempts: listInProgressAttempts(examId) });
+  }
+
+  // Auto-save in-progress exam state + keep-alive heartbeat
+  m = p.match(/^\/api\/attempts\/([^/]+)\/progress$/);
+  if ((method === 'PATCH' || method === 'POST') && m) {
+    const attemptId = decodeURIComponent(m[1]);
+    const body = await readJsonBody(req);
+    const saved = await saveAttemptProgress(attemptId, body);
+    return sendJson(res, 200, saved);
+  }
+
   // Submit test attempt -> compute deep analytics
   m = p.match(/^\/api\/attempts\/([^/]+)\/submit$/);
   if (method === 'POST' && m) {
     const attemptId = decodeURIComponent(m[1]);
     const body = await readJsonBody(req);
-    const analytics = submitAttempt(attemptId, body);
+    const analytics = await submitAttempt(attemptId, body);
     return sendJson(res, 200, { analytics });
   }
 
-  // Delete a test attempt (e.g., demo test) so it does not count in real analytics
+  // Fetch or delete a test attempt (GET resumes an in-progress attempt with its paper & saved answers)
   m = p.match(/^\/api\/attempts\/([^/]+)$/);
+  if (method === 'GET' && m) {
+    const attemptId = decodeURIComponent(m[1]);
+    const resumeState = getAttemptResumeState(attemptId);
+    if (!resumeState) return sendJson(res, 404, { error: 'Attempt not found' });
+    if (resumeState.status === 'submitted') {
+      return sendJson(res, 200, { attempt: resumeState, analytics: getAttemptAnalytics(attemptId) });
+    }
+    const paper = getPaperById(resumeState.paperId, false);
+    return sendJson(res, 200, { attempt: resumeState, paper });
+  }
   if (method === 'DELETE' && m) {
     const attemptId = decodeURIComponent(m[1]);
     return sendJson(res, 200, deleteAttempt(attemptId));
@@ -394,14 +425,6 @@ async function handleApi(req, res, url) {
   return sendJson(res, 404, { error: `Unknown API route: ${method} ${p}` });
 }
 
-// Auto-seed default exam on boot if DB has fewer questions than disk
-try {
-  const synced = syncDiskBankToDb('up-tgt-commerce');
-  if (synced > 0) console.log(`[Server] Synced ${synced} verified questions into SQLite.`);
-} catch (err) {
-  console.warn('[Server] Initial sync warning:', err.message);
-}
-
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
@@ -418,9 +441,24 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-const HOST = process.env.HOST || '0.0.0.0';
-server.listen(PORT, HOST, () => {
-  console.log(`\n🚀 ExamForge Server running at http://localhost:${PORT} (bound to ${HOST})`);
-  console.log(`   Active Exam: UP TGT Commerce (UPESSC 2026 Revised Pattern)`);
-  console.log(`   Azure OpenAI GPT-5: ${isAIConfigured() ? 'CONNECTED' : 'NOT CONFIGURED'}\n`);
-});
+// Auto-seed verified bank from disk, then hydrate papers/attempts/overrides from Supabase before accepting requests
+async function bootstrap() {
+  try {
+    const synced = syncDiskBankToDb('up-tgt-commerce');
+    if (synced > 0) console.log(`[Server] Synced ${synced} verified questions into SQLite.`);
+  } catch (err) {
+    console.warn('[Server] Initial sync warning:', err.message);
+  }
+
+  await hydrateSqliteFromSupabase();
+
+  const HOST = process.env.HOST || '0.0.0.0';
+  server.listen(PORT, HOST, () => {
+    console.log(`\n🚀 ExamForge Server running at http://localhost:${PORT} (bound to ${HOST})`);
+    console.log(`   Active Exam: UP TGT Commerce (UPESSC 2026 Revised Pattern)`);
+    console.log(`   Azure OpenAI GPT-5: ${isAIConfigured() ? 'CONNECTED' : 'NOT CONFIGURED'}`);
+    console.log(`   Supabase Cloud DB : ${isSupabaseConfigured() ? 'CONNECTED' : 'LOCAL SQLITE FALLBACK'}\n`);
+  });
+}
+
+bootstrap();

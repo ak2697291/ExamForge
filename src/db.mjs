@@ -134,6 +134,10 @@ function initSchema(db) {
       status TEXT NOT NULL DEFAULT 'in_progress',
       started_at TEXT NOT NULL,
       submitted_at TEXT,
+      last_saved_at TEXT,
+      current_index INTEGER NOT NULL DEFAULT 0,
+      remaining_sec INTEGER,
+      lang_mode TEXT NOT NULL DEFAULT 'bilingual',
       time_spent_sec INTEGER NOT NULL DEFAULT 0,
       score REAL,
       max_marks REAL,
@@ -160,6 +164,13 @@ function initSchema(db) {
       FOREIGN KEY (question_id) REFERENCES questions(id)
     );
   `);
+
+  // Safe migrations for existing SQLite databases created before auto-save columns were added
+  const cols = new Set(db.prepare('PRAGMA table_info(attempts)').all().map((c) => c.name));
+  if (!cols.has('last_saved_at')) db.exec('ALTER TABLE attempts ADD COLUMN last_saved_at TEXT');
+  if (!cols.has('current_index')) db.exec('ALTER TABLE attempts ADD COLUMN current_index INTEGER NOT NULL DEFAULT 0');
+  if (!cols.has('remaining_sec')) db.exec('ALTER TABLE attempts ADD COLUMN remaining_sec INTEGER');
+  if (!cols.has('lang_mode')) db.exec("ALTER TABLE attempts ADD COLUMN lang_mode TEXT NOT NULL DEFAULT 'bilingual'");
 }
 
 export function upsertQuestions(questions) {

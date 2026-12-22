@@ -4,6 +4,11 @@ import crypto from 'node:crypto';
 import { loadExamConfig, loadTopicTheory, getQuestionsDir } from './configLoader.mjs';
 import { getDb, upsertQuestions, rowToQuestion, runInTransaction } from './db.mjs';
 import { generateQuestionsBatch, verifyQuestionsBatch, isAIConfigured } from './aiClient.mjs';
+import {
+  syncPaperToSupabase,
+  syncCustomQuestionsToSupabase,
+  deletePaperFromSupabase,
+} from './supabaseStore.mjs';
 
 function shuffle(arr) {
   const copy = [...arr];
@@ -91,6 +96,7 @@ export async function generateAndVerifyForTopic({
   if (verified.length) {
     upsertQuestions(verified);
     appendToSubjectJson(examCfg.id, subject.id, subject.name, verified);
+    syncCustomQuestionsToSupabase(verified).catch(() => {});
   }
   return verified;
 }
@@ -543,6 +549,7 @@ export async function generatePaper(options = {}) {
     });
   });
 
+  await syncPaperToSupabase(paperId);
   return getPaperById(paperId, false);
 }
 
@@ -664,6 +671,7 @@ export function deletePaper(paperId) {
     db.prepare('DELETE FROM paper_questions WHERE paper_id = ?').run(paperId);
     db.prepare('DELETE FROM papers WHERE id = ?').run(paperId);
 
+    deletePaperFromSupabase(paperId).catch(() => {});
     return { ok: true, deletedPaperId: paperId, deletedAttempts: attempts.length };
   });
 }

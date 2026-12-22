@@ -16,3 +16,7 @@ services:
         sync: false
       - key: AZURE_OPENAI_MAX_TOKENS
         value: 10000
+      - key: SUPABASE_URL
+        value: https://rudjdpnltcenvipuqerf.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

@@ -3,6 +3,11 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { getDb, runInTransaction } from './db.mjs';
 import { loadExamConfig, getQuestionsDir } from './configLoader.mjs';
+import {
+  syncAttemptToSupabase,
+  syncCustomQuestionsToSupabase,
+  deleteAttemptFromSupabase,
+} from './supabaseStore.mjs';
 
 function round1(n) {
   return Math.round((Number(n) || 0) * 10) / 10;
@@ -40,22 +45,248 @@ export function startAttempt(paperId) {
 
   const attemptId = `att_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
   const now = new Date().toISOString();
+  const remainingSec = paper.duration_minutes * 60;
 
-  db.prepare(
-    `INSERT INTO attempts (id, paper_id, exam_id, status, started_at, max_marks)
-     VALUES (?, ?, ?, 'in_progress', ?, ?)`
-  ).run(attemptId, paperId, paper.exam_id, now, paper.max_marks);
+  runInTransaction((txDb) => {
+    txDb.prepare(
+      `INSERT INTO attempts (
+        id, paper_id, exam_id, status, started_at, last_saved_at,
+        current_index, remaining_sec, lang_mode, max_marks
+      ) VALUES (?, ?, ?, 'in_progress', ?, ?, 0, ?, 'bilingual', ?)`
+    ).run(attemptId, paperId, paper.exam_id, now, now, remainingSec, paper.max_marks);
+  });
 
-  return { attemptId, paperId, examId: paper.exam_id, startedAt: now };
+  syncAttemptToSupabase(attemptId).catch(() => {});
+
+  return { attemptId, paperId, examId: paper.exam_id, startedAt: now, remainingSec };
+}
+
+/**
+ * Self-healing recovery: if Render restarted with an ephemeral disk while a 2-hour test was open
+ * (and before Supabase was configured), reconstructs the paper + attempt transparently from the
+ * client's localStorage recovery snapshot using the verified question bank IDs!
+ */
+export function recoverPaperAndAttemptIfMissing(attemptId, recovery) {
+  const db = getDb();
+  const existing = db.prepare('SELECT * FROM attempts WHERE id = ?').get(attemptId);
+  if (existing) return existing;
+  if (!recovery || !recovery.paperId || !Array.isArray(recovery.questionIds) || !recovery.questionIds.length) {
+    return null;
+  }
+
+  const examId = recovery.examId || 'up-tgt-commerce';
+  const examCfg = loadExamConfig(examId);
+  const marksCorrect = Number(recovery.marksCorrect) || examCfg.examPattern.marksCorrect;
+  const marksIncorrect = Number(recovery.marksIncorrect ?? examCfg.examPattern.marksIncorrect);
+  const durationMinutes = Number(recovery.durationMinutes) || examCfg.examPattern.durationMinutes;
+  const now = new Date().toISOString();
+
+  runInTransaction((txDb) => {
+    const validIds = [];
+    const checkQ = txDb.prepare('SELECT id FROM questions WHERE id = ?');
+    for (const qid of recovery.questionIds) {
+      if (checkQ.get(qid)) validIds.push(qid);
+    }
+    if (!validIds.length) return;
+
+    const maxMarks = validIds.length * marksCorrect;
+    const existingPaper = txDb.prepare('SELECT id FROM papers WHERE id = ?').get(recovery.paperId);
+    if (!existingPaper) {
+      txDb.prepare(
+        `INSERT INTO papers (
+          id, exam_id, title, mode, total_questions, duration_minutes,
+          max_marks, marks_correct, marks_incorrect,
+          ai_generated_count, bank_used_count, metadata_json, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?)`
+      ).run(
+        recovery.paperId,
+        examId,
+        recovery.title || 'Recovered Exam Paper',
+        recovery.mode || 'full_mock',
+        validIds.length,
+        durationMinutes,
+        maxMarks,
+        marksCorrect,
+        marksIncorrect,
+        validIds.length,
+        JSON.stringify({ recovered: true }),
+        recovery.startedAt || now
+      );
+
+      const insPq = txDb.prepare('INSERT OR IGNORE INTO paper_questions (paper_id, q_order, question_id) VALUES (?, ?, ?)');
+      validIds.forEach((qid, idx) => insPq.run(recovery.paperId, idx + 1, qid));
+    }
+
+    txDb.prepare(
+      `INSERT OR IGNORE INTO attempts (
+        id, paper_id, exam_id, status, started_at, last_saved_at,
+        current_index, remaining_sec, lang_mode, time_spent_sec, max_marks
+      ) VALUES (?, ?, ?, 'in_progress', ?, ?, ?, ?, ?, ?, ?)`
+    ).run(
+      attemptId,
+      recovery.paperId,
+      examId,
+      recovery.startedAt || now,
+      now,
+      Number(recovery.currentIndex) || 0,
+      recovery.remainingSec ?? durationMinutes * 60,
+      recovery.langMode || 'bilingual',
+      Number(recovery.totalTimeSpentSec) || 0,
+      maxMarks
+    );
+  });
+
+  return db.prepare('SELECT * FROM attempts WHERE id = ?').get(attemptId);
+}
+
+/**
+ * Auto-saves in-progress exam state (current question, remaining timer, language, all answers & Confident/Guess tags)
+ * to SQLite AND Supabase so tab refreshes, browser restarts, and Render sleep cycles never lose progress!
+ */
+export async function saveAttemptProgress(attemptId, payload = {}) {
+  let attempt = recoverPaperAndAttemptIfMissing(attemptId, payload.paperRecovery);
+  if (!attempt) throw new Error('Attempt not found');
+  if (attempt.status === 'submitted') {
+    return { ok: true, attemptId, alreadySubmitted: true };
+  }
+
+  const db = getDb();
+  const qOrderMap = new Map(
+    db
+      .prepare('SELECT question_id, q_order FROM paper_questions WHERE paper_id = ?')
+      .all(attempt.paper_id)
+      .map((r) => [r.question_id, r.q_order])
+  );
+
+  const now = new Date().toISOString();
+  const currentIndex = Math.max(0, Number(payload.currentIndex) || 0);
+  const remainingSec =
+    payload.remainingSec !== undefined && payload.remainingSec !== null
+      ? Math.max(0, Math.floor(Number(payload.remainingSec)))
+      : attempt.remaining_sec;
+  const langMode = ['bilingual', 'en', 'hi'].includes(payload.langMode) ? payload.langMode : attempt.lang_mode || 'bilingual';
+  const totalTimeSec = Math.max(0, Math.floor(Number(payload.totalTimeSpentSec) || attempt.time_spent_sec || 0));
+  const answers = Array.isArray(payload.answers) ? payload.answers : [];
+
+  let answeredCount = 0;
+
+  runInTransaction((txDb) => {
+    txDb.prepare(
+      `UPDATE attempts
+       SET last_saved_at = ?,
+           current_index = ?,
+           remaining_sec = ?,
+           lang_mode = ?,
+           time_spent_sec = ?
+       WHERE id = ? AND status = 'in_progress'`
+    ).run(now, currentIndex, remainingSec, langMode, totalTimeSec, attemptId);
+
+    const upsertAns = txDb.prepare(
+      `INSERT INTO attempt_answers (
+        attempt_id, question_id, q_order, selected_option, confidence_tag,
+        marked_for_review, time_spent_sec
+      ) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(attempt_id, question_id) DO UPDATE SET
+        selected_option = excluded.selected_option,
+        confidence_tag = excluded.confidence_tag,
+        marked_for_review = excluded.marked_for_review,
+        time_spent_sec = excluded.time_spent_sec`
+    );
+
+    for (const a of answers) {
+      const qOrder = qOrderMap.get(a.questionId);
+      if (!qOrder) continue;
+      const sel = ['A', 'B', 'C', 'D'].includes(a.selectedOption) ? a.selectedOption : null;
+      if (sel) answeredCount++;
+      const conf = a.confidenceTag === 'guess' ? 'guess' : 'confident';
+      const rev = a.markedForReview ? 1 : 0;
+      const tSec = Math.max(0, Math.floor(Number(a.timeSpentSec) || 0));
+      upsertAns.run(attemptId, a.questionId, qOrder, sel, conf, rev, tSec);
+    }
+  });
+
+  await syncAttemptToSupabase(attemptId);
+  return { ok: true, attemptId, savedAt: now, answeredCount, remainingSec };
+}
+
+export function listInProgressAttempts(examId) {
+  const db = getDb();
+  const rows = db
+    .prepare(
+      `SELECT a.id, a.paper_id, a.exam_id, a.started_at, a.last_saved_at,
+              a.current_index, a.remaining_sec, a.lang_mode, a.time_spent_sec,
+              p.title, p.total_questions, p.duration_minutes, p.max_marks,
+              (SELECT COUNT(*) FROM attempt_answers aa WHERE aa.attempt_id = a.id AND aa.selected_option IS NOT NULL) AS answered_count
+       FROM attempts a
+       JOIN papers p ON p.id = a.paper_id
+       WHERE a.exam_id = ? AND a.status = 'in_progress'
+       ORDER BY COALESCE(a.last_saved_at, a.started_at) DESC
+       LIMIT 10`
+    )
+    .all(examId);
+
+  return rows.map((r) => ({
+    attemptId: r.id,
+    paperId: r.paper_id,
+    examId: r.exam_id,
+    paperTitle: r.title,
+    totalQuestions: r.total_questions,
+    answeredCount: r.answered_count || 0,
+    durationMinutes: r.duration_minutes,
+    maxMarks: r.max_marks,
+    currentIndex: r.current_index || 0,
+    remainingSec: r.remaining_sec ?? r.duration_minutes * 60,
+    langMode: r.lang_mode || 'bilingual',
+    timeSpentSec: r.time_spent_sec || 0,
+    startedAt: r.started_at,
+    lastSavedAt: r.last_saved_at || r.started_at,
+  }));
+}
+
+export function getAttemptResumeState(attemptId) {
+  const db = getDb();
+  const att = db.prepare('SELECT * FROM attempts WHERE id = ?').get(attemptId);
+  if (!att) return null;
+  const answers = db
+    .prepare('SELECT * FROM attempt_answers WHERE attempt_id = ? ORDER BY q_order ASC')
+    .all(attemptId)
+    .map((r) => ({
+      questionId: r.question_id,
+      qOrder: r.q_order,
+      selectedOption: r.selected_option,
+      confidenceTag: r.confidence_tag || 'confident',
+      markedForReview: Boolean(r.marked_for_review),
+      timeSpentSec: r.time_spent_sec || 0,
+    }));
+
+  return {
+    attemptId: att.id,
+    paperId: att.paper_id,
+    examId: att.exam_id,
+    status: att.status,
+    startedAt: att.started_at,
+    lastSavedAt: att.last_saved_at || att.started_at,
+    currentIndex: att.current_index || 0,
+    remainingSec: att.remaining_sec,
+    langMode: att.lang_mode || 'bilingual',
+    timeSpentSec: att.time_spent_sec || 0,
+    answers,
+  };
 }
 
 /**
  * Evaluates a submitted test attempt (+3 correct, -1 incorrect, 0 unattempted),
- * persists per-question results & confidence tags, and generates comprehensive
+ * persists per-question results & confidence tags (in SQLite + Supabase), and generates comprehensive
  * dual analytics (Performance + Confident vs Guess Calibration + Weak Subject/Topic Diagnosis).
  */
-export function submitAttempt(attemptId, payload) {
+export async function submitAttempt(attemptId, payload = {}) {
+  const existing = recoverPaperAndAttemptIfMissing(attemptId, payload.paperRecovery);
+  if (!existing) throw new Error('Attempt not found');
+  if (existing.status === 'submitted' && existing.analytics_json) {
+    return JSON.parse(existing.analytics_json);
+  }
   const analytics = computeAndSaveAttempt(attemptId, payload.answers || [], payload.totalTimeSpentSec, true);
+  await syncAttemptToSupabase(attemptId);
   return analytics;
 }
 
@@ -561,10 +792,13 @@ export function updateQuestionAnswerKey(questionId, { correctOption, explanation
   let activeAnalytics = null;
   for (const row of affected) {
     const updated = recalculateAttempt(row.id);
+    syncAttemptToSupabase(row.id).catch(() => {});
     if (activeAttemptId && row.id === activeAttemptId) {
       activeAnalytics = updated;
     }
   }
+  const updatedQ = db.prepare('SELECT * FROM questions WHERE id = ?').get(questionId);
+  if (updatedQ) syncCustomQuestionsToSupabase([updatedQ]).catch(() => {});
   if (activeAttemptId && !activeAnalytics) {
     activeAnalytics = getAttemptAnalytics(activeAttemptId);
   }
@@ -614,6 +848,7 @@ export function deleteAttempt(attemptId) {
 
     db.prepare('DELETE FROM attempt_answers WHERE attempt_id = ?').run(attemptId);
     db.prepare('DELETE FROM attempts WHERE id = ?').run(attemptId);
+    deleteAttemptFromSupabase(attemptId).catch(() => {});
     return { ok: true, deletedAttemptId: attemptId, paperId: attempt.paper_id };
   });
 }
