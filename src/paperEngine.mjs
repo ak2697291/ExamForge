@@ -499,13 +499,14 @@ export async function generatePaper(options = {}) {
 
   const paperCountRow = db.prepare('SELECT COUNT(*) AS c FROM papers WHERE exam_id = ?').get(examId);
   const seqNum = (paperCountRow?.c || 0) + 1;
+  const shortName = examCfg.id === 'up-tgt-gs-2026' ? 'UP TGT 2026 GS Special' : examCfg.name.split('(')[0].trim();
   const modeLabels = {
-    full_mock: `UP TGT Commerce Full Mock Test #${seqNum}`,
-    hybrid_ai: `UP TGT Commerce Hybrid AI Mock #${seqNum}`,
-    fresh_ai: `UP TGT Commerce Fresh AI Paper #${seqNum}`,
+    full_mock: `${shortName} Full Mock Test #${seqNum}`,
+    hybrid_ai: `${shortName} Hybrid AI Mock #${seqNum}`,
+    fresh_ai: `${shortName} Fresh AI Paper #${seqNum}`,
     commerce_only_90: `Part II Commerce-Only Full Test #${seqNum}`,
-    weak_topic_drill: `Weak-Topic Targeted Practice Drill #${seqNum}`,
-    custom_subject: `Custom Subject Practice Paper #${seqNum}`,
+    weak_topic_drill: `${shortName} Weak-Topic Drill #${seqNum}`,
+    custom_subject: `${shortName} Practice Paper #${seqNum}`,
   };
   const title = options.title?.trim() || modeLabels[mode] || `Generated Paper #${seqNum}`;
   const paperId = `paper_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;

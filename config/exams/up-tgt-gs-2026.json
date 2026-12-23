@@ -1,0 +1,222 @@
+{
+  "id": "up-tgt-gs-2026",
+  "name": "UP TGT 2026 GS Special (Part-I Pattern)",
+  "nameHi": "यूपी टीजीटी 2026 सामान्य ज्ञान विशेष (भाग-I पैटर्न)",
+  "conductingBody": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+  "subjectCode": "GS-PART-I",
+  "advtReference": "Based on Actual Dec 2026 UP TGT Part-I GK Paper",
+  "languages": ["en", "hi"],
+  "defaultLanguage": "bilingual",
+  "examPattern": {
+    "totalQuestions": 30,
+    "durationMinutes": 30,
+    "marksCorrect": 3,
+    "marksIncorrect": -1,
+    "marksUnattempted": 0,
+    "maxMarks": 90,
+    "passingBenchmarkPct": 65,
+    "selectionBenchmarkPct": 80
+  },
+  "difficultyDistribution": {
+    "easy": 0.30,
+    "medium": 0.50,
+    "hard": 0.20
+  },
+  "questionTypeDistribution": {
+    "conceptual": 0.65,
+    "multi_statement": 0.10,
+    "numerical_case": 0.15,
+    "match_classification": 0.10
+  },
+  "sections": [
+    {
+      "id": "gs26_part_1",
+      "name": "Part-I: General Knowledge (UP TGT Dec 2026 Pattern)",
+      "nameHi": "भाग-I: सामान्य ज्ञान (यूपी टीजीटी दिसंबर 2026 पैटर्न)",
+      "questionCount": 30,
+      "marks": 90,
+      "subjects": [
+        {
+          "id": "gs26_history_acts",
+          "name": "History, Inscriptions & Constitutional Acts",
+          "nameHi": "इतिहास, अभिलेख एवं संवैधानिक अधिनियम",
+          "questionCount": 4,
+          "targetBankSize": 60,
+          "topics": [
+            {
+              "id": "gs26_hist_acts_reforms",
+              "name": "British Constitutional Acts (1773–1947), Dyarchy, Provincial Autonomy & Committees",
+              "nameHi": "ब्रिटिश संवैधानिक अधिनियम (1773–1947), द्वैध शासन एवं प्रांतीय स्वायत्तता",
+              "quota": 1
+            },
+            {
+              "id": "gs26_hist_national_events",
+              "name": "Freedom Movement Landmarks, Jallianwala Bagh, Titles Renounced, Leaders & Literature",
+              "nameHi": "स्वतंत्रता आंदोलन, जलियाँवाला बाग, उपाधि त्याग एवं प्रमुख व्यक्तित्व",
+              "quota": 1
+            },
+            {
+              "id": "gs26_hist_epigraphy_scripts",
+              "name": "Ancient Scripts (Brahmi/Kharoshthi), Ashokan Edicts, James Prinsep & Inscriptions",
+              "nameHi": "प्राचीन लिपियाँ (ब्राह्मी/खरोष्ठी), अशोक के शिलालेख एवं अभिलेख",
+              "quota": 1
+            },
+            {
+              "id": "gs26_hist_ancient_universities",
+              "name": "Gupta/Pala Dynasties, Ancient Universities (Nalanda, Vikramshila, Takshashila) & Culture",
+              "nameHi": "गुप्त/पाल राजवंश एवं प्राचीन विश्वविद्यालय (नालंदा, विक्रमशिला, तक्षशिला)",
+              "quota": 1
+            }
+          ]
+        },
+        {
+          "id": "gs26_edtech_ict_apps",
+          "name": "Higher Education (UGC/SWAYAM), ICT & Digital India Apps",
+          "nameHi": "उच्च शिक्षा (UGC/SWAYAM), आईसीटी एवं डिजिटल इंडिया ऐप्स",
+          "questionCount": 6,
+          "targetBankSize": 90,
+          "topics": [
+            {
+              "id": "gs26_edu_ugc_bodies",
+              "name": "UGC Inter-University Centres (CEC, NAAC, INFLIBNET, IUAC), NCERT, AICTE & NEP 2020",
+              "nameHi": "यूजीसी केंद्र (CEC, NAAC, INFLIBNET), एनसीईआरटी एवं एनईपी 2020",
+              "quota": 2
+            },
+            {
+              "id": "gs26_edu_swayam_mooc",
+              "name": "SWAYAM, ARPIT, NPTEL, SWAYAM PRABHA, DIKSHA, e-PG Pathshala & National Digital Education",
+              "nameHi": "SWAYAM, ARPIT, NPTEL, दीक्षा एवं राष्ट्रीय डिजिटल शिक्षा पहल",
+              "quota": 1
+            },
+            {
+              "id": "gs26_gov_apps_systems",
+              "name": "Indian Govt Apps & Public Tech (Meghdoot, Damini, UMANG, mParivahan, VLTD, FASTag, DigiLocker)",
+              "nameHi": "सरकारी मोबाइल ऐप्स एवं पब्लिक टेक (मेघदूत, दामिनी, उमंग, VLTD, डिजिलॉकर)",
+              "quota": 2
+            },
+            {
+              "id": "gs26_ict_networking",
+              "name": "ICT & Data Transmission (Simplex, Half-Duplex, Full-Duplex, Protocols, Memory & Cyber Safety)",
+              "nameHi": "आईसीटी एवं डेटा संचरण (सिम्प्लेक्स, हाफ/फुल डुप्लेक्स, प्रोटोकॉल एवं मेमोरी)",
+              "quota": 1
+            }
+          ]
+        },
+        {
+          "id": "gs26_bio_health_nutrition",
+          "name": "Human Biology, Hormones, Nutrition & Diagnostic Tests",
+          "nameHi": "मानव जीवविज्ञान, हार्मोन, पोषण एवं निदान परीक्षण",
+          "questionCount": 6,
+          "targetBankSize": 90,
+          "topics": [
+            {
+              "id": "gs26_bio_nutrition_deficiency",
+              "name": "Micronutrients, Minerals (Zinc, Iodine, Iron, Sodium), Protein Deficiency (Kwashiorkor/Marasmus) & Lifestyle Risks",
+              "nameHi": "पोषक तत्व, खनिज (जिंक, आयोडीन, सोडियम), क्वाशीओरकर एवं आहार जोखिम",
+              "quota": 2
+            },
+            {
+              "id": "gs26_bio_hormones_glands",
+              "name": "Endocrine System, Adrenal Cortex/Medulla, Insulin/Glucagon & Chemical Classes of Hormones (Peptide/Steroid/Amine)",
+              "nameHi": "अंतःस्रावी तंत्र, अधिवृक्क ग्रंथि, इंसुलिन एवं हार्मोन का रासायनिक वर्गीकरण",
+              "quota": 2
+            },
+            {
+              "id": "gs26_bio_diseases_tests",
+              "name": "Infectious Diseases & Diagnostic Tests (Widal, ELISA, Mantoux, RT-PCR, ECG/EEG) & Vaccines",
+              "nameHi": "संक्रामक रोग एवं निदान परीक्षण (विडाल, एलिसा, मंटूक्स) तथा टीके",
+              "quota": 2
+            }
+          ]
+        },
+        {
+          "id": "gs26_geo_up_infra",
+          "name": "Indian Geography & Uttar Pradesh Expressways/Infra",
+          "nameHi": "भारत का भूगोल एवं उत्तर प्रदेश एक्सप्रेसवे/अवसंरचना",
+          "questionCount": 4,
+          "targetBankSize": 60,
+          "topics": [
+            {
+              "id": "gs26_geo_waterfalls_rivers",
+              "name": "Major Rivers, Waterfalls (Jog, Dudhsagar, Shivasamudram, Dhuandhar), Lakes & Dams of India",
+              "nameHi": "भारत की प्रमुख नदियाँ, जलप्रपात (जोग, शिवसमुद्रम), झीलें एवं बाँध",
+              "quota": 1
+            },
+            {
+              "id": "gs26_geo_mountains_coasts",
+              "name": "Mountain Ranges (Western/Eastern Ghats, Aravalli, Vindhya, Satpura), Passes & Coastal Plains",
+              "nameHi": "पर्वत श्रेणियाँ (पश्चिमी/पूर्वी घाट, अरावली, विंध्य), दर्रे एवं तटीय मैदान",
+              "quota": 1
+            },
+            {
+              "id": "gs26_up_expressways_infra",
+              "name": "Uttar Pradesh Expressways (Ganga, Purvanchal, Bundelkhand, Gorakhpur Link), Airports, Industrial Corridors & ODOP",
+              "nameHi": "उत्तर प्रदेश एक्सप्रेसवे (गंगा, पूर्वांचल, बुंदेलखंड), हवाई अड्डे एवं औद्योगिक गलियारे",
+              "quota": 2
+            }
+          ]
+        },
+        {
+          "id": "gs26_econ_bop_ni",
+          "name": "Macroeconomics, BoP & National Income Numericals",
+          "nameHi": "समष्टि अर्थशास्त्र, भुगतान संतुलन एवं राष्ट्रीय आय संख्यात्मक प्रश्न",
+          "questionCount": 4,
+          "targetBankSize": 60,
+          "topics": [
+            {
+              "id": "gs26_eco_bop_accounts",
+              "name": "Balance of Payments: Current Account (Remittances, Services, Interest) vs Capital/Financial Account (FDI, FPI, ECB)",
+              "nameHi": "भुगतान संतुलन: चालू खाता बनाम पूँजी/वित्तीय खाता (FDI, प्रेषण, सेवाएँ)",
+              "quota": 1
+            },
+            {
+              "id": "gs26_eco_inflation_cycles",
+              "name": "Stagflation, Deflation, Disinflation, Phillips Curve, Monetary/Fiscal Policy & RBI Instruments",
+              "nameHi": "स्टैगफ्लेशन (मंदीस्फीति), मुद्रास्फीति के प्रकार एवं मौद्रिक-राजकोषीय नीति",
+              "quota": 1
+            },
+            {
+              "id": "gs26_eco_ni_numericals",
+              "name": "National Income Accounting & Per Capita Income Numericals (GDPmp, GNP, NNPfc, Depreciation, NIT, NFIA)",
+              "nameHi": "राष्ट्रीय आय लेखांकन एवं प्रति व्यक्ति आय गणना (GDPmp, NNPfc, मूल्यह्रास, NFIA)",
+              "quota": 2
+            }
+          ]
+        },
+        {
+          "id": "gs26_ca_defence_space_sports",
+          "name": "Space/Orbits, Defence, Sports & Global Indices/Days",
+          "nameHi": "अंतरिक्ष/कक्षाएँ, रक्षा, खेल एवं वैश्विक सूचकांक/दिवस",
+          "questionCount": 6,
+          "targetBankSize": 90,
+          "topics": [
+            {
+              "id": "gs26_space_orbits_missions",
+              "name": "Satellite Orbits (LEO, MEO, GEO, HEO, Sun-Synchronous), ISRO Missions & Global Space Stations (ISS, Tiangong)",
+              "nameHi": "उपग्रह कक्षाएँ (LEO, MEO, GEO, HEO), इसरो मिशन एवं अंतरिक्ष स्टेशन",
+              "quota": 2
+            },
+            {
+              "id": "gs26_defence_submarines",
+              "name": "Indian Defence Platforms, Submarine Classes (Scorpene/Kalvari, Arihant, Kilo, Type 214), Missiles & Exercises",
+              "nameHi": "भारतीय रक्षा प्रणाली, पनडुब्बी श्रेणियाँ (स्कॉर्पीन, अरिहंत, टाइप-214) एवं मिसाइलें",
+              "quota": 1
+            },
+            {
+              "id": "gs26_sports_tournaments",
+              "name": "Major International Sports Tournaments & Hosts (ICC World Cups, Davis Cup, Olympics, Asian Games, Chess, Badminton)",
+              "nameHi": "प्रमुख अंतर्राष्ट्रीय खेल प्रतियोगिताएँ एवं मेजबान (आईसीसी विश्व कप, डेविस कप, ओलंपिक)",
+              "quota": 1
+            },
+            {
+              "id": "gs26_global_indices_days",
+              "name": "Global Reports & Indices (UNDP HDI Dimensions/Publishers, World Bank, WEF, IMF) & WHO/UN Health Days (TB Day, etc.)",
+              "nameHi": "वैश्विक रिपोर्ट व सूचकांक (UNDP HDI, विश्व बैंक) एवं प्रमुख अंतर्राष्ट्रीय स्वास्थ्य दिवस",
+              "quota": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "examId": "up-tgt-gs-2026",
+  "subjectId": "gs26_bio_health_nutrition",
+  "subjectName": "Human Biology, Hormones, Nutrition & Diagnostic Tests",
+  "subjectNameHi": "मानव जीवविज्ञान, हार्मोन, पोषण एवं निदान परीक्षण",
+  "overview": "UPESSC UP TGT Part-I General Studies increasingly asks concept-based biology questions linked with health, hormones, nutrition deficiency disorders and modern diagnostic techniques. Questions are frequently framed as match-the-following, assertion-reason, disease-test association and gland-hormone function analysis. Recent patterns emphasize practical health awareness, vaccine technology, endocrine physiology and deficiency diseases relevant to public health.",
+  "generatedAt": "2026-12-23T07:29:35.490Z",
+  "topics": [
+    {
+      "topicId": "gs26_bio_nutrition_deficiency",
+      "title": "Micronutrients, Minerals (Zinc, Iodine, Iron, Sodium), Protein Deficiency (Kwashiorkor/Marasmus) & Lifestyle Risks",
+      "titleHi": "पोषक तत्व, खनिज (जिंक, आयोडीन, सोडियम), क्वाशीओरकर एवं आहार जोखिम",
+      "summary": "Micronutrients are vitamins and minerals required in small quantities for normal growth, immunity and metabolism. Deficiency of minerals such as iron, iodine and zinc causes major public health disorders including anemia, goitre and impaired immunity. Protein-energy malnutrition mainly appears as kwashiorkor and marasmus in children. Lifestyle risks including excessive salt intake, junk food, alcohol, smoking and sedentary habits contribute to metabolic and cardiovascular diseases.",
+      "keyPoints": [
+        "Iron deficiency causes microcytic hypochromic anemia and reduced hemoglobin synthesis.",
+        "Iodine is essential for synthesis of thyroid hormones thyroxine (T4) and triiodothyronine (T3); deficiency causes goitre and cretinism.",
+        "Zinc is important for wound healing, immune function and enzyme activity; deficiency may cause growth retardation and delayed sexual maturation.",
+        "Sodium is the principal extracellular cation involved in osmotic balance and nerve impulse transmission.",
+        "Excess sodium intake is associated with hypertension and cardiovascular disease.",
+        "Kwashiorkor results primarily from protein deficiency despite adequate calorie intake; edema and fatty liver are characteristic signs.",
+        "Marasmus results from severe deficiency of both calories and proteins; severe wasting without edema is typical.",
+        "Balanced diet contains carbohydrates, proteins, fats, vitamins, minerals, roughage and water in proper proportion.",
+        "Body Mass Index (BMI) is used to classify nutritional status and obesity risk.",
+        "Vitamin C enhances iron absorption from the intestine."
+      ],
+      "formulasOrRules": [
+        "BMI = Weight (kg) / [Height (m)]²",
+        "Normal adult BMI (WHO): 18.5–24.9 kg/m²",
+        "1 gram carbohydrate = 4 kcal energy",
+        "1 gram protein = 4 kcal energy",
+        "1 gram fat = 9 kcal energy"
+      ],
+      "landmarkFacts": [
+        "Universal Salt Iodization programme was launched in India to control iodine deficiency disorders.",
+        "National Iron Plus Initiative (NIPI) addresses anemia across life stages in India.",
+        "Protein-energy malnutrition is more common in under-five children in developing regions.",
+        "Goitre is enlargement of thyroid gland commonly linked with iodine deficiency.",
+        "Hemoglobin in adult males is generally about 13–17 g/dL and in females about 12–15 g/dL."
+      ],
+      "commonTraps": [
+        "Kwashiorkor is often confused with marasmus; edema is characteristic of kwashiorkor but usually absent in marasmus.",
+        "Iodine deficiency causes goitre, not diabetes.",
+        "Sodium deficiency and sodium excess both can be harmful; exam questions often reverse their effects.",
+        "Iron deficiency anemia is commonly confused with vitamin B12 deficiency anemia, which is macrocytic."
+      ]
+    },
+    {
+      "topicId": "gs26_bio_hormones_glands",
+      "title": "Endocrine System, Adrenal Cortex/Medulla, Insulin/Glucagon & Chemical Classes of Hormones (Peptide/Steroid/Amine)",
+      "titleHi": "अंतःस्रावी तंत्र, अधिवृक्क ग्रंथि, इंसुलिन एवं हार्मोन का रासायनिक वर्गीकरण",
+      "summary": "The endocrine system consists of ductless glands that secrete hormones directly into blood to regulate metabolism, growth, reproduction and homeostasis. The adrenal gland has cortex and medulla with distinct hormones and functions. Insulin and glucagon from pancreas regulate blood glucose levels antagonistically. Hormones are chemically classified as peptide, steroid and amine hormones based on their molecular structure.",
+      "keyPoints": [
+        "Pituitary gland is called the master gland because it regulates several endocrine glands.",
+        "Adrenal cortex secretes corticosteroids such as cortisol and aldosterone.",
+        "Adrenal medulla secretes adrenaline (epinephrine) and noradrenaline.",
+        "Insulin is secreted by beta cells of Islets of Langerhans in pancreas and lowers blood glucose level.",
+        "Glucagon is secreted by alpha cells of pancreas and raises blood glucose level.",
+        "Peptide hormones include insulin and growth hormone; they are generally water-soluble.",
+        "Steroid hormones are derived from cholesterol and include cortisol, aldosterone, estrogen and testosterone.",
+        "Amine hormones include thyroxine and adrenaline, derived mainly from amino acids.",
+        "Negative feedback regulation maintains hormonal balance in the body.",
+        "Hypersecretion of growth hormone in childhood causes gigantism, while hyposecretion causes dwarfism."
+      ],
+      "formulasOrRules": [
+        "Normal fasting blood glucose level: approximately 70–99 mg/dL",
+        "Insulin decreases blood glucose by promoting glycogenesis and cellular uptake of glucose",
+        "Glucagon increases blood glucose by promoting glycogenolysis and gluconeogenesis"
+      ],
+      "landmarkFacts": [
+        "Thomas Addison described adrenal insufficiency known as Addison's disease.",
+        "Frederick Banting and Charles Best isolated insulin in 1921.",
+        "Hormones act through specific receptors on target cells.",
+        "Steroid hormones generally act via intracellular receptors and influence gene expression.",
+        "Adrenaline is commonly called the emergency hormone or fight-or-flight hormone."
+      ],
+      "commonTraps": [
+        "Adrenal cortex and adrenal medulla are frequently interchanged in MCQs.",
+        "Insulin lowers blood glucose, whereas glucagon increases it; examiners often reverse the functions.",
+        "Thyroxine is an amine hormone, not a steroid hormone.",
+        "Pituitary is called master gland but hypothalamus controls pituitary through releasing hormones."
+      ]
+    },
+    {
+      "topicId": "gs26_bio_diseases_tests",
+      "title": "Infectious Diseases & Diagnostic Tests (Widal, ELISA, Mantoux, RT-PCR, ECG/EEG) & Vaccines",
+      "titleHi": "संक्रामक रोग एवं निदान परीक्षण (विडाल, एलिसा, मंटूक्स) तथा टीके",
+      "summary": "Infectious diseases are caused by pathogenic microorganisms including bacteria, viruses, fungi and protozoa. Modern diagnosis relies on serological, molecular and physiological tests such as Widal, ELISA, Mantoux and RT-PCR. ECG and EEG are important non-invasive diagnostic recordings of heart and brain activity respectively. Vaccines stimulate active immunity and are major tools for disease prevention.",
+      "keyPoints": [
+        "Widal test is used for diagnosis of typhoid fever caused by Salmonella typhi.",
+        "ELISA stands for Enzyme-Linked Immunosorbent Assay and is widely used for detection of HIV antibodies and other antigens or antibodies.",
+        "Mantoux test is a tuberculin skin test used for screening tuberculosis infection.",
+        "RT-PCR stands for Reverse Transcription Polymerase Chain Reaction and is widely used for detection of RNA viruses such as SARS-CoV-2.",
+        "ECG records electrical activity of the heart.",
+        "EEG records electrical activity of the brain.",
+        "Vaccines produce active acquired immunity by stimulating antibody formation and memory cells.",
+        "BCG vaccine is used against tuberculosis.",
+        "Polio vaccine may be oral polio vaccine (OPV) or inactivated polio vaccine (IPV).",
+        "Antibiotics are effective against bacteria but not against viruses."
+      ],
+      "formulasOrRules": [
+        "RT-PCR converts viral RNA into complementary DNA (cDNA) before amplification",
+        "Normal resting adult heart rate: approximately 60–100 beats per minute",
+        "ELISA is based on antigen-antibody interaction linked with enzyme-mediated color change"
+      ],
+      "landmarkFacts": [
+        "Edward Jenner developed the first successful smallpox vaccine in 1796.",
+        "World Health Organization declared smallpox eradicated in 1980.",
+        "BCG vaccine is derived from attenuated strain of Mycobacterium bovis.",
+        "COVID-19 pandemic increased widespread use of RT-PCR diagnostics globally after 2020.",
+        "Electrocardiograph was developed by Willem Einthoven, who received the Nobel Prize in 1924."
+      ],
+      "commonTraps": [
+        "Widal test is for typhoid, not tuberculosis.",
+        "Mantoux test indicates exposure to tuberculosis antigen but does not alone confirm active TB disease.",
+        "ECG and EEG are commonly interchanged; ECG is for heart and EEG is for brain.",
+        "Vaccines prevent disease by inducing immunity; they are not antibiotics used for direct treatment."
+      ]
+    }
+  ]
+}

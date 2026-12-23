@@ -1,0 +1,142 @@
+{
+  "examId": "up-tgt-gs-2026",
+  "subjectId": "gs26_edtech_ict_apps",
+  "subjectName": "Higher Education (UGC/SWAYAM), ICT & Digital India Apps",
+  "subjectNameHi": "उच्च शिक्षा (UGC/SWAYAM), आईसीटी एवं डिजिटल इंडिया ऐप्स",
+  "overview": "UPESSC UP TGT Part-I GK papers increasingly include factual and application-based questions from higher education governance, digital learning platforms, ICT terminology, and citizen-centric government apps. Questions are commonly framed around institutional functions, launch years, ministries, digital initiatives under Digital India, networking concepts, and cyber safety fundamentals. Comparative MCQs and acronym-based questions are frequently used in the revised analytical pattern.",
+  "generatedAt": "2026-12-23T07:29:36.449Z",
+  "topics": [
+    {
+      "topicId": "gs26_edu_ugc_bodies",
+      "title": "UGC Inter-University Centres (CEC, NAAC, INFLIBNET, IUAC), NCERT, AICTE & NEP 2020",
+      "titleHi": "यूजीसी केंद्र (CEC, NAAC, INFLIBNET), एनसीईआरटी एवं एनईपी 2020",
+      "summary": "The University Grants Commission (UGC) coordinates standards of higher education in India through several Inter-University Centres and autonomous institutions. Bodies such as CEC, NAAC, INFLIBNET, and IUAC support educational broadcasting, accreditation, digital library networking, and advanced research infrastructure respectively. NCERT develops school-level curriculum and pedagogy, while AICTE regulates technical education. NEP 2020 introduced multidisciplinary education, Academic Bank of Credits, and a 5+3+3+4 curricular structure.",
+      "keyPoints": [
+        "UGC was established under the UGC Act, 1956.",
+        "CEC stands for Consortium for Educational Communication and supports educational media and e-content.",
+        "NAAC was established in 1994 at Bengaluru for accreditation and quality assurance in higher education institutions.",
+        "INFLIBNET stands for Information and Library Network Centre and is located at Gandhinagar, Gujarat.",
+        "Shodhganga repository is managed by INFLIBNET for Indian theses and dissertations.",
+        "IUAC stands for Inter-University Accelerator Centre and is located in New Delhi.",
+        "NCERT was established in 1961 under the Ministry of Education.",
+        "AICTE stands for All India Council for Technical Education and received statutory status through the AICTE Act, 1987.",
+        "NEP 2020 replaced the National Policy on Education 1986.",
+        "NEP 2020 introduced Academic Bank of Credits (ABC), multidisciplinary education, and multiple entry-exit options in higher education."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "UGC Act enacted in 1956.",
+        "NAAC established in 1994 with headquarters at Bengaluru.",
+        "AICTE Act passed in 1987.",
+        "NEP 2020 approved by Union Cabinet on 29 July 2020.",
+        "NEP 2020 curricular structure: 5+3+3+4 replacing 10+2 pattern."
+      ],
+      "commonTraps": [
+        "Confusing NAAC with NBA; NAAC accredits institutions while NBA accredits technical programs.",
+        "Mistaking INFLIBNET as a library instead of a UGC Inter-University Centre.",
+        "Assuming NCERT regulates universities; it mainly develops school education curriculum and resources.",
+        "Confusing AICTE with UGC; AICTE regulates technical education while UGC coordinates higher education standards."
+      ]
+    },
+    {
+      "topicId": "gs26_edu_swayam_mooc",
+      "title": "SWAYAM, ARPIT, NPTEL, SWAYAM PRABHA, DIKSHA, e-PG Pathshala & National Digital Education",
+      "titleHi": "SWAYAM, ARPIT, NPTEL, दीक्षा एवं राष्ट्रीय डिजिटल शिक्षा पहल",
+      "summary": "India's digital education ecosystem includes MOOCs, DTH educational channels, teacher training portals, and digital repositories. SWAYAM is the national MOOC platform, while NPTEL provides engineering and technical courses through IITs and IISc. ARPIT focuses on faculty training, DIKSHA supports school education, and SWAYAM PRABHA delivers educational content via DTH channels. e-PG Pathshala provides postgraduate e-content under UGC.",
+      "keyPoints": [
+        "SWAYAM stands for Study Webs of Active Learning for Young Aspiring Minds.",
+        "SWAYAM was launched by the Ministry of Education to provide free online courses.",
+        "NPTEL stands for National Programme on Technology Enhanced Learning and is managed by IITs and IISc.",
+        "ARPIT stands for Annual Refresher Programme in Teaching.",
+        "SWAYAM PRABHA is a group of DTH channels providing educational content 24x7.",
+        "DIKSHA stands for Digital Infrastructure for Knowledge Sharing.",
+        "DIKSHA is mainly used for school education, teacher training, and QR-coded textbooks.",
+        "e-PG Pathshala was initiated by UGC under the National Mission on Education through ICT (NMEICT).",
+        "Academic credits earned through SWAYAM can be transferred under UGC regulations.",
+        "NMEICT stands for National Mission on Education through Information and Communication Technology."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "SWAYAM officially launched in 2017.",
+        "NPTEL initiated in 2003 by IITs and IISc.",
+        "DIKSHA launched in 2017.",
+        "SWAYAM PRABHA launched in 2017.",
+        "e-PG Pathshala developed under NMEICT."
+      ],
+      "commonTraps": [
+        "Confusing SWAYAM with SWAYAM PRABHA; one is an online MOOC platform while the other is a DTH channel service.",
+        "Assuming DIKSHA is meant for higher education only; it primarily serves school education and teachers.",
+        "Mistaking ARPIT as a student training initiative instead of faculty development.",
+        "Confusing NPTEL with IGNOU; NPTEL is a technical e-learning initiative by IITs and IISc."
+      ]
+    },
+    {
+      "topicId": "gs26_gov_apps_systems",
+      "title": "Indian Govt Apps & Public Tech (Meghdoot, Damini, UMANG, mParivahan, VLTD, FASTag, DigiLocker)",
+      "titleHi": "सरकारी मोबाइल ऐप्स एवं पब्लिक टेक (मेघदूत, दामिनी, उमंग, VLTD, डिजिलॉकर)",
+      "summary": "Digital India initiatives include public utility apps, digital document systems, transport technologies, and weather-warning applications. UMANG integrates multiple government services, DigiLocker enables paperless document access, and FASTag supports electronic toll collection. Meghdoot and Damini are weather-related applications developed for farmers and lightning alerts respectively. mParivahan and VLTD are associated with transport digitization and vehicle tracking.",
+      "keyPoints": [
+        "UMANG stands for Unified Mobile Application for New-age Governance.",
+        "UMANG integrates central, state, and local government services through a single platform.",
+        "DigiLocker is a digital document wallet under the Digital India programme.",
+        "FASTag uses RFID technology for electronic toll collection.",
+        "mParivahan is developed by the Ministry of Road Transport and Highways.",
+        "VLTD stands for Vehicle Location Tracking Device.",
+        "Damini app provides lightning alerts and was developed by IITM Pune and ESSO.",
+        "Meghdoot app provides agrometeorological advisories to farmers.",
+        "DigiLocker documents are legally valid under the Information Technology Act, 2000.",
+        "National Electronic Toll Collection (NETC) system operates FASTag."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Digital India programme launched on 1 July 2015.",
+        "DigiLocker launched in 2015.",
+        "UMANG launched in 2017.",
+        "FASTag implemented nationwide for electronic toll collection.",
+        "RFID stands for Radio Frequency Identification."
+      ],
+      "commonTraps": [
+        "Confusing Meghdoot with Damini; Meghdoot gives agricultural weather advisories while Damini provides lightning alerts.",
+        "Assuming FASTag uses GPS technology; it primarily uses RFID.",
+        "Confusing DigiLocker with cloud storage apps; DigiLocker is a government-backed digital document system.",
+        "Mistaking VLTD as a toll payment device instead of a vehicle tracking system."
+      ]
+    },
+    {
+      "topicId": "gs26_ict_networking",
+      "title": "ICT & Data Transmission (Simplex, Half-Duplex, Full-Duplex, Protocols, Memory & Cyber Safety)",
+      "titleHi": "आईसीटी एवं डेटा संचरण (सिम्प्लेक्स, हाफ/फुल डुप्लेक्स, प्रोटोकॉल एवं मेमोरी)",
+      "summary": "ICT fundamentals cover communication modes, networking protocols, memory hierarchy, and cyber safety concepts. Data transmission can occur in simplex, half-duplex, or full-duplex modes depending on communication direction. Protocols standardize communication between devices, while memory units and storage classifications form the basis of computer architecture. Cyber safety includes malware protection, secure passwords, phishing awareness, and safe internet practices.",
+      "keyPoints": [
+        "Simplex communication is one-way only, such as keyboard to computer.",
+        "Half-duplex communication allows two-way communication but not simultaneously, such as walkie-talkies.",
+        "Full-duplex communication allows simultaneous two-way communication, such as telephone calls.",
+        "HTTP stands for HyperText Transfer Protocol.",
+        "HTTPS uses encryption through SSL/TLS for secure communication.",
+        "IP stands for Internet Protocol and identifies devices on networks.",
+        "RAM is volatile memory while ROM is non-volatile memory.",
+        "Cache memory is faster than RAM and improves CPU performance.",
+        "1 byte equals 8 bits.",
+        "Phishing is a cyber attack aimed at stealing sensitive information through fake communication."
+      ],
+      "formulasOrRules": [
+        "1 KB = 1024 bytes",
+        "1 MB = 1024 KB",
+        "1 GB = 1024 MB",
+        "Transmission modes: Simplex = one-way, Half-duplex = both ways not simultaneous, Full-duplex = both ways simultaneous"
+      ],
+      "landmarkFacts": [
+        "TCP/IP is the foundational protocol suite of the Internet.",
+        "HTTP commonly uses port 80 while HTTPS commonly uses port 443.",
+        "ASCII stands for American Standard Code for Information Interchange.",
+        "The Information Technology Act, 2000 is India's principal cyber law."
+      ],
+      "commonTraps": [
+        "Confusing half-duplex with full-duplex communication.",
+        "Assuming RAM permanently stores data; RAM loses data when power is off.",
+        "Mistaking HTTPS as a different website type instead of a secure version of HTTP.",
+        "Confusing malware, phishing, and hacking as identical concepts."
+      ]
+    }
+  ]
+}

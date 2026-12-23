@@ -1,0 +1,163 @@
+{
+  "examId": "up-tgt-gs-2026",
+  "subjectId": "gs26_ca_defence_space_sports",
+  "subjectName": "Space/Orbits, Defence, Sports & Global Indices/Days",
+  "subjectNameHi": "अंतरिक्ष/कक्षाएँ, रक्षा, खेल एवं वैश्विक सूचकांक/दिवस",
+  "overview": "UPESSC TGT Part-I GK frequently asks factual-conceptual MCQs from current affairs linked with static GK in space science, defence systems, sports events, and global indices. Questions generally test orbit characteristics, ISRO missions, defence platforms, missile ranges, hosts/winners of major tournaments, publishers of reports, and important international observance days. Comparative questions, matching-type facts, and organization-report pairings are highly important in the revised pattern.",
+  "generatedAt": "2026-12-23T07:29:45.254Z",
+  "topics": [
+    {
+      "topicId": "gs26_space_orbits_missions",
+      "title": "Satellite Orbits (LEO, MEO, GEO, HEO, Sun-Synchronous), ISRO Missions & Global Space Stations (ISS, Tiangong)",
+      "titleHi": "उपग्रह कक्षाएँ (LEO, MEO, GEO, HEO), इसरो मिशन एवं अंतरिक्ष स्टेशन",
+      "summary": "Satellite orbits are classified on the basis of altitude, inclination, and orbital period. LEO is mainly used for Earth observation and crewed missions, MEO for navigation satellites, and GEO for communication satellites due to geostationary properties. ISRO missions such as Chandrayaan, Mangalyaan, Aditya-L1 and Gaganyaan are repeatedly asked in competitive examinations. International space stations like ISS and China’s Tiangong are important from current affairs and international collaboration perspectives.",
+      "keyPoints": [
+        "LEO (Low Earth Orbit) lies roughly between 160 km and 2,000 km altitude and is used by ISS, remote sensing and Starlink satellites.",
+        "MEO (Medium Earth Orbit) extends roughly from 2,000 km to below GEO altitude and is mainly used by navigation systems like GPS, GLONASS, Galileo and NavIC.",
+        "GEO (Geostationary Earth Orbit) is at about 35,786 km above the equator where a satellite’s orbital period equals Earth’s rotation period.",
+        "A geostationary satellite must orbit in the equatorial plane from west to east with zero inclination.",
+        "HEO (Highly Elliptical Orbit) has high eccentricity and is useful for high-latitude coverage; Molniya orbit is a famous example.",
+        "Sun-synchronous orbit is a near-polar orbit in which satellites pass over the same place at nearly the same local solar time daily.",
+        "International Space Station (ISS) is a multinational low Earth orbit station led primarily by NASA, Roscosmos, ESA, JAXA and CSA.",
+        "China’s Tiangong space station is operated by CNSA/CMSA and became fully operational after assembly missions completed in 2022.",
+        "Chandrayaan-3 achieved soft landing near the Moon’s south polar region on 23 August 2023; Vikram lander and Pragyan rover were key components.",
+        "Aditya-L1 is India’s first solar mission placed in a halo orbit around the Sun-Earth L1 Lagrange point."
+      ],
+      "formulasOrRules": [
+        "Orbital period increases with orbital altitude.",
+        "Geostationary orbit altitude ≈ 35,786 km above Earth’s surface.",
+        "A geostationary satellite has orbital period of approximately 24 hours.",
+        "Sun-synchronous satellites generally use near-polar retrograde orbits with inclination around 97°–98°."
+      ],
+      "landmarkFacts": [
+        "Aryabhata was India’s first satellite launched in 1975.",
+        "Rakesh Sharma became the first Indian in space in 1984 aboard Soyuz T-11.",
+        "Mangalyaan (Mars Orbiter Mission) was launched in 2013 and made India the first Asian nation to reach Mars orbit.",
+        "Chandrayaan-1 discovered evidence of water molecules on the lunar surface in 2008.",
+        "Gaganyaan is India’s proposed human spaceflight mission.",
+        "NavIC is India’s regional navigation satellite system formerly called IRNSS.",
+        "L1 is a Lagrange point between Earth and Sun where gravitational forces balance for observational missions."
+      ],
+      "commonTraps": [
+        "Confusing geostationary orbit with geosynchronous orbit; all geostationary orbits are geosynchronous but not all geosynchronous orbits are geostationary.",
+        "Assuming ISS is in GEO; it actually operates in LEO.",
+        "Confusing Chandrayaan-2 orbiter success with Vikram lander failure in 2019.",
+        "Mixing up Tiangong space station with the earlier Tiangong experimental labs."
+      ]
+    },
+    {
+      "topicId": "gs26_defence_submarines",
+      "title": "Indian Defence Platforms, Submarine Classes (Scorpene/Kalvari, Arihant, Kilo, Type 214), Missiles & Exercises",
+      "titleHi": "भारतीय रक्षा प्रणाली, पनडुब्बी श्रेणियाँ (स्कॉर्पीन, अरिहंत, टाइप-214) एवं मिसाइलें",
+      "summary": "Indian defence current affairs focus on indigenous platforms, submarine classes, missile systems, and bilateral military exercises. Conventional diesel-electric submarines differ from nuclear-powered ballistic missile submarines in endurance and strategic role. Missiles are classified by range and launch platform, while military exercises are often asked with participating countries. Questions frequently test manufacturer-country associations and command structures.",
+      "keyPoints": [
+        "INS Arihant is India’s first indigenously built nuclear-powered ballistic missile submarine (SSBN).",
+        "Kalvari-class submarines are Scorpene-class diesel-electric attack submarines built under Project-75 with French collaboration.",
+        "Kilo-class submarines in India are Russian-origin Sindhughosh-class diesel-electric submarines.",
+        "Type 214 submarine is a German-origin diesel-electric submarine class equipped with air-independent propulsion (AIP).",
+        "BrahMos is a supersonic cruise missile jointly developed by India and Russia.",
+        "Agni series are ballistic missiles developed under India’s Integrated Guided Missile Development Programme.",
+        "Prithvi is a short-range ballistic missile developed by DRDO.",
+        "Exercise Malabar involves India, USA, Japan and Australia as major participating naval partners.",
+        "Exercise Yudh Abhyas is conducted between India and the United States Army.",
+        "INS Vikrant commissioned in 2022 is India’s first indigenously built aircraft carrier."
+      ],
+      "formulasOrRules": [
+        "SSBN = Ship Submersible Ballistic Nuclear.",
+        "SSN = Nuclear-powered attack submarine.",
+        "Cruise missiles fly within atmosphere with guided propulsion; ballistic missiles follow ballistic trajectory after boost phase.",
+        "AIP systems increase underwater endurance of conventional submarines without surfacing frequently."
+      ],
+      "landmarkFacts": [
+        "Integrated Guided Missile Development Programme (IGMDP) was launched in 1983 under Dr. A.P.J. Abdul Kalam.",
+        "Project-75 relates to Scorpene-class submarine construction in India.",
+        "Arihant-class submarines complete India’s nuclear triad.",
+        "S-400 air defence system is supplied by Russia.",
+        "Rafale fighter aircraft are manufactured by Dassault Aviation of France.",
+        "Tejas is India’s indigenous light combat aircraft developed by HAL and ADA."
+      ],
+      "commonTraps": [
+        "Confusing BrahMos as ballistic missile; it is a cruise missile.",
+        "Mixing SSBN and SSN roles; SSBNs primarily carry nuclear ballistic missiles for deterrence.",
+        "Assuming all submarines are nuclear-powered; many classes including Scorpene and Kilo are diesel-electric.",
+        "Confusing Exercise Garuda (India-France Air Exercise) with Exercise Varuna (India-France Naval Exercise)."
+      ]
+    },
+    {
+      "topicId": "gs26_sports_tournaments",
+      "title": "Major International Sports Tournaments & Hosts (ICC World Cups, Davis Cup, Olympics, Asian Games, Chess, Badminton)",
+      "titleHi": "प्रमुख अंतर्राष्ट्रीय खेल प्रतियोगिताएँ एवं मेजबान (आईसीसी विश्व कप, डेविस कप, ओलंपिक)",
+      "summary": "Sports current affairs in UP TGT focus on tournament hosts, winners, venues, governing bodies and Indian achievements. ICC tournaments, Olympics, Asian Games, Davis Cup, BWF events and Chess Olympiads are frequently asked. Questions often involve chronology, mascot-host combinations and sports-person associations. Static knowledge of headquarters of sports federations is also important.",
+      "keyPoints": [
+        "ICC Cricket World Cup 2023 was hosted by India and won by Australia.",
+        "ICC Men’s T20 World Cup 2024 was co-hosted by West Indies and the United States.",
+        "The Olympic Games are governed by the International Olympic Committee (IOC) headquartered in Lausanne, Switzerland.",
+        "Paris hosted the 2024 Summer Olympics.",
+        "Asian Games 2022 were held in Hangzhou, China in 2023 due to postponement.",
+        "Davis Cup is the premier international men’s team event in tennis organized by the International Tennis Federation (ITF).",
+        "Thomas Cup is associated with men’s badminton while Uber Cup is associated with women’s badminton.",
+        "FIDE governs international chess and is headquartered in Lausanne, Switzerland.",
+        "India hosted the Chess Olympiad 2022 at Mamallapuram, Tamil Nadu.",
+        "Neeraj Chopra won Olympic gold in javelin at Tokyo 2020 Olympics held in 2021."
+      ],
+      "formulasOrRules": [
+        "Olympic motto: Citius, Altius, Fortius – Communiter.",
+        "In cricket ODI World Cup, each team plays league matches before knockout stage under ICC tournament format.",
+        "Davis Cup ties traditionally include singles and doubles rubbers."
+      ],
+      "landmarkFacts": [
+        "The first modern Olympics were held in Athens in 1896.",
+        "The Asian Games are governed by the Olympic Council of Asia (OCA).",
+        "India won the ICC Champions Trophy jointly with Sri Lanka in 2002 and outright in 2013.",
+        "Magnus Carlsen is associated with Norway and multiple World Chess Championship titles.",
+        "PV Sindhu became the first Indian woman to win two Olympic medals in individual events.",
+        "BWF stands for Badminton World Federation headquartered in Kuala Lumpur, Malaysia."
+      ],
+      "commonTraps": [
+        "Confusing ICC Champions Trophy with ICC Cricket World Cup.",
+        "Mixing Thomas Cup and Uber Cup genders.",
+        "Confusing Tokyo 2020 Olympics actual conduct year (2021) due to pandemic postponement.",
+        "Assuming Davis Cup is an individual tennis championship; it is a national team competition."
+      ]
+    },
+    {
+      "topicId": "gs26_global_indices_days",
+      "title": "Global Reports & Indices (UNDP HDI Dimensions/Publishers, World Bank, WEF, IMF) & WHO/UN Health Days (TB Day, etc.)",
+      "titleHi": "वैश्विक रिपोर्ट व सूचकांक (UNDP HDI, विश्व बैंक) एवं प्रमुख अंतर्राष्ट्रीय स्वास्थ्य दिवस",
+      "summary": "Global reports and indices are regularly asked through publisher-index matching and dimensions used in rankings. HDI, Global Gender Gap, Ease of Doing Business, and IMF outlook reports are common areas. International health and awareness days linked to WHO and UN agencies are also highly relevant. Questions usually test dates, themes, publishers, and index parameters.",
+      "keyPoints": [
+        "Human Development Index (HDI) is published by UNDP in the Human Development Report.",
+        "HDI dimensions include health, education and standard of living.",
+        "Health dimension in HDI is measured by life expectancy at birth.",
+        "Education dimension in HDI uses mean years of schooling and expected years of schooling.",
+        "Gross National Income (GNI) per capita is used for standard of living in HDI.",
+        "Global Gender Gap Report is published by the World Economic Forum (WEF).",
+        "World Economic Outlook is published by the International Monetary Fund (IMF).",
+        "World Development Report is published by the World Bank.",
+        "World Tuberculosis Day is observed on 24 March to mark Robert Koch’s discovery of TB bacterium.",
+        "World Health Day is observed on 7 April under the World Health Organization (WHO)."
+      ],
+      "formulasOrRules": [
+        "HDI is a composite index based on normalized indicators of health, education and income.",
+        "Higher HDI value indicates higher human development.",
+        "Life expectancy index, education index and income index together form HDI calculation framework."
+      ],
+      "landmarkFacts": [
+        "UNDP stands for United Nations Development Programme.",
+        "World Bank headquarters are in Washington, D.C., USA.",
+        "IMF headquarters are in Washington, D.C., USA.",
+        "WEF headquarters are in Cologny near Geneva, Switzerland.",
+        "WHO was established on 7 April 1948.",
+        "International Day of Yoga is observed on 21 June.",
+        "World AIDS Day is observed on 1 December.",
+        "World Environment Day is observed on 5 June under UNEP leadership."
+      ],
+      "commonTraps": [
+        "Confusing HDI publisher with World Bank; HDI is published by UNDP.",
+        "Mixing World Economic Forum reports with IMF reports.",
+        "Confusing World TB Day date (24 March) with World Health Day (7 April).",
+        "Assuming Ease of Doing Business report is still annually published by World Bank; it was discontinued in 2021 after data irregularity concerns."
+      ]
+    }
+  ]
+}

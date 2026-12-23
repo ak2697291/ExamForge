@@ -8,6 +8,12 @@
       "badge": "UPESSC 2026 Pattern"
     },
     {
+      "id": "up-tgt-gs-2026",
+      "configFile": "up-tgt-gs-2026.json",
+      "status": "active",
+      "badge": "Latest Dec 2026 GS Pattern"
+    },
+    {
       "id": "up-pgt-commerce",
       "configFile": "up-pgt-commerce.template.json",
       "status": "template",

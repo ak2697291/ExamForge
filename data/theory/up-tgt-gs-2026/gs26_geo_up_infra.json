@@ -1,0 +1,109 @@
+{
+  "examId": "up-tgt-gs-2026",
+  "subjectId": "gs26_geo_up_infra",
+  "subjectName": "Indian Geography & Uttar Pradesh Expressways/Infra",
+  "subjectNameHi": "भारत का भूगोल एवं उत्तर प्रदेश एक्सप्रेसवे/अवसंरचना",
+  "overview": "UPESSC TGT Part-I General Studies frequently asks factual-comparative questions from Indian physical geography and Uttar Pradesh infrastructure projects. Questions are commonly based on river origins, tributaries, waterfalls, mountain passes, coastal plains, dams, expressway lengths, airport locations and matching-type infrastructure facts. The revised pattern emphasizes map-based awareness, current infrastructure expansion in Uttar Pradesh and elimination-based MCQs with closely related options.",
+  "generatedAt": "2026-12-23T07:29:34.339Z",
+  "topics": [
+    {
+      "topicId": "gs26_geo_waterfalls_rivers",
+      "title": "Major Rivers, Waterfalls (Jog, Dudhsagar, Shivasamudram, Dhuandhar), Lakes & Dams of India",
+      "titleHi": "भारत की प्रमुख नदियाँ, जलप्रपात (जोग, शिवसमुद्रम), झीलें एवं बाँध",
+      "summary": "Indian rivers are broadly classified into Himalayan and Peninsular river systems based on origin and flow characteristics. Major waterfalls are generally associated with plateau rivers and escarpments of the Western Ghats and central highlands. Lakes and dams are important for irrigation, hydroelectricity and multipurpose river valley projects, making them highly relevant for factual and map-based questions in UP TGT examinations.",
+      "keyPoints": [
+        "The Ganga originates from Gangotri Glacier at Gaumukh in Uttarakhand and its headstream is Bhagirathi.",
+        "Yamuna originates from Yamunotri Glacier and joins the Ganga at Prayagraj forming the Triveni Sangam.",
+        "Brahmaputra enters India through Arunachal Pradesh where it is called Siang or Dihang.",
+        "Godavari is the longest Peninsular river and is known as the 'Dakshin Ganga'.",
+        "Jog Falls is located on the Sharavati River in Karnataka and is among the highest plunge waterfalls in India.",
+        "Dudhsagar Falls is situated on the Mandovi River on the Goa-Karnataka border.",
+        "Shivasamudram Falls is on the Kaveri River in Karnataka and is associated with one of Asia’s earliest hydroelectric projects.",
+        "Dhuandhar Falls is located on the Narmada River near Jabalpur in Madhya Pradesh.",
+        "Wular Lake in Jammu and Kashmir is one of the largest freshwater lakes in India.",
+        "Bhakra Nangal Dam is built on the Sutlej River while Hirakud Dam is built on the Mahanadi River in Odisha."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Tehri Dam on the Bhagirathi River in Uttarakhand is one of the tallest dams in India.",
+        "Sardar Sarovar Project is located on the Narmada River in Gujarat.",
+        "Chilika Lake in Odisha is India’s largest brackish water lagoon.",
+        "Loktak Lake in Manipur is famous for floating phumdis.",
+        "Nagarjuna Sagar Dam is built on the Krishna River.",
+        "Rihand Dam in Uttar Pradesh is built on the Rihand tributary of the Son River."
+      ],
+      "commonTraps": [
+        "Confusing Jog Falls with Gersoppa Falls; both refer to the same waterfall on Sharavati River.",
+        "Mistaking Dudhsagar Falls as located entirely in Goa; it lies on the Goa-Karnataka border.",
+        "Confusing source rivers of Ganga and Yamuna glaciers.",
+        "Treating Chilika Lake as a freshwater lake though it is a brackish lagoon."
+      ]
+    },
+    {
+      "topicId": "gs26_geo_mountains_coasts",
+      "title": "Mountain Ranges (Western/Eastern Ghats, Aravalli, Vindhya, Satpura), Passes & Coastal Plains",
+      "titleHi": "पर्वत श्रेणियाँ (पश्चिमी/पूर्वी घाट, अरावली, विंध्य), दर्रे एवं तटीय मैदान",
+      "summary": "India’s physiography includes ancient fold mountains, residual hills, plateaus and coastal plains. Western Ghats and Eastern Ghats differ significantly in continuity, elevation and river dissection patterns. Mountain passes and coastal plains are repeatedly asked in competitive examinations due to their strategic, climatic and trade importance.",
+      "keyPoints": [
+        "The Western Ghats run parallel to the western coast and are higher and more continuous than the Eastern Ghats.",
+        "Anamudi in Kerala is the highest peak of the Western Ghats.",
+        "The Eastern Ghats are discontinuous and dissected by rivers such as Mahanadi, Godavari, Krishna and Kaveri.",
+        "Aravalli Range is among the oldest fold mountain systems in India and extends from Gujarat to Delhi.",
+        "Guru Shikhar in Rajasthan is the highest peak of the Aravalli Range.",
+        "Vindhya Range lies north of the Satpura Range and traditionally separates North and South India.",
+        "Satpura Range lies between Narmada and Tapti river valleys.",
+        "Palghat Gap connects Kerala and Tamil Nadu and is an important pass in the Western Ghats.",
+        "Nathula Pass connects Sikkim with Tibet and is strategically important.",
+        "The Western Coastal Plain includes Konkan, Kanara and Malabar coasts while the Eastern Coastal Plain includes Northern Circars and Coromandel Coast."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Western Ghats were declared a UNESCO World Heritage Site in 2012.",
+        "Bhor Ghat and Thal Ghat are important transport passes in Maharashtra.",
+        "Shipki La connects हिमाचल प्रदेश with Tibet.",
+        "The Eastern Coastal Plain is wider than the Western Coastal Plain.",
+        "Narmada and Tapti rivers flow westward through rift valleys.",
+        "Aravalli hills are rich in mineral resources including copper and zinc."
+      ],
+      "commonTraps": [
+        "Confusing the continuity of Western Ghats and Eastern Ghats; Western Ghats are more continuous.",
+        "Mistaking Nilgiri Hills as part of Eastern Ghats alone; they connect Western and Eastern Ghats.",
+        "Confusing Konkan Coast with Malabar Coast; Konkan lies north of Goa while Malabar lies in Kerala.",
+        "Incorrectly placing Vindhya south of Satpura; Vindhya lies north of Satpura."
+      ]
+    },
+    {
+      "topicId": "gs26_up_expressways_infra",
+      "title": "Uttar Pradesh Expressways (Ganga, Purvanchal, Bundelkhand, Gorakhpur Link), Airports, Industrial Corridors & ODOP",
+      "titleHi": "उत्तर प्रदेश एक्सप्रेसवे (गंगा, पूर्वांचल, बुंदेलखंड), हवाई अड्डे एवं औद्योगिक गलियारे",
+      "summary": "Uttar Pradesh has developed one of India’s largest expressway networks under UPEIDA for regional connectivity and industrial growth. Airports, freight corridors and industrial nodes are major components of state infrastructure policy. ODOP and defence-industrial initiatives are frequently tested in current affairs linked static GK questions.",
+      "keyPoints": [
+        "Ganga Expressway is an under-construction expressway planned from Meerut to Prayagraj.",
+        "Purvanchal Expressway connects Lucknow to Ghazipur and was inaugurated in 2021.",
+        "Bundelkhand Expressway connects Chitrakoot region with the Agra-Lucknow Expressway network.",
+        "Gorakhpur Link Expressway connects Gorakhpur with Purvanchal Expressway.",
+        "Yamuna Expressway connects Greater Noida and Agra.",
+        "Lucknow-Agra Expressway was inaugurated in 2016 and includes an emergency airstrip facility.",
+        "UPEIDA stands for Uttar Pradesh Expressways Industrial Development Authority.",
+        "Noida International Airport at Jewar in Gautam Buddha Nagar is a major greenfield airport project.",
+        "The Eastern Dedicated Freight Corridor passes through Uttar Pradesh and supports industrial logistics.",
+        "ODOP stands for One District One Product and promotes district-specific traditional industries and exports."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Defence Industrial Corridor in Uttar Pradesh includes nodes such as Lucknow, Kanpur, Jhansi, Agra, Aligarh and Chitrakoot.",
+        "Kushinagar International Airport was inaugurated in 2021.",
+        "Ayodhya Airport is officially named Maharishi Valmiki International Airport Ayodhya Dham.",
+        "Purvanchal Expressway has an airstrip facility for emergency aircraft landing.",
+        "Ganga Expressway is being developed as one of the longest expressways in India.",
+        "ODOP scheme was launched by the Uttar Pradesh government to boost MSMEs and local crafts."
+      ],
+      "commonTraps": [
+        "Confusing Purvanchal Expressway with Bundelkhand Expressway routes.",
+        "Treating Jewar Airport as located in Delhi instead of Gautam Buddha Nagar district of Uttar Pradesh.",
+        "Confusing Eastern Dedicated Freight Corridor with Western Dedicated Freight Corridor.",
+        "Mixing node locations of Uttar Pradesh Defence Corridor with Tamil Nadu Defence Corridor."
+      ]
+    }
+  ]
+}

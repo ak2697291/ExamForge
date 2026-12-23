@@ -1,0 +1,128 @@
+{
+  "examId": "up-tgt-gs-2026",
+  "subjectId": "gs26_econ_bop_ni",
+  "subjectName": "Macroeconomics, BoP & National Income Numericals",
+  "subjectNameHi": "समष्टि अर्थशास्त्र, भुगतान संतुलन एवं राष्ट्रीय आय संख्यात्मक प्रश्न",
+  "overview": "UPESSC TGT Part-I GS pattern increasingly asks concept-based numericals and analytical MCQs from macroeconomics, Balance of Payments, inflation, RBI policy tools, and national income accounting identities. Questions are frequently framed around classification of transactions into current/capital account, inflation-policy linkage, and conversion formulas among GDP, GNP, NDP, and NNP at market price and factor cost. Numerical accuracy, correct use of NFIA, depreciation, and Net Indirect Taxes are highly important due to negative marking.",
+  "generatedAt": "2026-12-23T07:29:37.425Z",
+  "topics": [
+    {
+      "topicId": "gs26_eco_bop_accounts",
+      "title": "Balance of Payments: Current Account (Remittances, Services, Interest) vs Capital/Financial Account (FDI, FPI, ECB)",
+      "titleHi": "भुगतान संतुलन: चालू खाता बनाम पूँजी/वित्तीय खाता (FDI, प्रेषण, सेवाएँ)",
+      "summary": "Balance of Payments (BoP) is a systematic record of all economic transactions between residents of a country and the rest of the world during a given period, usually one year. The current account records trade in goods, services, primary income and secondary income such as remittances, whereas the capital/financial account records cross-border investments and borrowings. In Indian examination questions, classification of transactions and distinction between BoP deficit and trade deficit are frequently tested. RBI compiles India’s BoP data broadly according to IMF guidelines.",
+      "keyPoints": [
+        "Current Account includes exports-imports of goods, services, interest payments, dividends, and remittances.",
+        "Trade Balance = Merchandise exports minus merchandise imports only.",
+        "Invisible items include services, remittances, banking, insurance, tourism, software exports, and interest receipts.",
+        "Capital/Financial Account includes FDI, FPI/FII, External Commercial Borrowings (ECB), NRI deposits, and external assistance.",
+        "FDI implies lasting interest and management control; FPI refers to portfolio investment in securities.",
+        "Current Account Deficit (CAD) occurs when current account payments exceed receipts.",
+        "BoP always balances in accounting sense because deficits are financed through reserve changes or capital inflows.",
+        "Foreign exchange reserves are maintained by RBI and used to manage external sector stability.",
+        "Depreciation of domestic currency generally promotes exports and discourages imports if Marshall-Lerner condition holds.",
+        "IMF’s Balance of Payments Manual (BPM6) guides international BoP accounting standards."
+      ],
+      "formulasOrRules": [
+        "Current Account Balance = (Exports of Goods + Exports of Services + Net Income Receipts + Net Transfers) − (Imports of Goods + Imports of Services + Income Payments + Transfer Payments)",
+        "Trade Balance = Merchandise Exports − Merchandise Imports",
+        "BoP Identity: Current Account + Capital/Financial Account + Errors & Omissions = Change in Forex Reserves",
+        "CAD as % of GDP = (Current Account Deficit / GDP) × 100"
+      ],
+      "landmarkFacts": [
+        "India faced a severe BoP crisis in 1991 leading to LPG economic reforms.",
+        "RBI publishes BoP statistics quarterly in India.",
+        "FEMA, 1999 replaced FERA, 1973 for foreign exchange management.",
+        "India generally records surplus in services trade due to IT exports.",
+        "External Commercial Borrowings are regulated under RBI and Government of India frameworks.",
+        "NRI remittances are a major source of secondary income in India’s current account."
+      ],
+      "commonTraps": [
+        "Remittances by Indians working abroad belong to Current Account, not Capital Account.",
+        "FDI and FPI are recorded in Capital/Financial Account, not Current Account.",
+        "Trade deficit and current account deficit are not identical; CAD includes invisibles.",
+        "BoP deficit does not mean accounts fail to balance mathematically; it refers to deficit before reserve financing."
+      ]
+    },
+    {
+      "topicId": "gs26_eco_inflation_cycles",
+      "title": "Stagflation, Deflation, Disinflation, Phillips Curve, Monetary/Fiscal Policy & RBI Instruments",
+      "titleHi": "स्टैगफ्लेशन (मंदीस्फीति), मुद्रास्फीति के प्रकार एवं मौद्रिक-राजकोषीय नीति",
+      "summary": "Inflation and business-cycle related concepts are central themes in macroeconomics and Indian economic policy questions. Examiners often ask conceptual distinctions among inflation types, Phillips Curve interpretation, and the effect of RBI monetary tools and fiscal policy on aggregate demand and prices. Understanding the relationship between unemployment, inflation, money supply and policy transmission is essential for analytical MCQs.",
+      "keyPoints": [
+        "Inflation refers to a sustained increase in general price level over time.",
+        "Deflation is a persistent fall in the general price level and is associated with declining demand.",
+        "Disinflation means inflation rate is falling but prices are still rising.",
+        "Stagflation combines high inflation with high unemployment and low economic growth.",
+        "Phillips Curve shows inverse relation between inflation and unemployment in short run.",
+        "Monetary policy in India is conducted by RBI under the RBI Act, 1934.",
+        "Repo Rate is the rate at which RBI lends short-term funds to commercial banks.",
+        "Reverse Repo Rate is the rate at which RBI borrows from commercial banks.",
+        "CRR is the percentage of deposits banks must keep with RBI in cash form.",
+        "Fiscal policy involves government taxation and expenditure decisions to influence the economy."
+      ],
+      "formulasOrRules": [
+        "Inflation Rate = ((Current Year Price Index − Previous Year Price Index) / Previous Year Price Index) × 100",
+        "Real Interest Rate ≈ Nominal Interest Rate − Inflation Rate",
+        "Money Multiplier = 1 / CRR (simplified form)",
+        "Repo rate increase generally reduces money supply and inflationary pressure"
+      ],
+      "landmarkFacts": [
+        "The term stagflation became prominent after the 1970s oil crisis.",
+        "Monetary Policy Committee (MPC) was established in India in 2016.",
+        "Flexible Inflation Targeting framework in India targets CPI inflation at 4% ± 2%.",
+        "A.W. Phillips proposed the Phillips Curve in 1958.",
+        "RBI uses tools such as Repo Rate, Reverse Repo Rate, CRR, SLR, MSF and Open Market Operations.",
+        "Deflation is often considered more dangerous than mild inflation because it discourages investment and spending."
+      ],
+      "commonTraps": [
+        "Disinflation is not deflation; prices still rise during disinflation.",
+        "CRR change affects bank liquidity directly; SLR involves liquid asset maintenance by banks.",
+        "Stagflation contradicts the traditional Phillips Curve trade-off.",
+        "Repo rate hike is contractionary monetary policy, not expansionary policy."
+      ]
+    },
+    {
+      "topicId": "gs26_eco_ni_numericals",
+      "title": "National Income Accounting & Per Capita Income Numericals (GDPmp, GNP, NNPfc, Depreciation, NIT, NFIA)",
+      "titleHi": "राष्ट्रीय आय लेखांकन एवं प्रति व्यक्ति आय गणना (GDPmp, NNPfc, मूल्यह्रास, NFIA)",
+      "summary": "National income accounting measures aggregate economic activity through concepts such as GDP, GNP, NDP and NNP. UP TGT numericals frequently test conversion between market price and factor cost using Net Indirect Taxes and between domestic and national concepts using Net Factor Income from Abroad (NFIA). Students must carefully apply depreciation and population data in per capita income calculations to avoid negative-marking errors.",
+      "keyPoints": [
+        "GDP measures value of final goods and services produced within domestic territory during a year.",
+        "Gross concepts include depreciation; net concepts exclude depreciation.",
+        "Market Price includes indirect taxes and excludes subsidies.",
+        "Factor Cost excludes indirect taxes and includes subsidies.",
+        "NFIA = Factor income earned from abroad by residents − Factor income paid abroad.",
+        "GNP = GDP + NFIA.",
+        "NDP = GDP − Depreciation.",
+        "NNP at Factor Cost is traditionally called National Income.",
+        "Per Capita Income = National Income divided by population.",
+        "Double counting is avoided by considering only final goods or value added."
+      ],
+      "formulasOrRules": [
+        "GDPfc = GDPmp − Net Indirect Taxes (NIT)",
+        "NIT = Indirect Taxes − Subsidies",
+        "NDPmp = GDPmp − Depreciation",
+        "NDPfc = NDPmp − NIT",
+        "GNPmp = GDPmp + NFIA",
+        "NNPmp = GNPmp − Depreciation",
+        "NNPfc = NNPmp − NIT",
+        "Per Capita Income = National Income / Population"
+      ],
+      "landmarkFacts": [
+        "Simon Kuznets is known for pioneering national income accounting.",
+        "In India, national income estimates are prepared by the National Statistical Office (NSO).",
+        "India shifted base year for national accounts to 2011-12.",
+        "GDP at market price became a prominent reporting concept after methodological revisions.",
+        "Gross Domestic Product focuses on domestic territory whereas Gross National Product focuses on residents.",
+        "Transfer payments such as pensions and scholarships are excluded from national income because they are not factor payments."
+      ],
+      "commonTraps": [
+        "Adding depreciation instead of subtracting while converting gross to net values.",
+        "Confusing NFIA sign; positive NFIA is added to domestic product.",
+        "Using direct taxes instead of indirect taxes in NIT calculation.",
+        "Including intermediate goods causes double counting in GDP estimation."
+      ]
+    }
+  ]
+}

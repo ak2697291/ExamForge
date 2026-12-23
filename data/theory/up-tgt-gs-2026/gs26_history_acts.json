@@ -1,0 +1,150 @@
+{
+  "examId": "up-tgt-gs-2026",
+  "subjectId": "gs26_history_acts",
+  "subjectName": "History, Inscriptions & Constitutional Acts",
+  "subjectNameHi": "इतिहास, अभिलेख एवं संवैधानिक अधिनियम",
+  "overview": "UPESSC TGT Part-I General Studies frequently tests chronological understanding of British constitutional development, national movement milestones, inscriptions, scripts, and ancient educational institutions through factual and analytical MCQs. Questions often combine years, committees, governors-general, literary works, and inscriptions with match-the-following or assertion-reason patterns. Emphasis is placed on constitutional provisions, famous edicts, freedom movement events, and dynasty-university associations.",
+  "generatedAt": "2026-12-23T07:29:39.734Z",
+  "topics": [
+    {
+      "topicId": "gs26_hist_acts_reforms",
+      "title": "British Constitutional Acts (1773–1947), Dyarchy, Provincial Autonomy & Committees",
+      "titleHi": "ब्रिटिश संवैधानिक अधिनियम (1773–1947), द्वैध शासन एवं प्रांतीय स्वायत्तता",
+      "summary": "British constitutional development in India progressed from parliamentary regulation of the East India Company to responsible government and finally independence. Questions are commonly asked on features of the Regulating Act, Pitt’s India Act, Charter Acts, Acts of 1909, 1919 and 1935, dyarchy, communal electorates, and federal provisions. Committees and commissions such as Simon Commission, Cripps Mission and Cabinet Mission are highly important for chronology-based MCQs.",
+      "keyPoints": [
+        "Regulating Act 1773 created the office of Governor-General of Bengal; Warren Hastings became the first Governor-General of Bengal.",
+        "Pitt’s India Act 1784 established dual control through the Board of Control and Court of Directors.",
+        "Charter Act 1813 ended East India Company’s trade monopoly except tea trade and trade with China.",
+        "Charter Act 1833 made the Governor-General of Bengal the Governor-General of India; Lord William Bentinck was first.",
+        "Charter Act 1853 introduced open competition concept for civil services and separated legislative and executive functions of Governor-General’s Council.",
+        "Government of India Act 1858 transferred rule from East India Company to the British Crown after the Revolt of 1857.",
+        "Indian Councils Act 1909 (Morley-Minto Reforms) introduced separate electorates for Muslims.",
+        "Government of India Act 1919 (Montagu-Chelmsford Reforms) introduced dyarchy in provinces and bicameral legislature at the Centre.",
+        "Government of India Act 1935 introduced provincial autonomy, proposed All-India Federation, and abolished dyarchy in provinces while introducing it at the Centre.",
+        "Indian Independence Act 1947 partitioned British India into India and Pakistan and ended British parliamentary sovereignty over Indian territories."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "August Offer: 1940",
+        "Cripps Mission: 1942",
+        "Cabinet Mission Plan: 1946",
+        "Simon Commission appointed in 1927; no Indian member",
+        "Dyarchy means division of subjects into Reserved and Transferred categories under the 1919 Act",
+        "Provincial autonomy became effective under the Government of India Act 1935",
+        "Communal Award announced by Ramsay MacDonald in 1932",
+        "Poona Pact signed between Mahatma Gandhi and B. R. Ambedkar in 1932"
+      ],
+      "commonTraps": [
+        "Confusing dyarchy of the 1919 Act with provincial autonomy of the 1935 Act.",
+        "Mistaking Charter Act 1833 for introduction of open competition in civil services; it was the Charter Act 1853.",
+        "Assuming separate electorates began under the 1919 Act instead of the 1909 Act.",
+        "Confusing first Governor-General of Bengal (Warren Hastings) with first Governor-General of India (Lord William Bentinck)."
+      ]
+    },
+    {
+      "topicId": "gs26_hist_national_events",
+      "title": "Freedom Movement Landmarks, Jallianwala Bagh, Titles Renounced, Leaders & Literature",
+      "titleHi": "स्वतंत्रता आंदोलन, जलियाँवाला बाग, उपाधि त्याग एवं प्रमुख व्यक्तित्व",
+      "summary": "The Indian freedom struggle is frequently tested through movements, sessions, literary works, and symbolic protests such as renunciation of titles. Examiners focus on chronology, leaders, slogans, newspapers, and aftermath of major events including the Jallianwala Bagh massacre. Matching leaders with books and movements is a recurring pattern in UP TGT examinations.",
+      "keyPoints": [
+        "Jallianwala Bagh massacre occurred on 13 April 1919 at Amritsar; Brigadier-General Reginald Dyer ordered firing.",
+        "Rabindranath Tagore renounced his knighthood in 1919 in protest against the Jallianwala Bagh massacre.",
+        "Mahatma Gandhi returned the Kaiser-i-Hind medal during the Non-Cooperation Movement.",
+        "Partition of Bengal took place in 1905 under Lord Curzon and was annulled in 1911.",
+        "Indian National Congress was founded in 1885; A. O. Hume played a key role.",
+        "Lucknow Pact between Congress and Muslim League took place in 1916.",
+        "Non-Cooperation Movement started in 1920 and was withdrawn after the Chauri Chaura incident in 1922.",
+        "Civil Disobedience Movement began with the Dandi March on 12 March 1930.",
+        "Quit India Movement was launched on 8 August 1942 with the slogan 'Do or Die'.",
+        "Subhas Chandra Bose gave the slogan 'Give me blood, and I will give you freedom' and organized the Indian National Army."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Hind Swaraj was written by Mahatma Gandhi in 1909.",
+        "Anandamath was written by Bankim Chandra Chattopadhyay; it contains 'Vande Mataram'.",
+        "Unhappy India was written by Lala Lajpat Rai.",
+        "Discovery of India was written by Jawaharlal Nehru.",
+        "Kesari newspaper was associated with Bal Gangadhar Tilak.",
+        "Young India and Harijan were associated with Mahatma Gandhi.",
+        "The Hunter Commission inquired into the Jallianwala Bagh massacre.",
+        "Swaraj Party was founded in 1923 by C. R. Das and Motilal Nehru."
+      ],
+      "commonTraps": [
+        "Confusing the renunciation of knighthood by Rabindranath Tagore with return of Kaiser-i-Hind medal by Gandhi.",
+        "Mixing up dates of Non-Cooperation, Civil Disobedience, and Quit India Movements.",
+        "Attributing 'Vande Mataram' to Rabindranath Tagore instead of Bankim Chandra Chattopadhyay.",
+        "Confusing Chauri Chaura incident year 1922 with Jallianwala Bagh year 1919."
+      ]
+    },
+    {
+      "topicId": "gs26_hist_epigraphy_scripts",
+      "title": "Ancient Scripts (Brahmi/Kharoshthi), Ashokan Edicts, James Prinsep & Inscriptions",
+      "titleHi": "प्राचीन लिपियाँ (ब्राह्मी/खरोष्ठी), अशोक के शिलालेख एवं अभिलेख",
+      "summary": "Epigraphy and ancient scripts are major factual areas in Indian history. Questions usually focus on the direction of writing, decipherment, language of inscriptions, and locations of Ashokan edicts. James Prinsep’s decipherment of Brahmi and Kharoshthi is repeatedly asked in competitive examinations.",
+      "keyPoints": [
+        "Brahmi script was written from left to right and became the ancestor of many modern Indian scripts.",
+        "Kharoshthi script was written from right to left and was mainly used in north-western India.",
+        "James Prinsep deciphered the Brahmi script in 1837.",
+        "Ashokan inscriptions were mainly written in Prakrit language using Brahmi script.",
+        "Shahbazgarhi and Mansehra inscriptions of Ashoka are in Kharoshthi script.",
+        "Maski inscription was the first to identify Ashoka with the title 'Devanampiya Piyadasi'.",
+        "Major Rock Edict XIII describes the Kalinga War and Ashoka’s policy of Dhamma.",
+        "Junagadh inscription of Rudradaman is among the earliest extensive inscriptions in Sanskrit.",
+        "Allahabad Pillar inscription composed by Harisena describes Samudragupta’s achievements.",
+        "Aihole inscription of Pulakesin II was composed by Ravikirti."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "The term epigraphy means the study of inscriptions.",
+        "The term paleography means the study of ancient writings and scripts.",
+        "Bhabru Edict reflects Ashoka’s faith in Buddhism.",
+        "Sarnath Lion Capital of Ashoka is the National Emblem of India.",
+        "Kalsi inscription in Uttarakhand contains Major Rock Edicts of Ashoka.",
+        "Mehrauli Iron Pillar inscription is associated with Chandragupta II.",
+        "Nasik and Karle inscriptions are important Satavahana-period records.",
+        "Hathigumpha inscription is associated with Kharavela of Kalinga."
+      ],
+      "commonTraps": [
+        "Confusing the writing direction of Brahmi and Kharoshthi scripts.",
+        "Assuming all Ashokan edicts were in Sanskrit; most were in Prakrit.",
+        "Confusing James Prinsep with Alexander Cunningham.",
+        "Mixing Allahabad Pillar inscription of Samudragupta with Prayag Prashasti authorship."
+      ]
+    },
+    {
+      "topicId": "gs26_hist_ancient_universities",
+      "title": "Gupta/Pala Dynasties, Ancient Universities (Nalanda, Vikramshila, Takshashila) & Culture",
+      "titleHi": "गुप्त/पाल राजवंश एवं प्राचीन विश्वविद्यालय (नालंदा, विक्रमशिला, तक्षशिला)",
+      "summary": "Ancient Indian universities and the Gupta-Pala periods are important for cultural and educational history. Questions often ask founders, locations, foreign travelers, and subjects taught in these institutions. The Gupta Age is frequently termed the 'Golden Age' due to achievements in literature, science, art, and administration.",
+      "keyPoints": [
+        "The Gupta Empire was founded by Sri Gupta; Chandragupta I significantly expanded the dynasty.",
+        "Samudragupta is known as the 'Napoleon of India' due to extensive military campaigns.",
+        "Chandragupta II adopted the title Vikramaditya and patronized the Navaratnas.",
+        "Aryabhata wrote Aryabhatiya during the Gupta period.",
+        "Nalanda University was located in present-day Bihar and flourished under Gupta and Pala patronage.",
+        "Kumaragupta I is traditionally regarded as the founder of Nalanda University.",
+        "Vikramshila University was established by Pala ruler Dharmapala.",
+        "Takshashila was an ancient centre of learning located in present-day Pakistan and existed before the Mauryan period.",
+        "Chinese traveler Xuanzang studied and taught at Nalanda during the reign of Harshavardhana.",
+        "Pala rulers were major patrons of Mahayana Buddhism and Buddhist monasteries."
+      ],
+      "formulasOrRules": [],
+      "landmarkFacts": [
+        "Fa-Hien visited India during the reign of Chandragupta II.",
+        "Xuanzang visited India during Harshavardhana’s reign.",
+        "Nalanda was destroyed during the invasion of Bakhtiyar Khilji around 1193 CE.",
+        "Vikramshila specialized in Tantric Buddhism and higher learning.",
+        "Panini, the grammarian, is traditionally associated with Takshashila.",
+        "Kalidasa, the great Sanskrit poet, belonged to the Gupta period.",
+        "Ajanta paintings flourished significantly during the Gupta-Vakataka phase.",
+        "Pala art is especially known for bronze sculptures and Buddhist manuscripts."
+      ],
+      "commonTraps": [
+        "Confusing Nalanda with Vikramshila regarding founder dynasties.",
+        "Attributing Xuanzang’s visit to the Gupta rulers instead of Harshavardhana.",
+        "Assuming Takshashila was founded by the Guptas; it predated them by centuries.",
+        "Mixing Fa-Hien and Xuanzang chronologies and dynastic associations."
+      ]
+    }
+  ]
+}

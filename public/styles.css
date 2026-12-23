@@ -1038,8 +1038,8 @@ button, input, select, textarea {
 }
 
 /* ================= RESPONSIVE BREAKPOINTS ================= */
-/* Compact Desktop & Tablet Landscape (e.g., Redmi Pad 2 Pro Landscape 1200-1280px) */
-@media (max-width: 1220px) {
+/* Compact Desktop & Tablet Landscape (e.g., Redmi Pad 2 Pro Landscape 1200-1340px) */
+@media (max-width: 1340px) {
   .topbar {
     flex-wrap: wrap;
     padding: 10px 16px;

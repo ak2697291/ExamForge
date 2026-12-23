@@ -441,11 +441,14 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-// Auto-seed verified bank from disk, then hydrate papers/attempts/overrides from Supabase before accepting requests
+// Auto-seed verified banks for all active exams from disk, then hydrate papers/attempts/overrides from Supabase
 async function bootstrap() {
   try {
-    const synced = syncDiskBankToDb('up-tgt-commerce');
-    if (synced > 0) console.log(`[Server] Synced ${synced} verified questions into SQLite.`);
+    for (const exam of listExams()) {
+      if (exam.status !== 'active') continue;
+      const synced = syncDiskBankToDb(exam.id);
+      if (synced > 0) console.log(`[Server] Synced ${synced} verified questions for ${exam.id} into SQLite.`);
+    }
   } catch (err) {
     console.warn('[Server] Initial sync warning:', err.message);
   }

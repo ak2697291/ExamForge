@@ -10,6 +10,8 @@ const state = {
   inProgressAttempts: [],
   papers: [],
   theory: [],
+  gs2026Data: null,
+  gs2026Loading: false,
   supabaseConfigured: false,
   currentView: 'dashboard',
   // Paper Studio
@@ -261,7 +263,34 @@ function navigate(view) {
   if (view === 'bank' && !state.bankPage) {
     loadBankQuestions();
   }
+  if (view === 'gs2026') {
+    loadGs2026Data();
+  }
   render();
+}
+
+async function loadGs2026Data() {
+  state.gs2026Loading = true;
+  render();
+  try {
+    const [blueprint, progress, papersRes, inProgRes] = await Promise.all([
+      api('/api/exams/up-tgt-gs-2026/blueprint'),
+      api('/api/exams/up-tgt-gs-2026/progress'),
+      api('/api/exams/up-tgt-gs-2026/papers'),
+      api('/api/exams/up-tgt-gs-2026/attempts/in-progress').catch(() => ({ attempts: [] })),
+    ]);
+    state.gs2026Data = {
+      blueprint,
+      progress,
+      papers: papersRes.papers || [],
+      inProgress: mergeLocalBackupIntoInProgress('up-tgt-gs-2026', inProgRes.attempts || []),
+    };
+  } catch (err) {
+    toast(`Failed to load GS 2026 section: ${err.message}`, 'error');
+  } finally {
+    state.gs2026Loading = false;
+    render();
+  }
 }
 
 async function switchExam(examId) {
@@ -289,6 +318,9 @@ function render() {
   switch (state.currentView) {
     case 'dashboard':
       renderDashboard(root);
+      break;
+    case 'gs2026':
+      renderGs2026Special(root);
       break;
     case 'studio':
       renderStudio(root);
@@ -509,18 +541,25 @@ function renderStudio(root) {
   const modes = [
     {
       id: 'full_mock',
-      title: `Full ${exam.examPattern.totalQuestions}-Q UPESSC 2026 Mock`,
+      title: `Full ${exam.examPattern.totalQuestions}-Q ${exam.id === 'up-tgt-gs-2026' ? 'UP TGT GS' : 'UPESSC 2026'} Mock`,
       badge: 'Recommended',
       badgeCls: 'badge-indigo',
-      desc: 'Exact 30 GS + 90 Commerce balanced across all 13 subjects & 69 topics. Uses unseen verified bank first; auto-generates via GPT-5 if unseen Qs run short.',
+      desc:
+        exam.id === 'up-tgt-gs-2026'
+          ? 'Exact 30-question Part-I GK blueprint modeled on the Dec 2026 UP TGT paper (30 min, 90 marks, +3/-1). Auto-expands via GPT-5 if unseen Qs run low.'
+          : 'Exact 30 GS + 90 Commerce balanced across all 13 subjects & 69 topics. Uses unseen verified bank first; auto-generates via GPT-5 if unseen Qs run short.',
     },
-    {
-      id: 'commerce_only_90',
-      title: 'Part II Commerce-Only Full Test (90 Qs)',
-      badge: '270 Marks',
-      badgeCls: 'badge-emerald',
-      desc: 'Focused 90-minute test strictly balanced across Accounting (20), BOM (18), Economics (16), Money & Banking (14), Statistics (12), and Auditing (10).',
-    },
+    ...(exam.id === 'up-tgt-commerce'
+      ? [
+          {
+            id: 'commerce_only_90',
+            title: 'Part II Commerce-Only Full Test (90 Qs)',
+            badge: '270 Marks',
+            badgeCls: 'badge-emerald',
+            desc: 'Focused 90-minute test strictly balanced across Accounting (20), BOM (18), Economics (16), Money & Banking (14), Statistics (12), and Auditing (10).',
+          },
+        ]
+      : []),
     {
       id: 'fresh_ai',
       title: 'Brand-New AI Paper (GPT-5 Live)',
@@ -1287,6 +1326,218 @@ function renderAnalytics(root) {
         </div>`
         )
         .join('')}
+    </div>
+  `;
+}
+
+/* ==================== DEDICATED GS 2026 SPECIAL SECTION ==================== */
+function renderGs2026Special(root) {
+  if (state.gs2026Loading && !state.gs2026Data) {
+    root.innerHTML = `<div class="empty-state"><div class="spinner dark"></div><p>Loading UP TGT 2026 GS Special Arena...</p></div>`;
+    return;
+  }
+  const gs = state.gs2026Data;
+  if (!gs) {
+    root.innerHTML = `<div class="card empty-state"><p>GS 2026 Special data unavailable.</p><button class="btn btn-primary" onclick="App.navigate('gs2026')">Retry</button></div>`;
+    return;
+  }
+  const { blueprint, progress, papers, inProgress } = gs;
+  const { exam, bankTotals, sections } = blueprint;
+  const pillars = sections.flatMap((s) => s.subjects);
+
+  root.innerHTML = `
+    <div class="score-hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#047857 100%);margin-bottom:20px;">
+      <div>
+        <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:8px;">SEPARATE PART-I GK ARENA • ACTUAL DEC 2026 PATTERN</span>
+        <h1 style="margin:0 0 6px;font-size:26px;font-weight:900;line-height:1.15;">UP TGT 2026 GS Special</h1>
+        <p style="margin:0;font-size:13.5px;color:#e0e7ff;">Attempt standalone <strong>30-Question / 90-Mark / 30-Minute</strong> General Knowledge papers modeled directly on the actual Dec 2026 UP TGT Part-I GK exam — kept separate from your 120-Q Commerce mocks.</p>
+      </div>
+      <div class="hero-metrics">
+        <div class="hero-stat">
+          <div class="hero-stat-label">Verified GS Bank</div>
+          <div class="hero-stat-val">${bankTotals.verifiedCount}</div>
+          <div style="font-size:11px;color:#c7d2fe;">${bankTotals.unseenCount} unseen • Blind-verified</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">Full GS Papers</div>
+          <div class="hero-stat-val">${bankTotals.fullPapersPossible}+</div>
+          <div style="font-size:11px;color:#c7d2fe;">Non-repeating 30-Q sets</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">GS Tests Taken</div>
+          <div class="hero-stat-val">${progress.totalAttempts}</div>
+          <div style="font-size:11px;color:#c7d2fe;">Isolated GS tracking</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">GS Avg Score</div>
+          <div class="hero-stat-val">${progress.totalAttempts ? progress.avgScorePct + '%' : '—'}</div>
+          <div style="font-size:11px;color:#c7d2fe;">${progress.totalAttempts ? `Acc: ${progress.avgAccuracyPct}%` : 'Target: 80%+ (72/90)'}</div>
+        </div>
+      </div>
+    </div>
+
+    ${
+      inProgress.length > 0
+        ? `<div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,#eef2ff,#ecfdf5);border:1.5px solid #34d399;">
+            <div class="card-title" style="margin-bottom:10px;">
+              <span style="color:#065f46;">⏸ Resume In-Progress GS Test</span>
+              <span class="badge badge-emerald">Auto-Saved</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${inProgress
+                .slice(0, 2)
+                .map(
+                  (ip) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#fff;padding:12px 14px;border-radius:10px;border:1px solid #a7f3d0;">
+                  <div>
+                    <div style="font-weight:750;">${esc(ip.paperTitle)}</div>
+                    <div style="font-size:12.5px;color:var(--text-muted);">Answered <strong>${ip.answeredCount}/${ip.totalQuestions}</strong> • On Q.${(ip.currentIndex || 0) + 1} • Left: <strong>${fmtTime(ip.remainingSec || 0)}</strong></div>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <button class="btn btn-emerald btn-sm" onclick="App.resumeAttemptById('${esc(ip.attemptId)}')">▶ Resume GS Test</button>
+                    <button class="btn btn-outline btn-sm" style="color:var(--crimson);border-color:var(--crimson-border);" onclick="App.deleteAttemptById('${esc(ip.attemptId)}', '${esc(ip.paperTitle)}')">🗑 Discard</button>
+                  </div>
+                </div>`
+                )
+                .join('')}
+            </div>
+          </div>`
+        : ''
+    }
+
+    <div class="grid-3" style="margin-bottom:20px;">
+      <div class="card" style="border:2px solid var(--primary);background:#fafbff;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:15.5px;">⚡ 30-Q UP TGT GS Mock</strong>
+            <span class="badge badge-indigo">30 min • 90 Marks</span>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--text-muted);">Exact Dec 2026 distribution: Biology/Health (6), Higher Ed/UGC/ICT/Apps (6), Space/Defence/Sports/Reports (6), History/Acts (4), Geography/UP Infra (4), Econ/NI Numericals (4).</p>
+        </div>
+        <button class="btn btn-primary" onclick="App.launchGs2026Paper('full_mock')">🚀 Generate & Start 30-Q GS Mock</button>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:15.5px;">✨ Fresh AI GS Paper (GPT-5)</strong>
+            <span class="badge badge-purple">Live Blind-Verified</span>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--text-muted);">Creates 30 brand-new bilingual Dec-2026-style GS questions live using GPT-5 grounded in saved GS theory notes and blind-verifies every answer.</p>
+        </div>
+        <button class="btn btn-outline" onclick="App.launchGs2026Paper('fresh_ai', 30)">✨ Generate Live AI GS Paper</button>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:15.5px;">🎯 Weak GS Pillar Drill</strong>
+            <span class="badge badge-amber">15 Qs • Adaptive</span>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--text-muted);">Automatically focuses on your lowest-accuracy & Confident-Wrong GS topics from past GS attempts.</p>
+        </div>
+        <button class="btn btn-emerald" onclick="App.launchGs2026Paper('weak_topic_drill', 15)">🎯 Launch 15-Q Weak GS Drill</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-title">
+        <span>6 High-Weightage Pillars (Dec 2026 UP TGT GS Pattern) — Practice Any Pillar Separately</span>
+        <span class="badge badge-slate">Total: 30 Qs / Paper</span>
+      </div>
+      <div class="grid-3">
+        ${pillars
+          .map(
+            (sub) => `
+          <div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--surface-alt);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;">
+                <strong style="font-size:14px;">${esc(sub.name)}</strong>
+                <span class="badge badge-indigo">${sub.questionCount} Qs/paper</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-soft);margin-bottom:8px;">${esc(sub.nameHi)}</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
+                ${sub.topics.map((t) => `• ${esc(t.name.split('(')[0].trim())}`).join('<br/>')}
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-soft);margin-bottom:8px;">
+                <span>Bank: <strong>${sub.verifiedCount} verified</strong></span>
+                <span>${sub.nonRepeatingPapers} full sets</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="App.practiceGsPillar('${esc(sub.id)}', '${esc(sub.name)}')">Practice 10 Qs</button>
+                <button class="btn btn-outline btn-sm" onclick="App.openGsTheory('${esc(sub.id)}')">📖 Theory</button>
+              </div>
+            </div>
+          </div>`
+          )
+          .join('')}
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Your GS 2026 Test History (${progress.recentAttempts.length})</div>
+        ${
+          progress.recentAttempts.length === 0
+            ? `<div class="empty-state">No standalone GS tests submitted yet. Click <strong>Generate & Start 30-Q GS Mock</strong> above!</div>`
+            : `<div class="table-scroll"><table class="data-table">
+                <thead><tr><th>GS Paper</th><th>Score</th><th>Acc</th><th>Action</th></tr></thead>
+                <tbody>
+                  ${progress.recentAttempts
+                    .slice(0, 10)
+                    .map(
+                      (a) => `
+                    <tr>
+                      <td>
+                        <div style="font-weight:650;">${esc(a.title)}</div>
+                        <div style="font-size:11px;color:var(--text-soft);">${new Date(a.submitted_at).toLocaleString()}</div>
+                      </td>
+                      <td><strong>${a.score}/${a.max_marks}</strong> <span class="badge ${a.scorePct >= 75 ? 'badge-emerald' : a.scorePct >= 55 ? 'badge-amber' : 'badge-crimson'}">${a.scorePct}%</span></td>
+                      <td>${a.accuracy_pct}%</td>
+                      <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-sm" onclick="App.openAttemptAnalytics('${esc(a.id)}')">Analyze →</button>
+                        <button class="btn btn-outline btn-sm" style="color:var(--crimson);border-color:var(--crimson-border);" onclick="App.deleteAttemptById('${esc(a.id)}', '${esc(a.title)}')">🗑</button>
+                      </td>
+                    </tr>`
+                    )
+                    .join('')}
+                </tbody>
+              </table></div>`
+        }
+      </div>
+
+      <div class="card">
+        <div class="card-title">Generated GS 2026 Papers Vault (${papers.length})</div>
+        ${
+          papers.length === 0
+            ? `<div class="empty-state">No GS 2026 papers generated yet.</div>`
+            : `<div class="table-scroll"><table class="data-table">
+                <thead><tr><th>Title</th><th>Format</th><th>Actions</th></tr></thead>
+                <tbody>
+                  ${papers
+                    .slice(0, 10)
+                    .map(
+                      (p) => `
+                    <tr>
+                      <td>
+                        <div style="font-weight:650;">${esc(p.title)}</div>
+                        <div style="font-size:11px;color:var(--text-soft);">${new Date(p.createdAt).toLocaleString()}</div>
+                      </td>
+                      <td>${p.totalQuestions} Qs • ${p.maxMarks}M</td>
+                      <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button class="btn btn-primary btn-sm" onclick="App.startPaperAttempt('${esc(p.id)}')">Take</button>
+                        <button class="btn btn-outline btn-sm" onclick="App.openPrintable('${esc(p.id)}')">Print</button>
+                        <button class="btn btn-outline btn-sm" style="color:var(--crimson);border-color:var(--crimson-border);" onclick="App.deletePaperById('${esc(p.id)}', '${esc(p.title)}')">🗑</button>
+                      </td>
+                    </tr>`
+                    )
+                    .join('')}
+                </tbody>
+              </table></div>`
+        }
+      </div>
     </div>
   `;
 }
@@ -2105,6 +2356,7 @@ window.App = {
         state.activeAnalytics = null;
       }
       await loadExamData(state.activeExamId);
+      if (state.gs2026Data) await loadGs2026Data();
       toast('Test attempt deleted — analytics updated cleanly.', 'success');
       render();
     } catch (err) {
@@ -2122,11 +2374,55 @@ window.App = {
         state.activeAnalytics = null;
       }
       await loadExamData(state.activeExamId);
+      if (state.gs2026Data) await loadGs2026Data();
       toast('Paper deleted and questions returned to unseen pool.', 'success');
       render();
     } catch (err) {
       toast(`Delete failed: ${err.message}`, 'error');
     }
+  },
+  async launchGs2026Paper(mode, questionCount) {
+    toast(mode === 'fresh_ai' ? 'Generating & blind-verifying 30 fresh GS questions via GPT-5 (~20–40s)...' : 'Generating balanced UP TGT 2026 GS paper...', 'info');
+    try {
+      const { paper } = await api('/api/exams/up-tgt-gs-2026/papers/generate', {
+        method: 'POST',
+        body: JSON.stringify({ mode, questionCount, autoAiFallback: true }),
+      });
+      await loadGs2026Data();
+      toast(`Created "${paper.title}" (${paper.totalQuestions} Qs)!`, 'success');
+      await startPaperAttempt(paper.id);
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  },
+  async practiceGsPillar(subjectId, subjectName) {
+    toast(`Building 10-Q drill on ${subjectName}...`, 'info');
+    try {
+      const { paper } = await api('/api/exams/up-tgt-gs-2026/papers/generate', {
+        method: 'POST',
+        body: JSON.stringify({
+          mode: 'custom_subject',
+          subjectIds: [subjectId],
+          questionCount: 10,
+          title: `GS 2026 Drill: ${subjectName}`,
+          autoAiFallback: true,
+        }),
+      });
+      await loadGs2026Data();
+      await startPaperAttempt(paper.id);
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  },
+  async openGsTheory(subjectId) {
+    state.activeExamId = 'up-tgt-gs-2026';
+    const sel = document.getElementById('examSwitcher');
+    if (sel) sel.value = 'up-tgt-gs-2026';
+    await loadExamData('up-tgt-gs-2026');
+    state.activeTheorySubjectId = subjectId;
+    state.currentView = 'theory';
+    setActiveNav('theory');
+    render();
   },
   filterReview(quad, scroll = true) {
     state.reviewFilter = quad;

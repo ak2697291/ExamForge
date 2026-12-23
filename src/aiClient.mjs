@@ -190,12 +190,21 @@ STRICT ACCURACY & QUALITY RULES:
 5. Include a concise, crystal-clear explanation proving WHY the correct option is right and why key distractors are wrong.
 6. Output ONLY valid JSON.`;
 
+  const gs26StyleGuide =
+    examCfg.id === 'up-tgt-gs-2026'
+      ? `\nREAL UP TGT DEC 2026 PART-I GK STYLE CALIBRATION:
+- Write CRISP, direct, high-precision 1–2 sentence questions exactly like the actual UPESSC Dec 2026 Part-I GK paper (avoid overly long essay stems).
+- For National Income numericals, give clean round numbers (GDPmp, Depreciation, Net Indirect Taxes, NFIA, Population) so Per Capita Income / NNPfc works out to an EXACT clean rupee figure, and double-check all arithmetic step-by-step!
+- For Biology/Health, Higher Ed (UGC/CEC/NAAC/INFLIBNET/SWAYAM/ARPIT/NEP 2020), Govt Apps (Meghdoot/Damini/UMANG/VLTD/DigiLocker), ICT modes (Simplex/Half-duplex/Full-duplex), Orbits (LEO/MEO/GEO/HEO), Defence platforms, Geography, and History/Acts, ONLY use 100% indisputable, textbook/official facts (NEVER invent fictional appointments, fake IPOs, or speculative unverified news!).`
+      : '';
+
   const userPrompt = `Generate exactly ${count} UNIQUE, verified bilingual MCQs for:
 - Exam: ${examCfg.name} (${examCfg.advtReference})
 - Section: ${section.name}
 - Subject: ${subject.name} (${subject.nameHi})
 - Topic: ${topic.name} (${topic.nameHi}) [topicId="${topic.id}"]
 - Target Difficulty Mix: ~${difficultyMix.easy} easy, ~${difficultyMix.medium} medium, ~${difficultyMix.hard} hard
+${gs26StyleGuide}
 
 ${theorySnippet}
 ${avoidSnippet}
