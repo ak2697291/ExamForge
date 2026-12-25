@@ -6,6 +6,7 @@ COPY package.json ./
 COPY config ./config
 COPY data/theory ./data/theory
 COPY data/questions ./data/questions
+COPY data/imported_tests ./data/imported_tests
 COPY public ./public
 COPY scripts ./scripts
 COPY src ./src

@@ -28,9 +28,11 @@ import {
   getAttemptAnalytics,
   getOverallProgress,
   updateQuestionAnswerKey,
+  updateAttemptUserAnswer,
   deleteAttempt,
 } from './analyticsEngine.mjs';
 import { hydrateSqliteFromSupabase, isSupabaseConfigured } from './supabaseStore.mjs';
+import { syncImportedTests } from './importedTests.mjs';
 
 const PORT = Number(process.env.PORT || 3080);
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
@@ -408,6 +410,19 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { analytics });
   }
 
+  // Update user's marked answer / confidence tag on a submitted attempt (e.g., OMR correction) & recalculate score
+  m = p.match(/^\/api\/attempts\/([^/]+)\/answers\/([^/]+)$/);
+  if ((method === 'PATCH' || method === 'POST') && m) {
+    const attemptId = decodeURIComponent(m[1]);
+    const questionId = decodeURIComponent(m[2]);
+    const body = await readJsonBody(req);
+    const result = await updateAttemptUserAnswer(attemptId, questionId, {
+      selectedOption: body.selectedOption,
+      confidenceTag: body.confidenceTag,
+    });
+    return sendJson(res, 200, result);
+  }
+
   // Update question answer key & recalculate all affected test attempts
   m = p.match(/^\/api\/questions\/([^/]+)\/answer-key$/);
   if ((method === 'PATCH' || method === 'POST') && m) {
@@ -454,6 +469,7 @@ async function bootstrap() {
   }
 
   await hydrateSqliteFromSupabase();
+  await syncImportedTests();
 
   const HOST = process.env.HOST || '0.0.0.0';
   server.listen(PORT, HOST, () => {

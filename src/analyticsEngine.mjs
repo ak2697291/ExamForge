@@ -813,6 +813,61 @@ export function updateQuestionAnswerKey(questionId, { correctOption, explanation
   };
 }
 
+/**
+ * Updates the user's own selected option (A/B/C/D or null for unattempted) and/or confidence tag
+ * (confident/guess) on a submitted attempt (ideal for correcting OMR scans or tagging hindsight confidence),
+ * then recalculates the full attempt score, accuracy & calibration analytics and syncs to Supabase!
+ */
+export async function updateAttemptUserAnswer(attemptId, questionId, { selectedOption, confidenceTag } = {}) {
+  const db = getDb();
+  const attempt = db.prepare('SELECT * FROM attempts WHERE id = ?').get(attemptId);
+  if (!attempt || attempt.status !== 'submitted') {
+    throw new Error('Submitted attempt not found');
+  }
+
+  const row = db
+    .prepare('SELECT * FROM attempt_answers WHERE attempt_id = ? AND question_id = ?')
+    .get(attemptId, questionId);
+  if (!row) throw new Error('Answer row not found for this question in attempt');
+
+  let cleanSelected = row.selected_option;
+  if (selectedOption !== undefined) {
+    if (selectedOption === null || selectedOption === '' || String(selectedOption).toLowerCase() === 'null') {
+      cleanSelected = null;
+    } else {
+      const up = String(selectedOption).trim().toUpperCase();
+      if (!['A', 'B', 'C', 'D'].includes(up)) throw new Error('selectedOption must be A, B, C, D, or null');
+      cleanSelected = up;
+    }
+  }
+  const cleanConf =
+    confidenceTag !== undefined
+      ? confidenceTag === 'guess'
+        ? 'guess'
+        : 'confident'
+      : row.confidence_tag || 'confident';
+
+  runInTransaction((txDb) => {
+    txDb.prepare(
+      `UPDATE attempt_answers
+       SET selected_option = ?,
+           confidence_tag = ?
+       WHERE attempt_id = ? AND question_id = ?`
+    ).run(cleanSelected, cleanConf, attemptId, questionId);
+  });
+
+  const analytics = recalculateAttempt(attemptId);
+  await syncAttemptToSupabase(attemptId);
+  return {
+    ok: true,
+    attemptId,
+    questionId,
+    selectedOption: cleanSelected,
+    confidenceTag: cleanConf,
+    analytics,
+  };
+}
+
 export function getAttemptAnalytics(attemptId) {
   const db = getDb();
   const row = db.prepare('SELECT analytics_json FROM attempts WHERE id = ?').get(attemptId);

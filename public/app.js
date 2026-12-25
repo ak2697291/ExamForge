@@ -31,6 +31,10 @@ const state = {
   editingKeyQuestionId: null,
   editingKeyDraftOption: null,
   savingKey: false,
+  editingPickQuestionId: null,
+  editingPickDraftOption: null,
+  editingPickDraftConf: 'confident',
+  savingPick: false,
   // Theory
   activeTheorySubjectId: null,
   // Bank Explorer
@@ -1258,11 +1262,43 @@ function renderAnalytics(root) {
               </span>
               <span style="font-size:11.5px;color:var(--text-soft);">${r.timeSpentSec}s</span>
               ${r.source === 'user_verified' ? '<span class="badge badge-indigo">✓ Key Edited</span>' : ''}
+              <button class="btn btn-outline btn-sm no-print" style="padding:3px 9px;font-size:11.5px;" onclick="App.openPickEditor('${esc(r.questionId)}', '${esc(r.selectedOption || '')}', '${esc(r.confidenceTag || 'confident')}')">
+                ✎ Edit My Pick
+              </button>
               <button class="btn btn-outline btn-sm no-print" style="padding:3px 9px;font-size:11.5px;" onclick="App.openKeyEditor('${esc(r.questionId)}', '${esc(r.correctOption)}')">
                 ✎ Edit Key
               </button>
             </div>
           </div>
+          ${
+            state.editingPickQuestionId === r.questionId
+              ? `<div class="no-print" style="margin:10px 0 12px;padding:14px;border-radius:10px;background:#ecfdf5;border:1.5px solid #34d399;">
+                  <div style="font-size:13px;font-weight:800;color:#065f46;margin-bottom:8px;">
+                    Edit Your Marked Answer / Confidence for Q.${r.qOrder} (Instantly recalculates your score & analytics)
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                    ${['A', 'B', 'C', 'D', '']
+                      .map((opt) => {
+                        const activeOpt = (state.editingPickDraftOption ?? '') === opt;
+                        const label = opt ? `Option (${opt})${opt === r.correctOption ? ' [Key]' : ''}` : 'Unattempted (0)';
+                        return `<button class="btn btn-sm ${activeOpt ? 'btn-emerald' : 'btn-outline'}" onclick="App.selectDraftPickOption('${opt}')">${label}</button>`;
+                      })
+                      .join('')}
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                    <span style="font-size:12px;font-weight:700;color:#065f46;">Certainty Tag:</span>
+                    <button class="btn btn-sm ${state.editingPickDraftConf === 'confident' ? 'btn-emerald' : 'btn-outline'}" onclick="App.selectDraftPickConf('confident')">✓ Confident</button>
+                    <button class="btn btn-sm ${state.editingPickDraftConf === 'guess' ? 'btn-primary' : 'btn-outline'}" onclick="App.selectDraftPickConf('guess')">? Guess</button>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <button class="btn btn-emerald btn-sm" ${state.savingPick ? 'disabled' : ''} onclick="App.saveEditedPick('${esc(r.questionId)}')">
+                      ${state.savingPick ? 'Recalculating...' : '✓ Save My Pick & Recalculate Total'}
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="App.closePickEditor()">Cancel</button>
+                  </div>
+                </div>`
+              : ''
+          }
           ${
             state.editingKeyQuestionId === r.questionId
               ? `<div class="no-print" style="margin:10px 0 12px;padding:14px;border-radius:10px;background:#eef2ff;border:1.5px solid #818cf8;">
@@ -2436,9 +2472,67 @@ window.App = {
     render();
   },
   openKeyEditor(questionId, currentOption) {
+    state.editingPickQuestionId = null;
     state.editingKeyQuestionId = questionId;
     state.editingKeyDraftOption = currentOption;
     render();
+  },
+  openPickEditor(questionId, currentSelected, currentConf) {
+    state.editingKeyQuestionId = null;
+    state.editingPickQuestionId = questionId;
+    state.editingPickDraftOption = currentSelected || '';
+    state.editingPickDraftConf = currentConf === 'guess' ? 'guess' : 'confident';
+    render();
+  },
+  selectDraftPickOption(opt) {
+    state.editingPickDraftOption = opt;
+    render();
+  },
+  selectDraftPickConf(conf) {
+    state.editingPickDraftConf = conf;
+    render();
+  },
+  closePickEditor() {
+    state.editingPickQuestionId = null;
+    state.editingPickDraftOption = null;
+    render();
+  },
+  async saveEditedPick(questionId) {
+    if (!state.activeAnalytics?.attemptId) return;
+    const oldScore = state.activeAnalytics.summary.score;
+    state.savingPick = true;
+    render();
+    try {
+      const res = await api(
+        `/api/attempts/${encodeURIComponent(state.activeAnalytics.attemptId)}/answers/${encodeURIComponent(questionId)}`,
+        {
+          method: 'PATCH',
+          body: JSON.stringify({
+            selectedOption: state.editingPickDraftOption || null,
+            confidenceTag: state.editingPickDraftConf,
+          }),
+        }
+      );
+      state.savingPick = false;
+      state.editingPickQuestionId = null;
+      state.editingPickDraftOption = null;
+      if (res.analytics) {
+        state.activeAnalytics = res.analytics;
+        const newScore = res.analytics.summary.score;
+        const maxM = res.analytics.summary.maxMarks;
+        const delta = newScore - oldScore;
+        const deltaText =
+          delta === 0 ? 'Score unchanged' : `Score updated: ${oldScore} → ${newScore}/${maxM} (${delta > 0 ? '+' : ''}${delta} marks)`;
+        toast(`Your pick saved as ${res.selectedOption ? '(' + res.selectedOption + ')' : 'Unattempted'}! ${deltaText}`, 'success');
+      }
+      await loadExamData(state.activeExamId);
+      if (state.gs2026Data) await loadGs2026Data();
+      render();
+    } catch (err) {
+      state.savingPick = false;
+      toast(`Failed to update pick: ${err.message}`, 'error');
+      render();
+    }
   },
   selectDraftKeyOption(opt) {
     state.editingKeyDraftOption = opt;
