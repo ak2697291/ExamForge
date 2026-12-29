@@ -42,10 +42,12 @@
     <!-- Main Dynamic View Container -->
     <main id="viewContainer" class="main-container"></main>
 
-    <!-- Global Floating Multi-Agent AI Assistant Drawer & Button -->
+    <!-- Global Floating Multi-Agent AI Assistant Drawer & Shiftable Button -->
     <div id="aiDrawerHost" class="no-print"></div>
-    <button class="ai-fab no-print" id="aiFabBtn" onclick="Tools.toggleAiDrawer()" title="ExamForge Multi-Agent AI Mentor (Web, Wikipedia, Google News, Screenshots)">
-      🤖 <span>ExamForge AI</span>
+    <button class="ai-fab no-print" id="aiFabBtn" type="button" aria-label="Open ExamForge AI Mentor (drag to reposition)" title="Tap to open • Drag anywhere to move">
+      <span class="ai-fab-grip" aria-hidden="true">⋮⋮</span>
+      <span>🤖</span>
+      <span class="ai-fab-label">ExamForge AI</span>
     </button>
   </div>
 

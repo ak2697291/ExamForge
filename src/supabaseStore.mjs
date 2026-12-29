@@ -470,8 +470,40 @@ export async function syncUserStateToSupabase(stateKey, valueObj) {
   }
 }
 
+export async function pullSavedNotesFromSupabase() {
+  if (!isSupabaseConfigured()) return { ok: false, configured: false };
+  try {
+    const savedNotes = await fetchAllRows('ef_saved_notes', 'created_at.desc');
+    runInTransaction((db) => {
+      const nStmt = db.prepare(`
+        INSERT INTO saved_notes (id, edition_title, focus_area, executive_summary, analysis_json, created_at)
+        VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET
+          edition_title = excluded.edition_title,
+          focus_area = excluded.focus_area,
+          executive_summary = excluded.executive_summary,
+          analysis_json = excluded.analysis_json
+      `);
+      for (const n of savedNotes) {
+        nStmt.run(
+          n.id,
+          n.edition_title,
+          n.focus_area || '',
+          n.executive_summary || '',
+          typeof n.analysis_json === 'string' ? n.analysis_json : JSON.stringify(n.analysis_json ?? {}),
+          n.created_at || new Date().toISOString()
+        );
+      }
+    });
+    return { ok: true, count: savedNotes.length };
+  } catch (err) {
+    console.warn('[Supabase] pullSavedNotes error:', err.message);
+    return { ok: false, error: err.message };
+  }
+}
+
 export async function syncSavedNoteToSupabase(note) {
-  if (!isSupabaseConfigured() || !note?.id) return;
+  if (!isSupabaseConfigured() || !note?.id) return { ok: false, configured: false };
   try {
     await sbFetch('ef_saved_notes?on_conflict=id', {
       method: 'POST',
@@ -487,17 +519,21 @@ export async function syncSavedNoteToSupabase(note) {
         },
       ],
     });
+    return { ok: true };
   } catch (err) {
     console.warn('[Supabase] syncSavedNote error:', err.message);
+    return { ok: false, error: err.message };
   }
 }
 
 export async function deleteSavedNoteFromSupabase(noteId) {
-  if (!isSupabaseConfigured()) return;
+  if (!isSupabaseConfigured()) return { ok: false, configured: false };
   try {
     await sbFetch(`ef_saved_notes?id=eq.${encodeURIComponent(noteId)}`, { method: 'DELETE' });
+    return { ok: true };
   } catch (err) {
     console.warn('[Supabase] deleteSavedNote error:', err.message);
+    return { ok: false, error: err.message };
   }
 }
 

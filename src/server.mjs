@@ -35,6 +35,7 @@ import {
   hydrateSqliteFromSupabase,
   isSupabaseConfigured,
   syncUserStateToSupabase,
+  pullSavedNotesFromSupabase,
   syncSavedNoteToSupabase,
   deleteSavedNoteFromSupabase,
   syncSavedDiagramToSupabase,
@@ -557,10 +558,18 @@ async function handleApi(req, res, url) {
 
   // Saved Newspaper Analyses (Prelims + Mains + Quiz)
   if (method === 'GET' && p === '/api/news/saved') {
+    const refresh = url.searchParams.get('refresh') === '1';
+    let syncError = null;
+    if (refresh && isSupabaseConfigured()) {
+      const pullRes = await pullSavedNotesFromSupabase();
+      if (!pullRes.ok) syncError = pullRes.error || 'Refresh failed';
+    }
     const rows = getDb()
-      .prepare('SELECT id, edition_title, focus_area, executive_summary, analysis_json, created_at FROM saved_notes ORDER BY created_at DESC LIMIT 30')
+      .prepare('SELECT id, edition_title, focus_area, executive_summary, analysis_json, created_at FROM saved_notes ORDER BY created_at DESC LIMIT 40')
       .all();
     return sendJson(res, 200, {
+      cloudSynced: isSupabaseConfigured() && !syncError,
+      syncError,
       notes: rows.map((r) => ({
         id: r.id,
         editionTitle: r.edition_title,
@@ -572,11 +581,48 @@ async function handleApi(req, res, url) {
     });
   }
   m = p.match(/^\/api\/news\/saved\/([^/]+)$/);
+  if ((method === 'PATCH' || method === 'PUT') && m) {
+    const id = decodeURIComponent(m[1]);
+    const body = await readJsonBody(req);
+    const newTitle = String(body.editionTitle || body.title || '').trim().slice(0, 160);
+    if (!newTitle) return sendJson(res, 400, { error: 'Edition title cannot be empty' });
+
+    const updated = runInTransaction((txDb) => {
+      const row = txDb.prepare('SELECT * FROM saved_notes WHERE id = ?').get(id);
+      if (!row) return null;
+      let parsedAnalysis = {};
+      try {
+        parsedAnalysis = JSON.parse(row.analysis_json || '{}');
+      } catch {
+        parsedAnalysis = {};
+      }
+      parsedAnalysis.editionTitle = newTitle;
+      txDb
+        .prepare('UPDATE saved_notes SET edition_title = ?, analysis_json = ? WHERE id = ?')
+        .run(newTitle, JSON.stringify(parsedAnalysis), id);
+      return {
+        id: row.id,
+        editionTitle: newTitle,
+        focusArea: row.focus_area || '',
+        executiveSummary: row.executive_summary || '',
+        analysis: parsedAnalysis,
+        createdAt: row.created_at,
+      };
+    });
+    if (!updated) return sendJson(res, 404, { error: 'Saved note not found' });
+    const syncRes = await syncSavedNoteToSupabase(updated);
+    return sendJson(res, 200, {
+      ok: true,
+      note: updated,
+      cloudSynced: Boolean(syncRes?.ok),
+      syncError: syncRes?.error || null,
+    });
+  }
   if (method === 'DELETE' && m) {
     const id = decodeURIComponent(m[1]);
     runInTransaction((txDb) => txDb.prepare('DELETE FROM saved_notes WHERE id = ?').run(id));
-    await deleteSavedNoteFromSupabase(id);
-    return sendJson(res, 200, { ok: true, deletedId: id });
+    const syncRes = await deleteSavedNoteFromSupabase(id);
+    return sendJson(res, 200, { ok: true, deletedId: id, cloudSynced: Boolean(syncRes?.ok) });
   }
 
   // Newspaper PDF / Text / Live News Analyzer (auto-saves to Supabase + SQLite!)
@@ -608,8 +654,14 @@ async function handleApi(req, res, url) {
         )
         .run(record.id, record.editionTitle, record.focusArea, record.executiveSummary, JSON.stringify(analysis), createdAt);
     });
-    await syncSavedNoteToSupabase(record);
-    return sendJson(res, 200, { analysis, savedNoteId: noteId, createdAt });
+    const syncRes = await syncSavedNoteToSupabase(record);
+    return sendJson(res, 200, {
+      analysis,
+      savedNoteId: noteId,
+      createdAt,
+      cloudSynced: Boolean(syncRes?.ok),
+      syncError: syncRes?.error || null,
+    });
   }
 
   // Code-to-Diagram Visual Explainer Studio (presets + saved custom diagrams in Supabase!)

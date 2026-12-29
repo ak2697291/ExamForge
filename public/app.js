@@ -5,6 +5,7 @@ import {
   renderNewspaperAnalyzer,
   renderDiagramStudio,
   hydrateAiChat,
+  hydrateAiFabPos,
   attachToolsGlobals,
 } from './tools.js';
 import { renderGamesView, hydrateGamesXp, attachGamesGlobals } from './games.js';
@@ -173,6 +174,7 @@ async function init() {
     if (cs.upsc_mastered_topics) hydrateUpscMastery(cs.upsc_mastered_topics);
     if (cs.games_xp) hydrateGamesXp(cs.games_xp);
     if (cs.ai_chat_history) hydrateAiChat(cs.ai_chat_history);
+    if (cs.ai_fab_pos) hydrateAiFabPos(cs.ai_fab_pos);
     if (!localStorage.getItem(TRACK_KEY) && (cs.active_track === 'upsc' || cs.active_track === 'uptgt')) {
       state.track = cs.active_track;
     }

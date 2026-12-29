@@ -1039,7 +1039,7 @@ button, input, select, textarea {
 }
 
 /* ================= RESPONSIVE BREAKPOINTS ================= */
-/* Compact Desktop & Tablet Landscape (e.g., Redmi Pad 2 Pro Landscape 1200-1440px) */
+/* Compact Desktop & Tablet Landscape (e.g., Redmi Pad 2 Pro / iPad Landscape 1024-1440px) */
 @media (max-width: 1440px) {
   .topbar {
     flex-wrap: wrap;
@@ -1050,6 +1050,13 @@ button, input, select, textarea {
     order: 3;
     width: 100%;
     justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+  }
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
   }
   .exam-layout {
     grid-template-columns: minmax(0, 1fr) 270px;
@@ -1139,7 +1146,7 @@ button, input, select, textarea {
   }
   .main-container {
     padding: 12px;
-    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    padding-bottom: max(96px, calc(76px + env(safe-area-inset-bottom)));
   }
   .page-header {
     margin-bottom: 14px;
@@ -1232,7 +1239,7 @@ button, input, select, textarea {
   .toast-container {
     left: 12px;
     right: 12px;
-    bottom: 12px;
+    bottom: max(84px, calc(72px + env(safe-area-inset-bottom)));
   }
   .toast {
     max-width: none;

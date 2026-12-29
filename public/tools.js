@@ -135,6 +135,10 @@ export const toolsState = {
   newsQuizCount: 10,
   newsLoading: false,
   newsAnalysis: null,
+  activeNoteId: null,
+  editingNoteId: null,
+  editingNoteDraft: '',
+  newsCloudSynced: null,
   newsLiveFeed: [],
   newsLiveQuery: 'India polity economy environment science UPSC',
   newsWikiResults: null,
@@ -448,7 +452,7 @@ function renderStructuredCard(m, msgIdx) {
 export function renderAiChatHtml(compact = false) {
   const s = toolsState;
   return `
-    <div class="ai-shell" style="height:${compact ? '100%' : 'calc(100vh - 150px)'};min-height:460px;border:${compact ? 'none' : '1px solid var(--border)'};border-radius:${compact ? '0' : '14px'};">
+    <div class="ai-shell" style="height:${compact ? '100%' : 'calc(100dvh - 150px)'};min-height:420px;border:${compact ? 'none' : '1px solid var(--border)'};border-radius:${compact ? '0' : '14px'};">
       <div class="ai-shell-header">
         <div class="ai-shell-header-meta">
           <div class="ai-shell-title">🤖 ExamForge Multi-Agent AI Mentor</div>
@@ -613,9 +617,10 @@ export function renderNewspaperAnalyzer(root) {
   const a = s.newsAnalysis;
   if (!s.savedNotesLoaded && _toolsApi) {
     s.savedNotesLoaded = true;
-    _toolsApi('/api/news/saved')
+    _toolsApi('/api/news/saved?refresh=1')
       .then((res) => {
         s.savedNotes = res.notes || [];
+        s.newsCloudSynced = Boolean(res.cloudSynced);
         if (_toolsRerender) _toolsRerender();
       })
       .catch(() => {});
@@ -644,8 +649,8 @@ export function renderNewspaperAnalyzer(root) {
           <input type="file" accept=".pdf,image/*" multiple style="display:none;" onchange="Tools.handleNewspaperUpload(this.files)" />
         </label>
         ${s.newsPdfStatus ? `<div style="font-size:12.5px;font-weight:700;color:var(--primary);margin-bottom:10px;">${esc(s.newsPdfStatus)}</div>` : ''}
-        <div style="display:grid;grid-template-columns:1fr 120px;gap:8px;margin-bottom:8px;">
-          <input id="newsTitleInput" class="input" placeholder="Edition title (e.g., The Hindu — 29 Dec 2026)" value="${esc(s.newsTitle)}" onchange="Tools.setNewsField('newsTitle', this.value)" />
+        <div class="news-meta-grid" style="display:grid;grid-template-columns:1fr 120px;gap:8px;margin-bottom:8px;">
+          <input id="newsTitleInput" class="input" placeholder="Edition title (e.g., The Hindu — 29 Dec 2026)" value="${esc(s.newsTitle)}" oninput="Tools.setNewsField('newsTitle', this.value)" />
           <input id="newsQuizCount" type="number" min="5" max="15" class="input" value="${s.newsQuizCount}" title="Number of quiz MCQs" onchange="Tools.setNewsField('newsQuizCount', Number(this.value)||10)" />
         </div>
         <input id="newsFocusInput" class="input" style="width:100%;margin-bottom:8px;" placeholder="Optional focus area (e.g., Polity, Economy, Environment, UP)" value="${esc(s.newsFocus)}" onchange="Tools.setNewsField('newsFocus', this.value)" />
@@ -709,32 +714,71 @@ export function renderNewspaperAnalyzer(root) {
       </div>
     </div>
 
-    ${
-      s.savedNotes.length
-        ? `<div class="card" style="margin-bottom:20px;">
-            <div class="card-title">
-              <span>☁ Saved Newspaper Notes Vault (Synced via Supabase — ${s.savedNotes.length})</span>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-title">
+        <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>Saved Newspaper Notes Vault (${s.savedNotes.length})</span>
+          ${
+            s.newsCloudSynced === true
+              ? `<span class="badge badge-emerald">☁ Supabase Synced</span>`
+              : s.newsCloudSynced === false
+              ? `<span class="badge badge-amber" title="This server has no SUPABASE_SERVICE_ROLE_KEY configured — notes save to local SQLite only.">💾 Local SQLite Only</span>`
+              : ''
+          }
+        </span>
+        <button class="btn btn-outline btn-sm" onclick="Tools.refreshSavedNotes()">↻ Sync Cloud</button>
+      </div>
+      ${
+        !s.savedNotes.length
+          ? `<div style="font-size:13px;color:var(--text-soft);">No saved newspaper analyses yet. Upload a PDF or analyze live news above!</div>`
+          : `<div style="display:flex;flex-wrap:wrap;gap:8px;">
               ${s.savedNotes
-                .map(
-                  (n) => `
-                <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface-alt);font-size:12.5px;">
-                  <button style="border:none;background:none;cursor:pointer;font-weight:700;color:var(--primary);padding:0;" onclick="Tools.openSavedNote('${esc(n.id)}')">${esc(n.editionTitle)}</button>
-                  <span style="color:var(--text-soft);font-size:11px;">${new Date(n.createdAt).toLocaleDateString()}</span>
-                  <button style="border:none;background:none;cursor:pointer;color:var(--crimson);padding:0 2px;" onclick="Tools.deleteSavedNote('${esc(n.id)}')" title="Delete note">✕</button>
-                </div>`
-                )
+                .map((n) => {
+                  const isEditing = s.editingNoteId === n.id;
+                  const isActive = s.activeNoteId === n.id;
+                  if (isEditing) {
+                    return `
+                      <div style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1.5px solid var(--primary);border-radius:9px;background:var(--primary-light);">
+                        <input id="noteTitleEdit_${esc(n.id)}" class="input" style="padding:3px 7px;font-size:12.5px;min-width:190px;" value="${esc(s.editingNoteDraft)}" oninput="Tools.setEditingNoteDraft(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); Tools.saveNoteTitle('${esc(n.id)}');} else if(event.key==='Escape'){Tools.cancelEditNoteTitle();}" />
+                        <button class="btn btn-primary btn-sm" style="padding:3px 8px;font-size:11px;" onclick="Tools.saveNoteTitle('${esc(n.id)}')">Save</button>
+                        <button class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11px;" onclick="Tools.cancelEditNoteTitle()">✕</button>
+                      </div>`;
+                  }
+                  return `
+                    <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1.5px solid ${isActive ? 'var(--primary)' : 'var(--border)'};border-radius:9px;background:${isActive ? 'var(--primary-light)' : 'var(--surface-alt)'};font-size:12.5px;">
+                      <button style="border:none;background:none;cursor:pointer;font-weight:700;color:var(--primary);padding:0;" onclick="Tools.openSavedNote('${esc(n.id)}')">${esc(n.editionTitle)}</button>
+                      <span style="color:var(--text-soft);font-size:11px;">${new Date(n.createdAt).toLocaleDateString()}</span>
+                      <button style="border:none;background:none;cursor:pointer;color:var(--text-muted);padding:0 2px;" onclick="Tools.startEditNoteTitle('${esc(n.id)}')" title="Rename newspaper edition">✎</button>
+                      <button style="border:none;background:none;cursor:pointer;color:var(--crimson);padding:0 2px;" onclick="Tools.deleteSavedNote('${esc(n.id)}')" title="Delete note">✕</button>
+                    </div>`;
+                })
                 .join('')}
-            </div>
-          </div>`
-        : ''
-    }
+            </div>`
+      }
+    </div>
 
     ${
       a
         ? `<div class="card" style="margin-bottom:20px;background:var(--hero-gradient);color:#fff;">
-            <div style="font-size:12px;opacity:0.9;font-weight:800;">AI NEWSPAPER BRIEF • ${esc(a.editionTitle)}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              ${
+                s.activeNoteId && s.editingNoteId === `banner_${s.activeNoteId}`
+                  ? `<div style="display:flex;align-items:center;gap:8px;flex:1;min-width:240px;flex-wrap:wrap;">
+                       <span style="font-size:11.5px;opacity:0.9;font-weight:800;">AI NEWSPAPER BRIEF •</span>
+                       <input id="bannerNoteTitleEdit" class="input" style="flex:1;min-width:200px;color:#0f172a;background:#fff;padding:5px 10px;font-size:13.5px;font-weight:700;" value="${esc(s.editingNoteDraft)}" oninput="Tools.setEditingNoteDraft(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); Tools.saveNoteTitle('${esc(s.activeNoteId)}');} else if(event.key==='Escape'){Tools.cancelEditNoteTitle();}" />
+                       <button class="btn btn-sm" style="background:#fff;color:var(--primary);font-weight:800;" onclick="Tools.saveNoteTitle('${esc(s.activeNoteId)}')">Save Title</button>
+                       <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.35);" onclick="Tools.cancelEditNoteTitle()">Cancel</button>
+                     </div>`
+                  : `<div style="font-size:12.5px;opacity:0.96;font-weight:800;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                       <span>AI NEWSPAPER BRIEF • ${esc(a.editionTitle)}</span>
+                       ${
+                         s.activeNoteId
+                           ? `<button class="btn btn-sm no-print" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.32);padding:2px 8px;font-size:11px;" onclick="Tools.startEditNoteTitle('${esc(s.activeNoteId)}', true)">✎ Rename</button>`
+                           : ''
+                       }
+                     </div>`
+              }
+            </div>
             <p style="margin:6px 0 0;font-size:14.5px;line-height:1.55;">${esc(a.executiveSummary || '')}</p>
           </div>
 
@@ -949,6 +993,155 @@ export async function renderDiagramStudio(root, apiFn) {
 
 let _toolsApi = null;
 let _toolsRerender = null;
+let _fabPos = null; // Normalized { rx: 0..1, ry: 0..1 } relative to movable viewport bounds
+const FAB_POS_KEY = 'examforge_ai_fab_pos';
+
+function readLocalFabPos() {
+  try {
+    const raw = localStorage.getItem(FAB_POS_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    if (typeof p?.rx === 'number' && typeof p?.ry === 'number') {
+      return { rx: Math.min(1, Math.max(0, p.rx)), ry: Math.min(1, Math.max(0, p.ry)) };
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+function applyFabPos(btn, pos) {
+  if (!btn || !pos) return;
+  const margin = 10;
+  const w = btn.offsetWidth || 168;
+  const h = btn.offsetHeight || 44;
+  const vw = window.visualViewport?.width || window.innerWidth;
+  const vh = window.visualViewport?.height || window.innerHeight;
+  const maxX = Math.max(margin, vw - w - margin);
+  const maxY = Math.max(margin, vh - h - margin);
+  const left = Math.round(margin + Math.min(1, Math.max(0, pos.rx)) * (maxX - margin));
+  const top = Math.round(margin + Math.min(1, Math.max(0, pos.ry)) * (maxY - margin));
+  btn.style.left = `${left}px`;
+  btn.style.top = `${top}px`;
+  btn.style.right = 'auto';
+  btn.style.bottom = 'auto';
+}
+
+export function hydrateAiFabPos(pos) {
+  if (typeof pos?.rx === 'number' && typeof pos?.ry === 'number') {
+    _fabPos = { rx: Math.min(1, Math.max(0, pos.rx)), ry: Math.min(1, Math.max(0, pos.ry)) };
+    try {
+      localStorage.setItem(FAB_POS_KEY, JSON.stringify(_fabPos));
+    } catch {
+      // ignore
+    }
+    applyFabPos(document.getElementById('aiFabBtn'), _fabPos);
+  }
+}
+
+function initDraggableAiFab(api) {
+  const btn = document.getElementById('aiFabBtn');
+  if (!btn || btn.dataset.draggableReady === '1') return;
+  btn.dataset.draggableReady = '1';
+
+  _fabPos = _fabPos || readLocalFabPos();
+  if (_fabPos) requestAnimationFrame(() => applyFabPos(btn, _fabPos));
+
+  let dragging = false;
+  let moved = false;
+  let startX = 0;
+  let startY = 0;
+  let originLeft = 0;
+  let originTop = 0;
+  let activePointerId = null;
+
+  btn.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    activePointerId = e.pointerId;
+    const rect = btn.getBoundingClientRect();
+    startX = e.clientX;
+    startY = e.clientY;
+    originLeft = rect.left;
+    originTop = rect.top;
+    dragging = true;
+    moved = false;
+    try {
+      btn.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore
+    }
+  });
+
+  btn.addEventListener('pointermove', (e) => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (!moved && Math.hypot(dx, dy) < 7) return;
+    moved = true;
+    btn.classList.add('dragging');
+
+    const margin = 10;
+    const w = btn.offsetWidth || 168;
+    const h = btn.offsetHeight || 44;
+    const vw = window.visualViewport?.width || window.innerWidth;
+    const vh = window.visualViewport?.height || window.innerHeight;
+    const maxX = Math.max(margin, vw - w - margin);
+    const maxY = Math.max(margin, vh - h - margin);
+    const left = Math.min(maxX, Math.max(margin, originLeft + dx));
+    const top = Math.min(maxY, Math.max(margin, originTop + dy));
+    btn.style.left = `${Math.round(left)}px`;
+    btn.style.top = `${Math.round(top)}px`;
+    btn.style.right = 'auto';
+    btn.style.bottom = 'auto';
+  });
+
+  const endDrag = (e) => {
+    if (!dragging || (e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
+    dragging = false;
+    activePointerId = null;
+    btn.classList.remove('dragging');
+    try {
+      btn.releasePointerCapture(e.pointerId);
+    } catch {
+      // ignore
+    }
+
+    if (moved) {
+      const rect = btn.getBoundingClientRect();
+      const margin = 10;
+      const vw = window.visualViewport?.width || window.innerWidth;
+      const vh = window.visualViewport?.height || window.innerHeight;
+      const maxX = Math.max(margin, vw - rect.width - margin);
+      const maxY = Math.max(margin, vh - rect.height - margin);
+      const rx = maxX > margin ? (rect.left - margin) / (maxX - margin) : 1;
+      const ry = maxY > margin ? (rect.top - margin) / (maxY - margin) : 1;
+      _fabPos = { rx: Math.round(rx * 1000) / 1000, ry: Math.round(ry * 1000) / 1000 };
+      try {
+        localStorage.setItem(FAB_POS_KEY, JSON.stringify(_fabPos));
+      } catch {
+        // ignore
+      }
+      api('/api/state/ai_fab_pos', { method: 'PUT', body: JSON.stringify({ value: _fabPos }) }).catch(() => {});
+    } else if (e.type !== 'pointercancel') {
+      window.Tools?.toggleAiDrawer();
+    }
+  };
+
+  btn.addEventListener('pointerup', endDrag);
+  btn.addEventListener('pointercancel', endDrag);
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      window.Tools?.toggleAiDrawer();
+    }
+  });
+
+  const reclamp = () => {
+    if (_fabPos) applyFabPos(btn, _fabPos);
+  };
+  window.addEventListener('resize', reclamp);
+  window.visualViewport?.addEventListener('resize', reclamp);
+}
 
 function downloadSvgContent(svg, title) {
   const blob = new Blob([svg], { type: 'image/svg+xml' });
@@ -1007,6 +1200,7 @@ function persistAiChat(api) {
 export function attachToolsGlobals({ api, toast, getTrack, navigate, rerender }) {
   _toolsApi = api;
   _toolsRerender = rerender;
+  initDraggableAiFab(api);
   window.Tools = {
     toggleAiDrawer(force) {
       toolsState.aiDrawerOpen = force !== undefined ? force : !toolsState.aiDrawerOpen;
@@ -1196,7 +1390,7 @@ export function attachToolsGlobals({ api, toast, getTrack, navigate, rerender })
         let combinedText = '';
         for (const f of files) {
           if (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')) {
-            toolsState.newsTitle = toolsState.newsTitle || f.name.replace(/\.pdf$/i, '');
+            toolsState.newsTitle = f.name.replace(/\.pdf$/i, '');
             const res = await extractPdfClientSide(f, (msg) => {
               toolsState.newsPdfStatus = msg;
               const el = document.querySelector('#viewContainer');
@@ -1272,6 +1466,9 @@ export function attachToolsGlobals({ api, toast, getTrack, navigate, rerender })
           }),
         });
         toolsState.newsAnalysis = res.analysis;
+        toolsState.activeNoteId = res.savedNoteId || null;
+        toolsState.editingNoteId = null;
+        toolsState.newsCloudSynced = Boolean(res.cloudSynced);
         if (res.analysis?.liveHeadlines?.length) toolsState.newsLiveFeed = res.analysis.liveHeadlines;
         if (res.savedNoteId) {
           toolsState.savedNotes.unshift({
@@ -1283,7 +1480,13 @@ export function attachToolsGlobals({ api, toast, getTrack, navigate, rerender })
             createdAt: res.createdAt || new Date().toISOString(),
           });
         }
-        toast('Newspaper analysis & MCQ quiz saved to Supabase!', 'success');
+        if (res.cloudSynced) {
+          toast('Newspaper analysis & MCQ quiz synced to Supabase!', 'success');
+        } else if (res.syncError) {
+          toast(`Saved locally, but Supabase sync failed: ${res.syncError}`, 'error');
+        } else {
+          toast('Saved to local SQLite (Supabase not configured on this server).', 'info');
+        }
       } catch (err) {
         toast(`Analysis failed: ${err.message}`, 'error');
       } finally {
@@ -1335,9 +1538,82 @@ export function attachToolsGlobals({ api, toast, getTrack, navigate, rerender })
     setDiagramStyle(v) {
       toolsState.diagramStyle = v;
     },
+    async refreshSavedNotes() {
+      try {
+        const res = await api('/api/news/saved?refresh=1');
+        toolsState.savedNotes = res.notes || [];
+        toolsState.newsCloudSynced = Boolean(res.cloudSynced);
+        if (toolsState.activeNoteId) {
+          const cur = toolsState.savedNotes.find((x) => x.id === toolsState.activeNoteId);
+          if (cur) toolsState.newsAnalysis = cur.analysis;
+        }
+        toast(
+          res.cloudSynced
+            ? `Synced ${toolsState.savedNotes.length} notes from Supabase!`
+            : `Loaded ${toolsState.savedNotes.length} local notes (Supabase not configured here).`,
+          res.cloudSynced ? 'success' : 'info'
+        );
+        rerender();
+      } catch (err) {
+        toast(`Sync failed: ${err.message}`, 'error');
+      }
+    },
+    setEditingNoteDraft(val) {
+      toolsState.editingNoteDraft = val;
+    },
+    startEditNoteTitle(id, inBanner = false) {
+      const n = toolsState.savedNotes.find((x) => x.id === id);
+      if (!n) return;
+      toolsState.editingNoteId = inBanner ? `banner_${id}` : id;
+      toolsState.editingNoteDraft = n.editionTitle || '';
+      rerender();
+      setTimeout(() => {
+        const el = document.getElementById(inBanner ? 'bannerNoteTitleEdit' : `noteTitleEdit_${id}`);
+        if (el) {
+          el.focus();
+          el.select();
+        }
+      }, 20);
+    },
+    cancelEditNoteTitle() {
+      toolsState.editingNoteId = null;
+      toolsState.editingNoteDraft = '';
+      rerender();
+    },
+    async saveNoteTitle(id) {
+      const newTitle = String(toolsState.editingNoteDraft || '').trim();
+      if (!newTitle) return toast('Edition title cannot be empty.', 'error');
+      try {
+        const res = await api(`/api/news/saved/${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ editionTitle: newTitle }),
+        });
+        const idx = toolsState.savedNotes.findIndex((x) => x.id === id);
+        if (idx !== -1) {
+          toolsState.savedNotes[idx] = res.note;
+        }
+        if (toolsState.activeNoteId === id && toolsState.newsAnalysis) {
+          toolsState.newsAnalysis = { ...toolsState.newsAnalysis, editionTitle: newTitle };
+        }
+        toolsState.newsCloudSynced = Boolean(res.cloudSynced);
+        toolsState.editingNoteId = null;
+        toolsState.editingNoteDraft = '';
+        toast(
+          res.cloudSynced
+            ? `Renamed to "${newTitle}" & synced to Supabase!`
+            : `Renamed locally to "${newTitle}".`,
+          'success'
+        );
+        rerender();
+      } catch (err) {
+        toast(`Rename failed: ${err.message}`, 'error');
+      }
+    },
     openSavedNote(id) {
       const n = toolsState.savedNotes.find((x) => x.id === id);
       if (n) {
+        toolsState.activeNoteId = n.id;
+        toolsState.editingNoteId = null;
         toolsState.newsAnalysis = n.analysis;
         toolsState.newsQuizAnswers = {};
         toolsState.newsQuizSubmitted = false;
@@ -1348,6 +1624,10 @@ export function attachToolsGlobals({ api, toast, getTrack, navigate, rerender })
       if (!confirm('Delete this saved newspaper analysis?')) return;
       await api(`/api/news/saved/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
       toolsState.savedNotes = toolsState.savedNotes.filter((x) => x.id !== id);
+      if (toolsState.activeNoteId === id) {
+        toolsState.activeNoteId = null;
+        toolsState.newsAnalysis = null;
+      }
       toast('Saved note deleted.', 'info');
       rerender();
     },
