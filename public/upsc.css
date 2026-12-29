@@ -1021,6 +1021,162 @@ body.in-exam .ai-fab {
   gap: 5px;
 }
 
+/* ================= BEAUTIFUL NEWSPAPER HISTORY SHELF ================= */
+.news-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.news-history-card {
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.news-history-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-md);
+}
+
+.news-history-card.is-active {
+  border-color: var(--primary);
+  box-shadow: 0 6px 20px rgba(15, 118, 110, 0.16);
+}
+
+.news-history-stripe {
+  height: 5px;
+  background: var(--primary-gradient);
+}
+
+.news-history-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.news-history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.news-history-date {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.news-history-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+  cursor: pointer;
+}
+
+.news-history-title:hover {
+  color: var(--primary);
+}
+
+.news-history-summary {
+  margin: 0;
+  font-size: 12.6px;
+  line-height: 1.48;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-history-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.nh-stat {
+  font-size: 11px;
+  font-weight: 650;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.news-history-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+/* ================= REFERENCE ATLAS (ARTICLES, SCHEDULES, CONVENTIONS) ================= */
+.ref-card {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  transition: border-color 0.14s ease;
+}
+
+.ref-card:hover {
+  border-color: var(--primary-border);
+}
+
+.ref-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.ref-clause-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 12.8px;
+  color: var(--text);
+}
+
+.ref-clause-list li {
+  margin-bottom: 3px;
+  line-height: 1.45;
+}
+
+.fc-progress-track {
+  width: 100%;
+  height: 7px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.fc-progress-fill {
+  height: 100%;
+  background: var(--primary-gradient);
+  transition: width 0.25s ease;
+}
+
 /* Responsive tweaks for Tablet (iPad / Redmi Pad 2 Pro) & Mobile */
 @media (max-width: 1080px) {
   .upsc-hero {

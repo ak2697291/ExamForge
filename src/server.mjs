@@ -259,7 +259,9 @@ async function handleApi(req, res, url) {
     const difficulty = url.searchParams.get('difficulty') || '';
     const qType = url.searchParams.get('questionType') || '';
     const search = (url.searchParams.get('search') || '').trim();
-    const limit = Math.min(100, Math.max(1, Number(url.searchParams.get('limit') || 30)));
+    const howManyOnly = url.searchParams.get('howMany') === '1';
+    const isRandom = url.searchParams.get('random') === '1';
+    const limit = Math.min(200, Math.max(1, Number(url.searchParams.get('limit') || 30)));
     const offset = Math.max(0, Number(url.searchParams.get('offset') || 0));
 
     const where = ['exam_id = ?', 'verified = 1'];
@@ -280,16 +282,20 @@ async function handleApi(req, res, url) {
       where.push('question_type = ?');
       params.push(qType);
     }
+    if (howManyOnly) {
+      where.push("(question_en LIKE '%How many%' OR question_en LIKE '%how many%' OR question_en LIKE '%Only one%' OR option_a_en LIKE '%Only one%')");
+    }
     if (search) {
       where.push('(question_en LIKE ? OR question_hi LIKE ? OR subtopic_tag LIKE ?)');
       params.push(`%${search}%`, `%${search}%`, `%${search}%`);
     }
 
     const total = db.prepare(`SELECT COUNT(*) AS c FROM questions WHERE ${where.join(' AND ')}`).get(...params).c;
+    const orderSql = isRandom ? 'ORDER BY RANDOM()' : 'ORDER BY created_at DESC';
     const rows = db
       .prepare(
         `SELECT * FROM questions WHERE ${where.join(' AND ')}
-         ORDER BY created_at DESC LIMIT ? OFFSET ?`
+         ${orderSql} LIMIT ? OFFSET ?`
       )
       .all(...params, limit, offset);
 
@@ -715,7 +721,23 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { ok: true, deletedId: id });
   }
 
-  // Quick topic/subject flashcards for interactive recall games
+  // Reference Atlas JSONs (Constitution Articles w/ Clauses, All 12 Schedules, All 38+ Env Conventions)
+  m = p.match(/^\/api\/reference\/(articles|schedules|conventions)$/);
+  if (method === 'GET' && m) {
+    const fileMap = {
+      articles: 'constitution_articles.json',
+      schedules: 'schedules.json',
+      conventions: 'environment_conventions.json',
+    };
+    const fp = path.resolve(process.cwd(), 'data/reference', fileMap[m[1]]);
+    if (!fs.existsSync(fp)) {
+      return sendJson(res, 200, { ready: false, parts: [], schedules: [], conventions: [] });
+    }
+    const payload = JSON.parse(fs.readFileSync(fp, 'utf8'));
+    return sendJson(res, 200, { ready: true, ...payload });
+  }
+
+  // Quick topic/subject flashcards for interactive recall games (Theory + Constitution Articles + Schedules + Env Conventions!)
   if (method === 'GET' && p === '/api/flashcards') {
     const track = url.searchParams.get('track') || 'upsc';
     const examIds = track === 'upsc' ? ['upsc-prelims-gs1', 'upsc-csat'] : ['up-tgt-commerce', 'up-tgt-gs-2026'];
@@ -726,12 +748,12 @@ async function handleApi(req, res, url) {
         for (const t of sub.topics || []) {
           for (const fc of t.flashcards || []) {
             if (fc.front && fc.back) {
-              cards.push({ subject: sub.subjectName, topic: t.title, front: fc.front, back: fc.back });
+              cards.push({ deck: sub.subjectName.split(',')[0].slice(0, 26), subject: sub.subjectName, topic: t.title, front: fc.front, back: fc.back });
             }
           }
-          // Fallback: turn common traps & keyPoints into instant cards if no dedicated flashcards
           if (!(t.flashcards || []).length && (t.commonTraps || []).length) {
             cards.push({
+              deck: sub.subjectName.split(',')[0].slice(0, 26),
               subject: sub.subjectName,
               topic: t.title,
               front: `What is a key exam trap in "${t.title}"?`,
@@ -741,7 +763,67 @@ async function handleApi(req, res, url) {
         }
       }
     }
-    return sendJson(res, 200, { count: cards.length, cards });
+
+    // Add rich UPSC Reference flashcards (All 12 Schedules, All 38+ Env Conventions, Constitution Articles!)
+    if (track === 'upsc') {
+      const refDir = path.resolve(process.cwd(), 'data/reference');
+      try {
+        const sch = JSON.parse(fs.readFileSync(path.join(refDir, 'schedules.json'), 'utf8'));
+        for (const s of sch.schedules || []) {
+          cards.push({
+            deck: 'Schedules',
+            subject: 'Constitution Schedules',
+            topic: `Schedule ${s.number}`,
+            front: `What is the ${s.title.split('—')[0].trim()} of the Constitution? (${s.articles})`,
+            back: `${s.summary}${s.traps?.[0] ? `\n\n⚠ Trap: ${s.traps[0]}` : ''}`,
+          });
+          if (s.addedOrAmendedBy && !s.addedOrAmendedBy.startsWith('Original (1950); updated')) {
+            cards.push({
+              deck: 'Schedules',
+              subject: 'Constitution Schedules',
+              topic: `Schedule ${s.number} Amendment`,
+              front: `Which Constitutional Amendment added/shaped the ${s.number}th Schedule?`,
+              back: `${s.addedOrAmendedBy}`,
+            });
+          }
+        }
+      } catch { /* ignore */ }
+
+      try {
+        const env = JSON.parse(fs.readFileSync(path.join(refDir, 'environment_conventions.json'), 'utf8'));
+        for (const c of env.conventions || []) {
+          cards.push({
+            deck: 'Env Conventions',
+            subject: c.category,
+            topic: `${c.name} (${c.year})`,
+            front: `${c.name} (${c.year}, ${c.city}) — Core focus & India status?`,
+            back: `${c.keyProvisions}\n\nIndia: ${c.india}\n⚠ Trap: ${c.trap}`,
+          });
+        }
+      } catch { /* ignore */ }
+
+      try {
+        const art = JSON.parse(fs.readFileSync(path.join(refDir, 'constitution_articles.json'), 'utf8'));
+        for (const part of art.parts || []) {
+          for (const a of part.articles || []) {
+            if (!a.art || !a.title) continue;
+            cards.push({
+              deck: 'Constitution Articles',
+              subject: `${part.part}: ${part.title}`,
+              topic: a.art,
+              front: `${a.art} (${part.part}): What does it provide?`,
+              back: `${a.title}\n${a.summary || ''}${a.clauses?.length ? `\n\nKey Clause: ${a.clauses.slice(0, 2).join(' | ')}` : ''}${a.trap ? `\n\n⚠ Trap: ${a.trap}` : ''}`,
+            });
+          }
+        }
+      } catch { /* ignore */ }
+    }
+
+    const deckCounts = {};
+    for (const c of cards) {
+      deckCounts[c.deck] = (deckCounts[c.deck] || 0) + 1;
+    }
+    return sendJson(res, 200, { count: cards.length, deckCounts, cards });
   }
 
   return sendJson(res, 404, { error: `Unknown API route: ${method} ${p}` });

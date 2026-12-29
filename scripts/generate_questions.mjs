@@ -118,7 +118,7 @@ async function main() {
     const theoryCtx = loadTopicTheory(examId, sub.id, topic.id);
 
     let attempts = 0;
-    const maxAttempts = 6;
+    const maxAttempts = 12;
 
     while (attempts < maxAttempts) {
       // Read current count for this topic

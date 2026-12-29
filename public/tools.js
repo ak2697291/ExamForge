@@ -138,6 +138,7 @@ export const toolsState = {
   activeNoteId: null,
   editingNoteId: null,
   editingNoteDraft: '',
+  newsHistorySearch: '',
   newsCloudSynced: null,
   newsLiveFeed: [],
   newsLiveQuery: 'India polity economy environment science UPSC',
@@ -715,9 +716,9 @@ export function renderNewspaperAnalyzer(root) {
     </div>
 
     <div class="card" style="margin-bottom:20px;">
-      <div class="card-title">
+      <div class="card-title" style="margin-bottom:14px;">
         <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span>Saved Newspaper Notes Vault (${s.savedNotes.length})</span>
+          <span>📚 Newspaper Analysis History (${s.savedNotes.length})</span>
           ${
             s.newsCloudSynced === true
               ? `<span class="badge badge-emerald">☁ Supabase Synced</span>`
@@ -726,34 +727,81 @@ export function renderNewspaperAnalyzer(root) {
               : ''
           }
         </span>
-        <button class="btn btn-outline btn-sm" onclick="Tools.refreshSavedNotes()">↻ Sync Cloud</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input id="newsHistorySearchInput" class="input" style="padding:6px 10px;font-size:12.5px;min-width:200px;" placeholder="🔍 Filter saved editions..." value="${esc(s.newsHistorySearch)}" oninput="Tools.setNewsHistorySearch(this.value)" />
+          <button class="btn btn-outline btn-sm" onclick="Tools.refreshSavedNotes()">↻ Sync Cloud</button>
+        </div>
       </div>
       ${
         !s.savedNotes.length
-          ? `<div style="font-size:13px;color:var(--text-soft);">No saved newspaper analyses yet. Upload a PDF or analyze live news above!</div>`
-          : `<div style="display:flex;flex-wrap:wrap;gap:8px;">
-              ${s.savedNotes
-                .map((n) => {
-                  const isEditing = s.editingNoteId === n.id;
-                  const isActive = s.activeNoteId === n.id;
-                  if (isEditing) {
+          ? `<div class="empty-state" style="padding:28px 16px;">
+               <div style="font-size:32px;margin-bottom:6px;">🗞️</div>
+               <div style="font-weight:750;">No saved newspaper analyses yet</div>
+               <div style="font-size:12.5px;color:var(--text-soft);">Upload a PDF or analyze Live Google News above to start building your permanent Prelims & Mains archive.</div>
+             </div>`
+          : (() => {
+              const q = String(s.newsHistorySearch || '').trim().toLowerCase();
+              const filtered = q
+                ? s.savedNotes.filter((n) => `${n.editionTitle} ${n.focusArea || ''} ${n.executiveSummary || ''}`.toLowerCase().includes(q))
+                : s.savedNotes;
+              if (!filtered.length) {
+                return `<div style="padding:18px;text-align:center;color:var(--text-soft);font-size:13px;">No editions match "${esc(s.newsHistorySearch)}".</div>`;
+              }
+              return `<div class="news-history-grid">
+                ${filtered
+                  .map((n) => {
+                    const isEditing = s.editingNoteId === n.id;
+                    const isActive = s.activeNoteId === n.id;
+                    const aObj = n.analysis || {};
+                    const prelimsCount = (aObj.prelimsNews || []).length;
+                    const mainsCount = (aObj.mainsEditorials || []).length;
+                    const quizCount = (aObj.quiz || []).length;
+                    const dt = new Date(n.createdAt);
+                    const dateLabel = isNaN(dt) ? '' : dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+                    const timeLabel = isNaN(dt) ? '' : dt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+                    const cats = [...new Set((aObj.prelimsNews || []).map((p) => p.category).filter(Boolean))].slice(0, 3);
+
                     return `
-                      <div style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1.5px solid var(--primary);border-radius:9px;background:var(--primary-light);">
-                        <input id="noteTitleEdit_${esc(n.id)}" class="input" style="padding:3px 7px;font-size:12.5px;min-width:190px;" value="${esc(s.editingNoteDraft)}" oninput="Tools.setEditingNoteDraft(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); Tools.saveNoteTitle('${esc(n.id)}');} else if(event.key==='Escape'){Tools.cancelEditNoteTitle();}" />
-                        <button class="btn btn-primary btn-sm" style="padding:3px 8px;font-size:11px;" onclick="Tools.saveNoteTitle('${esc(n.id)}')">Save</button>
-                        <button class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11px;" onclick="Tools.cancelEditNoteTitle()">✕</button>
+                      <div class="news-history-card ${isActive ? 'is-active' : ''}">
+                        <div class="news-history-stripe"></div>
+                        <div class="news-history-body">
+                          <div class="news-history-top">
+                            <span class="news-history-date">🗓 ${esc(dateLabel)}${timeLabel ? ` • ${esc(timeLabel)}` : ''}</span>
+                            ${isActive ? `<span class="badge badge-emerald" style="font-size:10px;padding:2px 7px;">OPEN</span>` : ''}
+                          </div>
+
+                          ${
+                            isEditing
+                              ? `<div style="display:flex;flex-direction:column;gap:6px;margin:6px 0;">
+                                   <input id="noteTitleEdit_${esc(n.id)}" class="input" style="padding:6px 9px;font-size:13px;font-weight:700;width:100%;" value="${esc(s.editingNoteDraft)}" oninput="Tools.setEditingNoteDraft(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); Tools.saveNoteTitle('${esc(n.id)}');} else if(event.key==='Escape'){Tools.cancelEditNoteTitle();}" />
+                                   <div style="display:flex;gap:6px;">
+                                     <button class="btn btn-primary btn-sm" style="padding:4px 10px;font-size:11.5px;" onclick="Tools.saveNoteTitle('${esc(n.id)}')">Save Title</button>
+                                     <button class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:11.5px;" onclick="Tools.cancelEditNoteTitle()">Cancel</button>
+                                   </div>
+                                 </div>`
+                              : `<h4 class="news-history-title" onclick="Tools.openSavedNote('${esc(n.id)}')">${esc(n.editionTitle)}</h4>`
+                          }
+
+                          <p class="news-history-summary">${esc(n.executiveSummary || aObj.executiveSummary || 'Prelims pointers, Mains editorials, and practice quiz extracted from this edition.')}</p>
+
+                          <div class="news-history-stats">
+                            <span class="nh-stat">📰 <strong>${prelimsCount}</strong> Prelims</span>
+                            <span class="nh-stat">📝 <strong>${mainsCount}</strong> Mains</span>
+                            <span class="nh-stat">⚡ <strong>${quizCount}</strong> MCQs</span>
+                            ${cats.map((c) => `<span class="badge badge-indigo" style="font-size:10px;padding:2px 7px;">${esc(c)}</span>`).join('')}
+                          </div>
+
+                          <div class="news-history-actions">
+                            <button class="btn ${isActive ? 'btn-emerald' : 'btn-primary'} btn-sm" style="flex:1;padding:6px 10px;font-size:12px;" onclick="Tools.openSavedNote('${esc(n.id)}')">${isActive ? '✓ Viewing Notes' : 'Open Notes →'}</button>
+                            <button class="btn btn-outline btn-sm" style="padding:6px 9px;font-size:12px;" onclick="Tools.startEditNoteTitle('${esc(n.id)}')" title="Rename edition">✎</button>
+                            <button class="btn btn-outline btn-sm" style="padding:6px 9px;font-size:12px;color:var(--crimson);" onclick="Tools.deleteSavedNote('${esc(n.id)}')" title="Delete edition">🗑</button>
+                          </div>
+                        </div>
                       </div>`;
-                  }
-                  return `
-                    <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1.5px solid ${isActive ? 'var(--primary)' : 'var(--border)'};border-radius:9px;background:${isActive ? 'var(--primary-light)' : 'var(--surface-alt)'};font-size:12.5px;">
-                      <button style="border:none;background:none;cursor:pointer;font-weight:700;color:var(--primary);padding:0;" onclick="Tools.openSavedNote('${esc(n.id)}')">${esc(n.editionTitle)}</button>
-                      <span style="color:var(--text-soft);font-size:11px;">${new Date(n.createdAt).toLocaleDateString()}</span>
-                      <button style="border:none;background:none;cursor:pointer;color:var(--text-muted);padding:0 2px;" onclick="Tools.startEditNoteTitle('${esc(n.id)}')" title="Rename newspaper edition">✎</button>
-                      <button style="border:none;background:none;cursor:pointer;color:var(--crimson);padding:0 2px;" onclick="Tools.deleteSavedNote('${esc(n.id)}')" title="Delete note">✕</button>
-                    </div>`;
-                })
-                .join('')}
-            </div>`
+                  })
+                  .join('')}
+              </div>`;
+            })()
       }
     </div>
 
@@ -1537,6 +1585,19 @@ export function attachToolsGlobals({ api, toast, getTrack, navigate, rerender })
     },
     setDiagramStyle(v) {
       toolsState.diagramStyle = v;
+    },
+    setNewsHistorySearch(val) {
+      toolsState.newsHistorySearch = val;
+      rerender();
+      const el = document.getElementById('newsHistorySearchInput');
+      if (el) {
+        el.focus();
+        try {
+          el.setSelectionRange(val.length, val.length);
+        } catch {
+          // ignore
+        }
+      }
     },
     async refreshSavedNotes() {
       try {

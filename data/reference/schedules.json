@@ -1,0 +1,220 @@
+{
+  "mnemonic": "TEARS OF OLD PM",
+  "mnemonicBreakdown": [
+    "T — Territories (1st)",
+    "E — Emoluments (2nd)",
+    "A — Affirmations & Oaths (3rd)",
+    "R — Rajya Sabha Seats (4th)",
+    "S — Scheduled Areas (5th)",
+    "O — Other Scheduled Areas / AMTM (6th)",
+    "F — Federal Lists (7th)",
+    "O — Official Languages (8th)",
+    "L — Land Reforms / Validated Acts (9th)",
+    "D — Defection / Anti-Defection (10th)",
+    "P — Panchayats (11th)",
+    "M — Municipalities (12th)"
+  ],
+  "schedules": [
+    {
+      "number": 1,
+      "title": "First Schedule — States & Union Territories",
+      "articles": "Articles 1 & 4",
+      "addedOrAmendedBy": "Original (1950); updated by 7th (1956), 10th, 12th, 14th, 36th, 53rd, 55th, 56th, 69th, 100th Amend (LBA 2015), J&K Reorganisation Act 2019",
+      "summary": "Lists the names of all 28 States and 8 Union Territories along with their territorial extent and boundaries.",
+      "subDetails": [
+        "Part I: Names & territorial extent of 28 States (Andhra Pradesh to West Bengal, incl. Telangana 2014).",
+        "Part II: Names & extent of 8 Union Territories (Delhi, Andaman & Nicobar, Lakshadweep, Puducherry, Chandigarh, Dadra & Nagar Haveli and Daman & Diu [merged 2020], Jammu & Kashmir, Ladakh).",
+        "Any change in names/boundaries/creation under Art. 2 & 3 amends the 1st & 4th Schedules via simple majority under Art. 4 (NOT treated as an Art. 368 amendment)."
+      ],
+      "traps": [
+        "Ceding Indian territory to a foreign country (Berubari Union 1960) DOES require an Art. 368 amendment (e.g., 100th Amend for Bangladesh LBA)."
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Second Schedule — Emoluments, Allowances & Privileges",
+      "articles": "Articles 59(3), 65(3), 75(6), 97, 125, 148(3), 158(3), 164(5), 186 & 221",
+      "addedOrAmendedBy": "Original (1950); Part B omitted by 7th Amendment (1956)",
+      "summary": "Provisions as to emoluments, allowances, and privileges of constitutional dignitaries (charged upon Consolidated Fund of India/State).",
+      "subDetails": [
+        "Part A: President of India & Governors of States.",
+        "Part B: (Omitted — erstwhile Part B States).",
+        "Part C: Speaker & Deputy Speaker of Lok Sabha; Chairman & Deputy Chairman of Rajya Sabha; Speaker & Deputy Speaker of State Legislative Assemblies; Chairman & Deputy Chairman of State Legislative Councils.",
+        "Part D: Judges of the Supreme Court and High Courts.",
+        "Part E: Comptroller and Auditor General of India (CAG)."
+      ],
+      "traps": [
+        "NOT covered in 2nd Schedule: Prime Minister, Union/State Ministers, MPs/MLAs, Vice-President (draws salary as ex-officio Chairman of Rajya Sabha!), Chief Election Commissioner, UPSC Chairman, Attorney General."
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Third Schedule — Forms of Oaths and Affirmations",
+      "articles": "Articles 75(4), 84(a), 99, 124(6), 148(2), 164(3), 173(a), 188 & 219",
+      "addedOrAmendedBy": "Original (1950); 16th Amendment (1963) added 'uphold sovereignty and integrity of India'",
+      "summary": "Contains exact statutory text of oaths/affirmations of office and secrecy taken by constitutional officeholders and candidates.",
+      "subDetails": [
+        "1. Union Ministers (oath of office AND oath of secrecy).",
+        "2. Candidates for election to Parliament (sovereignty & integrity).",
+        "3. Members of Parliament (MPs).",
+        "4. Judges of the Supreme Court and CAG of India (identical form!).",
+        "5. State Ministers (office & secrecy).",
+        "6. Candidates for election to State Legislature.",
+        "7. Members of State Legislature (MLAs/MLCs).",
+        "8. Judges of High Courts."
+      ],
+      "traps": [
+        "President (Art. 60), Vice-President (Art. 69), and Governor (Art. 159) have SEPARATE oaths inside the Articles themselves — they are NOT in the 3rd Schedule! Speaker/Deputy Speaker also take NO separate oath of office."
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Fourth Schedule — Allocation of Seats in Rajya Sabha",
+      "articles": "Articles 4(1) & 80(2)",
+      "addedOrAmendedBy": "Original (1950); modified with State/UT reorganisations (incl. 2014 Telangana, 2019 J&K)",
+      "summary": "Allocates 233 elected seats in the Council of States (Rajya Sabha) across States and Union Territories with legislatures.",
+      "subDetails": [
+        "Representation is proportional to population (NOT equal per State like US Senate).",
+        "Highest seats: Uttar Pradesh (31), Maharashtra (19), Tamil Nadu (18), Bihar (16), West Bengal (16).",
+        "Only 3 UTs have Rajya Sabha seats: Delhi (3), Puducherry (1), Jammu & Kashmir (4).",
+        "Remaining 12 seats are nominated by the President under Art. 80(1)(a) from Literature, Science, Art & Social Service."
+      ],
+      "traps": [
+        "Allocated seats change by simple majority under Art. 4 when States are reorganised — NOT via Art. 368."
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Fifth Schedule — Scheduled Areas & Scheduled Tribes (10 States)",
+      "articles": "Article 244(1)",
+      "addedOrAmendedBy": "Original (1950); supplemented by PESA Act 1996",
+      "summary": "Administration and control of Scheduled Areas and STs in States OTHER THAN Assam, Meghalaya, Tripura & Mizoram.",
+      "subDetails": [
+        "10 States with Scheduled Areas: Andhra Pradesh, Telangana, Chhattisgarh, Gujarat, Himachal Pradesh, Jharkhand, Madhya Pradesh, Maharashtra, Odisha, Rajasthan.",
+        "Part A: General executive power of Union to give directions to States.",
+        "Part B: Governor submits annual report to President; Tribes Advisory Council (TAC — max 20 members, 3/4th ST MLAs); Governor can modify/exclude Central or State Acts & make Regulations for peace/good government (preventing land transfer, moneylending) with President's assent.",
+        "Part C: President declares, alters, or ceases Scheduled Areas after consulting the Governor.",
+        "Part D: Parliament may amend the 5th Schedule by ordinary law (NOT Art. 368!)."
+      ],
+      "traps": [
+        "No Autonomous District Councils in 5th Schedule (those are in 6th Schedule!). TAC exists even in non-Scheduled-Area States if President directs (e.g., Tamil Nadu & West Bengal)."
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Sixth Schedule — Tribal Areas (Assam, Meghalaya, Tripura, Mizoram)",
+      "articles": "Articles 244(2) & 275(1)",
+      "addedOrAmendedBy": "Original (1950); 49th, 68th, 90th Amendments; 125th Amend Bill proposed",
+      "summary": "Self-governance through Autonomous District Councils (ADCs) and Regional Councils in the 4 Northeastern States: AMTM.",
+      "subDetails": [
+        "10 Autonomous Districts: Assam (3: North Cachar Hills/Dima Hasao, Karbi Anglong, Bodoland Territorial Area), Meghalaya (3: Khasi, Jaintia, Garo), Tripura (1: Tripura Tribal Areas), Mizoram (3: Chakma, Mara, Lai).",
+        "ADC composition: Max 30 members (4 nominated by Governor, 26 elected via adult franchise; 5-year term).",
+        "Powers: Legislative powers on land, forests (except Reserved Forests), canal water, jhum cultivation, village councils, inheritance, marriage, divorce, social customs — require Governor's assent.",
+        "Judicial powers: Village/District courts for tribal disputes (High Court jurisdiction as specified by Governor). Fiscal powers: Land revenue, taxes on professions/trades/animals/vehicles.",
+        "Acts of Parliament/State do NOT automatically apply (President directs for Assam? Correction: Governor for Assam; President for Meghalaya, Tripura, Mizoram!)."
+      ],
+      "traps": [
+        "Manipur, Nagaland & Arunachal Pradesh are NOT in the 6th Schedule! (Classic UPSC trap — remember AMTM, NOT Manipur!)"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Seventh Schedule — Division of Legislative Powers (Three Lists)",
+      "articles": "Article 246 & 246A (GST)",
+      "addedOrAmendedBy": "Original (1950); 42nd Amend (1976) moved 5 subjects State→Concurrent; 101st Amend (2016) GST",
+      "summary": "Distributes law-making powers between Union and State Legislatures across List I (Union), List II (State), and List III (Concurrent).",
+      "subDetails": [
+        "List I — Union List (originally 97, now ~98/100 entries): Defence, Atomic Energy, Foreign Affairs, War & Peace, Railways, Highways, Airways, Currency, RBI, Banking, Insurance, Stock Exchanges, Census, Citizenship, Inter-state Trade, Corporation Tax, Customs.",
+        "List II — State List (originally 66, now ~59/61 entries): Public Order, Police, Public Health & Sanitation, Prisons, Local Government, Agriculture, Land, Water (subject to Entry 56 Union), Fisheries, Liquor, Betting & Gambling, Markets & Fairs, State GST (via Art. 246A).",
+        "List III — Concurrent List (originally 47, now 52 entries): Criminal Law & Procedure, Civil Procedure, Marriage & Divorce, Bankruptcy, Forests*, Protection of Wild Animals & Birds*, Education*, Weights & Measures*, Administration of Justice*, Electricity, Trade Unions, Economic & Social Planning, Population Control, Drugs & Poisons.",
+        "(*5 Subjects moved from State → Concurrent by 42nd Amendment Act 1976: Education, Forests, Weights & Measures, Protection of Wild Animals & Birds, Administration of Justice / Constitution of all courts except SC & HC.)",
+        "Residuary Powers (not in any list): Exclusively with Parliament under Article 248 (Entry 97, Union List)."
+      ],
+      "traps": [
+        "Public Health is STATE List; Electricity, Forests, Education & Marriage are CONCURRENT; Census, Insurance & Railways are UNION; Cooperation / Cooperative Societies are STATE; Cyber laws are RESIDUARY (Union)."
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Eighth Schedule — 22 Recognized Official Languages",
+      "articles": "Articles 344(1) & 351",
+      "addedOrAmendedBy": "Original 14 (1950) → +1 Sindhi (21st Amend, 1967) → +3 Konkani, Manipuri, Nepali (71st Amend, 1992) → +4 Bodo, Dogri, Maithili, Santhali (92nd Amend, 2003); Oriya→Odia (96th Amend, 2011)",
+      "summary": "Lists the 22 constitutionally recognized languages entitled to representation on the Official Languages Commission and enrichment of Hindi.",
+      "subDetails": [
+        "Original 14: Assamese, Bengali, Gujarati, Hindi, Kannada, Kashmiri, Malayalam, Marathi, Odia (Oriya), Punjabi, Sanskrit, Tamil, Telugu, Urdu.",
+        "Added by 21st Amendment (1967): Sindhi (15th).",
+        "Added by 71st Amendment (1992): Konkani, Manipuri, Nepali (16th–18th).",
+        "Added by 92nd Amendment (2003): Bodo, Dogri, Maithili, Santhali (19th–22nd)."
+      ],
+      "traps": [
+        "ENGLISH, Rajasthani, Bhojpuri, Tulu, Pali, Prakrit & Mizo are NOT in the 8th Schedule! Don't confuse 8th Schedule languages with Classical Languages (separate Ministry of Culture list: Tamil, Sanskrit, Kannada, Telugu, Malayalam, Odia + Marathi, Pali, Prakrit, Assamese, Bengali added Oct 2024!)."
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Ninth Schedule — Validation of Certain Acts & Regulations",
+      "articles": "Article 31B",
+      "addedOrAmendedBy": "Added by 1st Constitutional Amendment Act, 1951 (284 laws currently placed)",
+      "summary": "Created to shield land reform and zamindari abolition laws from being struck down for violating Fundamental Rights.",
+      "subDetails": [
+        "Originally gave blanket immunity from judicial review on FR grounds (Art. 14, 19, 31).",
+        "Waman Rao v. Union of India (1981): Laws placed in 9th Schedule after 24 April 1973 (Kesavananda Bharati date) are open to Basic Structure review.",
+        "I.R. Coelho v. State of Tamil Nadu (2007): 9-judge bench unanimously held NO blanket immunity — laws violating Art. 14, 15, 19, 21 (Golden Triangle / Basic Structure) can be struck down even if placed in 9th Schedule."
+      ],
+      "traps": [
+        "Not restricted strictly to land reforms — also contains reservation laws (e.g., TN 69% quota via 76th Amend) and other socio-economic Acts."
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Tenth Schedule — Anti-Defection Law",
+      "articles": "Articles 102(2) & 191(2)",
+      "addedOrAmendedBy": "Added by 52nd Amendment Act (1985); modified by 91st Amendment Act (2003)",
+      "summary": "Disqualification of MPs and MLAs/MLCs on grounds of political defection.",
+      "subDetails": [
+        "Grounds for disqualification: (1) Voluntarily giving up party membership; (2) Voting/abstaining contrary to party whip without prior permission & uncondoned within 15 days; (3) Independent member joining any political party; (4) Nominated member joining a political party AFTER 6 months of taking seat.",
+        "Exception — Merger (91st Amend deleted 1/3rd 'split'): Protected if 2/3rd of legislature party agrees to merge with another party.",
+        "Exemption: Presiding Officer (Speaker/Chairman) resigning party upon election and rejoining after demitting office.",
+        "Deciding Authority: Presiding Officer of the House (subject to judicial review — Kihoto Hollohan 1992!).",
+        "Time limit: Keisham Meghachandra Singh (2020) — SC recommended Speaker decide within 3 months unless extraordinary circumstances."
+      ],
+      "traps": [
+        "NO minimum time limit is written in the text of the 10th Schedule! Nominated member CAN join a party WITHIN 6 months without disqualification. 1/3rd split exception NO longer exists (repealed by 91st Amend 2003)."
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Eleventh Schedule — Powers & Responsibilities of Panchayats (29 Subjects)",
+      "articles": "Article 243G",
+      "addedOrAmendedBy": "Added by 73rd Constitutional Amendment Act, 1992 (in force 24 April 1993)",
+      "summary": "Lists 29 functional matters over which State Legislatures may endow Panchayati Raj Institutions (PRIs) with powers.",
+      "subDetails": [
+        "1. Agriculture & agri extension | 2. Land improvement, consolidation & soil conservation | 3. Minor irrigation & watershed | 4. Animal husbandry, dairying & poultry | 5. Fisheries",
+        "6. Social & farm forestry | 7. Minor forest produce | 8. Small scale industries (incl. food processing) | 9. Khadi, village & cottage industries | 10. Rural housing",
+        "11. Drinking water | 12. Fuel and fodder | 13. Roads, culverts, bridges, ferries, waterways | 14. Rural electrification | 15. Non-conventional energy sources",
+        "16. Poverty alleviation programme | 17. Education (primary & secondary) | 18. Technical training & vocational ed | 19. Adult & non-formal education | 20. Libraries",
+        "21. Cultural activities | 22. Markets and fairs | 23. Health & sanitation (incl. hospitals, PHC) | 24. Family welfare | 25. Women & child development",
+        "26. Social welfare (handicapped, mentally challenged) | 27. Welfare of weaker sections (SC/ST) | 28. Public Distribution System (PDS) | 29. Maintenance of community assets."
+      ],
+      "traps": [
+        "11th Schedule has 29 subjects (NOT mandatory devolution — State Legislature 'may' endow!). Notice Law & Order/Police and Higher Education are NOT in the 11th Schedule."
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Twelfth Schedule — Powers & Responsibilities of Municipalities (18 Subjects)",
+      "articles": "Article 243W",
+      "addedOrAmendedBy": "Added by 74th Constitutional Amendment Act, 1992 (in force 1 June 1993)",
+      "summary": "Lists 18 functional matters assigned to Urban Local Bodies (Municipal Corporations, Municipal Councils, Nagar Panchayats).",
+      "subDetails": [
+        "1. Urban planning (incl. town planning) | 2. Regulation of land-use & construction | 3. Planning for economic & social development | 4. Roads and bridges | 5. Water supply (domestic, industrial, commercial)",
+        "6. Public health, sanitation, conservancy & solid waste | 7. Fire services | 8. Urban forestry, environment & ecology | 9. Safeguarding interests of weaker sections | 10. Slum improvement & upgradation",
+        "11. Urban poverty alleviation | 12. Urban amenities (parks, gardens, playgrounds) | 13. Cultural, educational & aesthetic aspects | 14. Burials, cremations & electric crematoriums | 15. Cattle pounds; cruelty to animals",
+        "16. Vital statistics (births & deaths registration) | 17. Public amenities (street lighting, parking, bus stops, conveniences) | 18. Regulation of slaughterhouses & tanneries."
+      ],
+      "traps": [
+        "Fire services, Burial grounds, Vital statistics (births/deaths), Urban forestry, Slaughterhouses & Town planning are classic 12th Schedule subjects (18 total vs 29 in 11th!)."
+      ]
+    }
+  ]
+}
