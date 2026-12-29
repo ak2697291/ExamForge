@@ -92,12 +92,15 @@ export async function hydrateSqliteFromSupabase() {
   }
 
   try {
-    const [customQs, papers, paperQs, attempts, attemptAnswers] = await Promise.all([
+    const [customQs, papers, paperQs, attempts, attemptAnswers, userStateRows, savedNotes, savedDiagrams] = await Promise.all([
       fetchAllRows('ef_questions_custom'),
       fetchAllRows('ef_papers', 'created_at.asc'),
       fetchAllRows('ef_paper_questions'),
       fetchAllRows('ef_attempts', 'started_at.asc'),
       fetchAllRows('ef_attempt_answers'),
+      fetchAllRows('ef_user_state').catch(() => []),
+      fetchAllRows('ef_saved_notes', 'created_at.desc').catch(() => []),
+      fetchAllRows('ef_saved_diagrams', 'created_at.desc').catch(() => []),
     ]);
 
     runInTransaction((db) => {
@@ -228,6 +231,60 @@ export async function hydrateSqliteFromSupabase() {
         }
       }
 
+      if (userStateRows.length) {
+        const stStmt = db.prepare(`
+          INSERT INTO user_state (state_key, value_json, updated_at)
+          VALUES (?, ?, ?)
+          ON CONFLICT(state_key) DO UPDATE SET
+            value_json = excluded.value_json,
+            updated_at = excluded.updated_at
+        `);
+        for (const r of userStateRows) {
+          stStmt.run(
+            r.state_key,
+            typeof r.value_json === 'string' ? r.value_json : JSON.stringify(r.value_json ?? {}),
+            r.updated_at || new Date().toISOString()
+          );
+        }
+      }
+
+      if (savedNotes.length) {
+        const nStmt = db.prepare(`
+          INSERT INTO saved_notes (id, edition_title, focus_area, executive_summary, analysis_json, created_at)
+          VALUES (?, ?, ?, ?, ?, ?)
+          ON CONFLICT(id) DO UPDATE SET
+            edition_title = excluded.edition_title,
+            focus_area = excluded.focus_area,
+            executive_summary = excluded.executive_summary,
+            analysis_json = excluded.analysis_json
+        `);
+        for (const n of savedNotes) {
+          nStmt.run(
+            n.id,
+            n.edition_title,
+            n.focus_area || '',
+            n.executive_summary || '',
+            typeof n.analysis_json === 'string' ? n.analysis_json : JSON.stringify(n.analysis_json ?? {}),
+            n.created_at || new Date().toISOString()
+          );
+        }
+      }
+
+      if (savedDiagrams.length) {
+        const dStmt = db.prepare(`
+          INSERT INTO saved_diagrams (id, title, style, track, svg, created_at)
+          VALUES (?, ?, ?, ?, ?, ?)
+          ON CONFLICT(id) DO UPDATE SET
+            title = excluded.title,
+            style = excluded.style,
+            track = excluded.track,
+            svg = excluded.svg
+        `);
+        for (const d of savedDiagrams) {
+          dStmt.run(d.id, d.title, d.style || 'auto', d.track || 'upsc', d.svg, d.created_at || new Date().toISOString());
+        }
+      }
+
       // Recompute served/attempted/correct counts cleanly from restored history
       db.exec(`
         UPDATE questions SET
@@ -246,13 +303,16 @@ export async function hydrateSqliteFromSupabase() {
     });
 
     console.log(
-      `[Supabase] Hydrated SQLite cleanly: ${papers.length} papers, ${attempts.length} attempts, ${customQs.length} custom/edited Qs.`
+      `[Supabase] Hydrated SQLite cleanly: ${papers.length} papers, ${attempts.length} attempts, ${customQs.length} custom/edited Qs, ${userStateRows.length} state keys, ${savedNotes.length} notes, ${savedDiagrams.length} diagrams.`
     );
     return {
       configured: true,
       papers: papers.length,
       attempts: attempts.length,
       customQuestions: customQs.length,
+      stateKeys: userStateRows.length,
+      savedNotes: savedNotes.length,
+      savedDiagrams: savedDiagrams.length,
     };
   } catch (err) {
     console.error('[Supabase] Hydration warning (continuing with local SQLite):', err.message);
@@ -386,5 +446,88 @@ export async function deletePaperFromSupabase(paperId) {
     await sbFetch(`ef_papers?id=eq.${encodeURIComponent(paperId)}`, { method: 'DELETE' });
   } catch (err) {
     console.warn('[Supabase] deletePaper error:', err.message);
+  }
+}
+
+/* ==================== UNIFIED CLOUD STATE (ef_user_state, ef_saved_notes, ef_saved_diagrams) ==================== */
+
+export async function syncUserStateToSupabase(stateKey, valueObj) {
+  if (!isSupabaseConfigured()) return;
+  try {
+    await sbFetch('ef_user_state?on_conflict=state_key', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: [
+        {
+          state_key: stateKey,
+          value_json: valueObj ?? {},
+          updated_at: new Date().toISOString(),
+        },
+      ],
+    });
+  } catch (err) {
+    console.warn('[Supabase] syncUserState error:', err.message);
+  }
+}
+
+export async function syncSavedNoteToSupabase(note) {
+  if (!isSupabaseConfigured() || !note?.id) return;
+  try {
+    await sbFetch('ef_saved_notes?on_conflict=id', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: [
+        {
+          id: note.id,
+          edition_title: note.editionTitle || note.edition_title || 'Daily Edition',
+          focus_area: note.focusArea || note.focus_area || '',
+          executive_summary: note.executiveSummary || note.executive_summary || '',
+          analysis_json: note.analysis || note.analysis_json || {},
+          created_at: note.createdAt || note.created_at || new Date().toISOString(),
+        },
+      ],
+    });
+  } catch (err) {
+    console.warn('[Supabase] syncSavedNote error:', err.message);
+  }
+}
+
+export async function deleteSavedNoteFromSupabase(noteId) {
+  if (!isSupabaseConfigured()) return;
+  try {
+    await sbFetch(`ef_saved_notes?id=eq.${encodeURIComponent(noteId)}`, { method: 'DELETE' });
+  } catch (err) {
+    console.warn('[Supabase] deleteSavedNote error:', err.message);
+  }
+}
+
+export async function syncSavedDiagramToSupabase(diagram) {
+  if (!isSupabaseConfigured() || !diagram?.id) return;
+  try {
+    await sbFetch('ef_saved_diagrams?on_conflict=id', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: [
+        {
+          id: diagram.id,
+          title: diagram.title || 'Diagram',
+          style: diagram.style || 'auto',
+          track: diagram.track || 'upsc',
+          svg: diagram.svg,
+          created_at: diagram.createdAt || diagram.created_at || new Date().toISOString(),
+        },
+      ],
+    });
+  } catch (err) {
+    console.warn('[Supabase] syncSavedDiagram error:', err.message);
+  }
+}
+
+export async function deleteSavedDiagramFromSupabase(diagramId) {
+  if (!isSupabaseConfigured()) return;
+  try {
+    await sbFetch(`ef_saved_diagrams?id=eq.${encodeURIComponent(diagramId)}`, { method: 'DELETE' });
+  } catch (err) {
+    console.warn('[Supabase] deleteSavedDiagram error:', err.message);
   }
 }

@@ -1,0 +1,358 @@
+{
+  "examId": "upsc-prelims-gs1",
+  "subjectId": "upsc_history_ancient_med",
+  "subjectName": "Ancient, Medieval History & Art-Culture",
+  "subjectNameHi": "प्राचीन, मध्यकालीन इतिहास एवं कला-संस्कृति",
+  "overview": "Ancient and Medieval History along with Art & Culture contribute consistently to UPSC Prelims through factual-conceptual integration, especially from Buddhism, Mauryan-Gupta age, temple architecture, Bhakti-Sufi traditions and Sangam culture. UPSC increasingly asks analytical factual questions involving chronology, cultural diffusion, inscriptions, architecture styles, trade routes and religious philosophies rather than isolated memorization. For Mains, themes like urbanization, state formation, socio-religious movements, cultural synthesis and continuity-change in Indian civilization remain highly relevant across GS-I and Essay.",
+  "generatedAt": "2026-12-29T15:39:07.729Z",
+  "topics": [
+    {
+      "topicId": "his_pre_ivc_vedic",
+      "title": "Prehistory, Indus Valley Civilization, Vedic Era & Mahajanapadas",
+      "titleHi": "प्रागैतिहासिक काल, सिंधु घाटी सभ्यता, वैदिक युग एवं महाजनपद",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "This segment explains the transition from hunting-gathering communities to urban civilization and territorial states in ancient India. UPSC frequently tests chronology, archaeological sites, features of Harappan urbanization, Vedic society and political evolution from tribal assemblies to Mahajanapadas. Questions are often framed through comparison between Harappan and Vedic cultures, location-based archaeology and religious-social transformations. Understanding economic shifts such as iron use, agriculture and trade is crucial for both Prelims and Mains.",
+      "keyPoints": [
+        "Palaeolithic tools discovered at Soan Valley, Bhimbetka and Hunsgi; Bhimbetka caves are UNESCO World Heritage Site.",
+        "Neolithic sites: Mehrgarh (earliest agriculture), Burzahom (pit dwellings), Chirand and Daojali Hading.",
+        "Harappan civilization dated approximately 2600–1900 BCE; major sites include Harappa, Mohenjo-daro, Dholavira, Lothal, Rakhigarhi and Kalibangan.",
+        "Dholavira in Gujarat had sophisticated water reservoirs and signboard inscription; excavated by R.S. Bisht.",
+        "Lothal had dockyard evidence indicating maritime trade with Mesopotamia; Mesopotamian texts mention Meluhha.",
+        "Rig Veda is the oldest Vedic text; later Vedic period saw expansion into Ganga-Yamuna doab and increasing iron use.",
+        "Sabha and Samiti were important tribal assemblies in Rig Vedic polity; Vidatha had socio-religious functions.",
+        "Varna system became rigid in Later Vedic phase; emergence of Janapadas and Mahajanapadas around 6th century BCE.",
+        "Sixteen Mahajanapadas mentioned in Anguttara Nikaya; Magadha rose due to iron ore, elephants and riverine routes.",
+        "Punch-marked coins and Northern Black Polished Ware (NBPW) symbolize second urbanization."
+      ],
+      "formulasOrRules": [
+        "Harappan chronology rule: Early Harappan → Mature Harappan → Late Harappan.",
+        "Rig Vedic geography centered on Sapta-Sindhu; Later Vedic expansion toward eastern Ganga plains.",
+        "Urbanization indicators: planned drainage + standardized weights + craft specialization + long-distance trade.",
+        "Mahajanapada evolution rule: tribe (jana) → territory (janapada) → state formation."
+      ],
+      "landmarkFacts": [
+        "Dholavira added to UNESCO World Heritage List in 2021.",
+        "Kalibangan shows ploughed field evidence.",
+        "Rakhigarhi is among the largest Harappan sites in India.",
+        "Painted Grey Ware associated with Later Vedic culture.",
+        "Iron technology accelerated agriculture in Ganga plains after 1000 BCE.",
+        "Taxila was a major educational and trade center in Gandhara region."
+      ],
+      "commonTraps": [
+        "Assuming horse evidence is widespread in Harappan civilization; evidence is limited and debated.",
+        "Confusing dockyard of Lothal with Dholavira’s reservoirs.",
+        "Treating Rig Vedic society as fully urbanized and caste-rigid.",
+        "Mixing Painted Grey Ware with Northern Black Polished Ware chronology."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Harappan Civilization",
+          "Vedic Civilization"
+        ],
+        "rows": [
+          [
+            "Economy",
+            "Urban trade-based",
+            "Pastoral-agricultural"
+          ],
+          [
+            "Writing",
+            "Undeciphered script",
+            "Oral Vedic tradition"
+          ],
+          [
+            "Political structure",
+            "Urban civic organization",
+            "Tribal monarchy and assemblies"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Stone Age communities develop tools and fire use.",
+        "Step 2: Neolithic revolution introduces agriculture and settlements.",
+        "Step 3: Harappan urbanization emerges with trade and planned cities.",
+        "Step 4: Post-Harappan transition leads to Vedic society and Mahajanapada states."
+      ],
+      "mainsAngle": "GS-I linkage: Urbanization and socio-political transition in ancient India. Analytical angle: Compare Harappan urbanism with Later Vedic agrarian expansion and explain how ecological factors shaped state formation.",
+      "flashcards": [
+        {
+          "front": "Which Harappan site is famous for a dockyard?",
+          "back": "Lothal in Gujarat."
+        },
+        {
+          "front": "Which text mentions the sixteen Mahajanapadas?",
+          "back": "Anguttara Nikaya."
+        },
+        {
+          "front": "What was the main political assembly in Rig Vedic period?",
+          "back": "Sabha and Samiti."
+        }
+      ],
+      "diagramPrompt": "Create a timeline map showing Stone Age phases, major Harappan sites, Vedic expansion from Sapta-Sindhu to Ganga plains and Mahajanapadas with trade routes."
+    },
+    {
+      "topicId": "his_buddh_jain_maurya",
+      "title": "Buddhism, Jainism, Mauryas, Post-Mauryan, Guptas & Sangam Age",
+      "titleHi": "बौद्ध धर्म, जैन धर्म, मौर्य, उत्तर-मौर्य, गुप्त एवं संगम युग",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "This topic covers the age of heterodox religions, imperial state formation and classical cultural florescence in ancient India. UPSC repeatedly asks about Buddhist councils, Jain doctrines, Ashokan inscriptions, Gupta achievements, Indo-Greek-Kushana interactions and Sangam literature. The section is highly interdisciplinary involving polity, religion, economy, art and foreign trade. Chronology and cultural diffusion are especially important for elimination-based Prelims questions.",
+      "keyPoints": [
+        "Mahavira was the 24th Tirthankara; Jainism emphasized ahimsa, aparigraha and anekantavada.",
+        "Gautama Buddha attained enlightenment at Bodh Gaya and delivered first sermon at Sarnath.",
+        "Fourth Buddhist Council under Kanishka associated with Mahayana Buddhism and Kashmir.",
+        "Chandragupta Maurya founded Mauryan Empire around 321 BCE with Chanakya’s support.",
+        "Arthashastra attributed to Kautilya discusses statecraft, taxation and espionage.",
+        "Ashoka’s Major Rock Edict XIII describes Kalinga war and Dhamma policy.",
+        "Brahmi script deciphered by James Prinsep in 1837.",
+        "Kushanas under Kanishka promoted Silk Route trade and Gandhara art.",
+        "Gupta period associated with Sanskrit literature, Nalanda, Aryabhata and Ajanta paintings.",
+        "Sangam literature includes Ettuthokai and Pattuppattu; ports like Puhar engaged in Roman trade."
+      ],
+      "formulasOrRules": [
+        "Buddhist chronology rule: Birth at Lumbini → Enlightenment at Bodh Gaya → First sermon at Sarnath → Mahaparinirvana at Kushinagar.",
+        "Mauryan administration model: centralized bureaucracy + provinces + espionage + taxation.",
+        "Gupta golden age indicators: science + Sanskrit literature + temple architecture + gold coinage.",
+        "Sangam economy formula: agriculture + inland trade + maritime trade."
+      ],
+      "landmarkFacts": [
+        "Ashokan inscriptions found at Shahbazgarhi and Mansehra in Kharosthi script.",
+        "Junagarh inscription of Rudradaman is earliest extensive Sanskrit inscription.",
+        "Allahabad Pillar inscription composed by Harisena praises Samudragupta.",
+        "Fa-Hien visited during Chandragupta II’s reign.",
+        "Huen Tsang visited during Harshavardhana’s reign.",
+        "Amaravati school associated with white marble Buddhist sculptures."
+      ],
+      "commonTraps": [
+        "Confusing Mahayana with Hinayana doctrinal features.",
+        "Attributing Arthashastra to Ashoka instead of Kautilya.",
+        "Mixing Gandhara art with indigenous Mathura school features.",
+        "Assuming all Gupta rulers practiced Buddhism; most patronized Brahmanism."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Buddhism",
+          "Jainism"
+        ],
+        "rows": [
+          [
+            "Core doctrine",
+            "Middle Path",
+            "Extreme asceticism"
+          ],
+          [
+            "Language",
+            "Pali",
+            "Prakrit/Ardhamagadhi"
+          ],
+          [
+            "Liberation path",
+            "Eightfold Path",
+            "Three Jewels"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Rise of urbanization and social unrest in 6th century BCE.",
+        "Step 2: Emergence of Buddhism and Jainism as heterodox movements.",
+        "Step 3: Mauryan political unification under Chandragupta and Ashoka.",
+        "Step 4: Cultural synthesis during Kushana, Gupta and Sangam periods."
+      ],
+      "mainsAngle": "GS-I linkage: Religious movements and imperial integration. Analytical angle: Evaluate Ashoka’s Dhamma as a political and ethical instrument for imperial governance.",
+      "flashcards": [
+        {
+          "front": "Which Mauryan ruler issued Rock Edict XIII?",
+          "back": "Ashoka."
+        },
+        {
+          "front": "Who deciphered the Brahmi script?",
+          "back": "James Prinsep in 1837."
+        },
+        {
+          "front": "Which Buddhist council is associated with Kanishka?",
+          "back": "Fourth Buddhist Council."
+        }
+      ],
+      "diagramPrompt": "Design a civilization wheel linking Buddhism-Jainism origins, Mauryan Empire map, Ashokan edicts, Silk Route connections, Gupta achievements and Sangam ports."
+    },
+    {
+      "topicId": "his_medieval_bhakti",
+      "title": "Early Medieval, Cholas, Delhi Sultanate, Vijayanagara, Mughals & Bhakti-Sufi",
+      "titleHi": "प्रारंभिक मध्यकाल, चोल, दिल्ली सल्तनत, विजयनगर, मुगल एवं भक्ति-सूफी आंदोलन",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "This section examines political transformations, regional kingdoms, agrarian expansion and socio-religious movements in medieval India. UPSC focuses on Chola administration, Sultanate institutions, Mughal mansabdari, Vijayanagara economy and Bhakti-Sufi philosophies. Questions often combine architecture, administration and cultural synthesis. Chronological clarity and regional mapping are essential for scoring in Prelims.",
+      "keyPoints": [
+        "Tripartite struggle involved Gurjara-Pratiharas, Palas and Rashtrakutas for Kannauj.",
+        "Cholas under Rajaraja I and Rajendra I developed strong naval power and local self-government.",
+        "Uttaramerur inscriptions describe Chola village administration and Kudavolai system.",
+        "Delhi Sultanate dynasties: Slave, Khalji, Tughlaq, Sayyid and Lodi.",
+        "Alauddin Khalji introduced market control reforms and branding of horses (dagh).",
+        "Muhammad bin Tughlaq shifted capital from Delhi to Daulatabad.",
+        "Vijayanagara founded in 1336 by Harihara and Bukka with support of Vidyaranya.",
+        "Battle of Talikota in 1565 weakened Vijayanagara Empire.",
+        "Akbar introduced Mansabdari system and Sulh-i-Kul policy.",
+        "Bhakti saints included Ramanuja, Kabir, Chaitanya and Mirabai; Sufi silsilas included Chishti and Suhrawardi."
+      ],
+      "formulasOrRules": [
+        "Delhi Sultanate sequence: Slave → Khalji → Tughlaq → Sayyid → Lodi.",
+        "Mughal mansabdari formula: zat rank determines status; sawar rank determines cavalry quota.",
+        "Bhakti movement core: devotion over ritualism and caste hierarchy.",
+        "Vijayanagara economy model: irrigation + temple economy + horse trade."
+      ],
+      "landmarkFacts": [
+        "Ibn Battuta visited during Muhammad bin Tughlaq’s reign.",
+        "Amir Khusrau associated with Alauddin Khalji’s court.",
+        "Ain-i-Akbari written by Abul Fazl.",
+        "Krishnadevaraya authored Amuktamalyada.",
+        "Nayanars and Alvars promoted devotional Shaivism and Vaishnavism in South India.",
+        "Babur defeated Ibrahim Lodi in First Battle of Panipat in 1526."
+      ],
+      "commonTraps": [
+        "Confusing Iqta system with Jagirdari system.",
+        "Attributing Sulh-i-Kul to Aurangzeb instead of Akbar.",
+        "Mixing Chola temple architecture with Nagara style features.",
+        "Treating Bhakti movement as uniform across regions and sects."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Delhi Sultanate",
+          "Mughal Empire"
+        ],
+        "rows": [
+          [
+            "Administrative basis",
+            "Iqta system",
+            "Mansabdari-Jagirdari"
+          ],
+          [
+            "Architecture",
+            "Arches and domes begin",
+            "Perso-Indian synthesis matures"
+          ],
+          [
+            "Revenue system",
+            "Variable and military-centered",
+            "Zabt and Dahsala reforms"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Rise of regional kingdoms in early medieval India.",
+        "Step 2: Turkish invasions establish Delhi Sultanate.",
+        "Step 3: Vijayanagara and Bahmani powers dominate Deccan.",
+        "Step 4: Mughal consolidation and Bhakti-Sufi cultural synthesis emerge."
+      ],
+      "mainsAngle": "GS-I linkage: Cultural synthesis and state formation in medieval India. Analytical angle: Discuss how Bhakti and Sufi traditions challenged social hierarchies while promoting regional cultures.",
+      "flashcards": [
+        {
+          "front": "Which inscription explains Chola local self-government?",
+          "back": "Uttaramerur inscription."
+        },
+        {
+          "front": "Who founded the Vijayanagara Empire?",
+          "back": "Harihara and Bukka in 1336."
+        },
+        {
+          "front": "What was Akbar’s policy of universal tolerance called?",
+          "back": "Sulh-i-Kul."
+        }
+      ],
+      "diagramPrompt": "Illustrate a layered medieval India map showing Cholas, Delhi Sultanate, Vijayanagara, Mughal expansion and major Bhakti-Sufi centers."
+    },
+    {
+      "topicId": "his_art_culture",
+      "title": "Temple Architecture, Sculptural Art, Paintings, Dances, Music & Literature",
+      "titleHi": "मंदिर वास्तुकला, मूर्तिकला, चित्रकला, नृत्य, संगीत एवं साहित्य",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Art and Culture is among the highest-scoring yet unpredictable areas in UPSC Prelims because questions are highly visual, conceptual and elimination-oriented. UPSC repeatedly asks temple architecture styles, classical dances, schools of painting, musical traditions, UNESCO tags and literary works. Understanding stylistic features, chronology and patron dynasties is more important than isolated memorization. Integration of religion, polity and regional culture is central to this section.",
+      "keyPoints": [
+        "Nagara style temples feature curvilinear shikhara; prominent in North India.",
+        "Dravida style temples have pyramidal vimana and gopuram; Brihadeshwara Temple built by Rajaraja I.",
+        "Vesara style combines Nagara and Dravida elements; associated with Deccan dynasties.",
+        "Gandhara art shows Greco-Roman influence while Mathura school is indigenous and red sandstone-based.",
+        "Ajanta paintings depict Jataka tales; Ellora includes Buddhist, Jain and Hindu caves.",
+        "Natyashastra authored by Bharata Muni forms foundation of Indian classical dance and drama.",
+        "Eight classical dances recognized by Sangeet Natak Akademi originally expanded to nine with inclusion of Chhau.",
+        "Hindustani music evolved in North India; Carnatic music flourished in South India.",
+        "Sangam literature written mainly in Tamil under patronage of Chera, Chola and Pandya rulers.",
+        "UNESCO heritage monuments frequently asked: Konark, Hampi, Mahabalipuram, Khajuraho and Pattadakal."
+      ],
+      "formulasOrRules": [
+        "Temple architecture rule: Nagara = shikhara; Dravida = vimana; Vesara = hybrid.",
+        "Painting chronology: Ajanta murals → Mughal miniatures → Rajput schools → Company paintings.",
+        "Classical dance identification rule: costume + mudra + region + musical base.",
+        "Sculpture distinction: Gandhara = grey schist + realism; Mathura = red sandstone + spiritual symbolism."
+      ],
+      "landmarkFacts": [
+        "Brihadeshwara Temple is UNESCO World Heritage Site.",
+        "Konark Sun Temple built by Narasimhadeva I of Eastern Ganga dynasty.",
+        "Sittanavasal paintings belong to Jain theme in Tamil Nadu.",
+        "Abhinavabharati commentary written by Abhinavagupta on Natyashastra.",
+        "Tansen was one of Akbar’s Navaratnas.",
+        "Kalidasa authored Abhijnanasakuntalam and Meghaduta."
+      ],
+      "commonTraps": [
+        "Confusing Nagara shikhara with Dravida vimana.",
+        "Mixing Kathakali with Mohiniyattam costumes and regions.",
+        "Attributing Ajanta caves to Gupta period alone; phases span multiple dynasties.",
+        "Confusing Gandhara Buddhist realism with Mathura symbolic style."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Nagara Style",
+          "Dravida Style"
+        ],
+        "rows": [
+          [
+            "Tower",
+            "Curvilinear shikhara",
+            "Pyramidal vimana"
+          ],
+          [
+            "Region",
+            "North India",
+            "South India"
+          ],
+          [
+            "Entrance",
+            "Generally modest gateways",
+            "Large gopurams"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Early rock-cut cave traditions emerge.",
+        "Step 2: Temple architecture diversifies into Nagara, Dravida and Vesara styles.",
+        "Step 3: Sculpture and painting schools evolve under dynastic patronage.",
+        "Step 4: Classical music, dance and literature shape India’s cultural identity."
+      ],
+      "mainsAngle": "GS-I linkage: Indian culture and heritage. Analytical angle: Explain how temple architecture reflected political authority, regional identity and socio-economic organization in ancient and medieval India.",
+      "flashcards": [
+        {
+          "front": "Which temple is called the ‘Big Temple’ of Tamil Nadu?",
+          "back": "Brihadeshwara Temple at Thanjavur."
+        },
+        {
+          "front": "Which school of art used grey schist stone and Greco-Roman influence?",
+          "back": "Gandhara school."
+        },
+        {
+          "front": "Who wrote the Natyashastra?",
+          "back": "Bharata Muni."
+        }
+      ],
+      "diagramPrompt": "Generate a visual atlas comparing Nagara, Dravida and Vesara temples with inserts of Ajanta paintings, Gandhara-Mathura sculptures, classical dances and literary timelines."
+    }
+  ]
+}

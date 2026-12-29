@@ -6,14 +6,15 @@
   <meta name="theme-color" content="#3730a3" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>ExamForge — UP TGT Commerce AI Paper Generator & Analytics</title>
+  <title>ExamForge — UP TGT & UPSC AI Preparation Platform</title>
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/upsc.css" />
 </head>
 <body>
   <div id="app">
     <!-- Top Navigation Bar (hidden during focused print) -->
     <header class="topbar no-print" id="mainHeader">
-      <div class="brand" onclick="App.navigate('dashboard')">
+      <div class="brand" onclick="App.goHome()">
         <div class="brand-logo">EF</div>
         <div>
           <div class="brand-title">ExamForge</div>
@@ -21,18 +22,17 @@
         </div>
       </div>
 
-      <nav class="nav-tabs" id="mainNav">
-        <button class="nav-btn active" data-view="dashboard" onclick="App.navigate('dashboard')">Overview</button>
-        <button class="nav-btn" data-view="gs2026" onclick="App.navigate('gs2026')">GS 2026 Special</button>
-        <button class="nav-btn" data-view="studio" onclick="App.navigate('studio')">Generate Paper</button>
-        <button class="nav-btn" data-view="theory" onclick="App.navigate('theory')">Theory & Formulas</button>
-        <button class="nav-btn" data-view="bank" onclick="App.navigate('bank')">Question Bank</button>
-        <button class="nav-btn" data-view="analytics" onclick="App.navigate('analytics')" id="navAnalyticsBtn">Test Analysis</button>
-      </nav>
+      <!-- DUAL-TRACK TOGGLE: UP TGT ⇄ UPSC -->
+      <div class="track-toggle" id="trackToggle" role="tablist" aria-label="Switch Exam Track">
+        <button class="track-btn uptgt active" id="trackBtnUptgt" onclick="App.switchTrack('uptgt')">UP TGT</button>
+        <button class="track-btn upsc" id="trackBtnUpsc" onclick="App.switchTrack('upsc')">UPSC CSE</button>
+      </div>
+
+      <nav class="nav-tabs" id="mainNav"></nav>
 
       <div class="topbar-right">
         <select id="examSwitcher" class="exam-select" onchange="App.switchExam(this.value)" title="Extensible Exam Registry"></select>
-        <span class="ai-pill" id="aiStatusPill" title="Azure OpenAI GPT-5 Status">AI: Checking...</span>
+        <span class="ai-pill" id="aiStatusPill" title="Azure OpenAI GPT-5 & Cloud Status">AI: Checking...</span>
       </div>
     </header>
 
@@ -41,6 +41,12 @@
 
     <!-- Main Dynamic View Container -->
     <main id="viewContainer" class="main-container"></main>
+
+    <!-- Global Floating Multi-Agent AI Assistant Drawer & Button -->
+    <div id="aiDrawerHost" class="no-print"></div>
+    <button class="ai-fab no-print" id="aiFabBtn" onclick="Tools.toggleAiDrawer()" title="ExamForge Multi-Agent AI Mentor (Web, Wikipedia, Google News, Screenshots)">
+      🤖 <span>ExamForge AI</span>
+    </button>
   </div>
 
   <script src="/app.js" type="module"></script>

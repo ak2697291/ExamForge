@@ -1,0 +1,362 @@
+{
+  "examId": "upsc-prelims-gs1",
+  "subjectId": "upsc_geography",
+  "subjectName": "Geography (World, Physical & Indian)",
+  "subjectNameHi": "भूगोल (विश्व, भौतिक एवं भारत)",
+  "overview": "UPSC Geography in Prelims increasingly integrates physical geography concepts with current affairs such as cyclones, tectonic hazards, ocean currents, Arctic routes, mapping disputes and monsoon variability. Questions are highly map-oriented and concept-driven, especially from climatology, Indian physiography, plate tectonics, oceanography and resource distribution. In Mains, Geography overlaps strongly with GS-I, GS-III, disaster management, environment, agriculture, water security and regional planning, demanding diagram-based analytical answers.",
+  "generatedAt": "2026-12-29T15:39:04.825Z",
+  "topics": [
+    {
+      "topicId": "geo_geomorph_ocean",
+      "title": "Geomorphology, Plate Tectonics, Landforms, Oceanography, Currents & Tides",
+      "titleHi": "भूरूप विज्ञान, प्लेट विवर्तनिकी, स्थलरूप, महासागर विज्ञान, धाराएँ एवं ज्वार",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Geomorphology explains the origin and evolution of Earth's landforms through endogenic and exogenic forces. UPSC frequently tests plate boundaries, earthquakes, volcanoes, ocean currents, tides, tsunami mechanism and associated landforms through conceptual MCQs and map-based questions. Oceanography has become important due to climate change, blue economy and geopolitics. Understanding interlinkages among tectonics, ocean currents and climate is essential for both Prelims and GS-I Mains.",
+      "keyPoints": [
+        "Alfred Wegener proposed Continental Drift Theory in 1912; Pangaea split into Laurasia and Gondwanaland.",
+        "Plate tectonics explains lithospheric movement through convection currents in asthenosphere.",
+        "Divergent boundaries create mid-ocean ridges; convergent boundaries create trenches and volcanic arcs.",
+        "Pacific Ring of Fire contains around 75% of active volcanoes and major earthquake zones.",
+        "P-waves travel through solids and liquids; S-waves travel only through solids, proving liquid outer core.",
+        "Mohorovicic Discontinuity separates crust and mantle; Gutenberg separates mantle and outer core.",
+        "Warm ocean currents raise coastal temperatures while cold currents promote desert formation and fisheries.",
+        "Tides are caused mainly by gravitational pull of Moon and Sun; Spring tides occur during syzygy.",
+        "Tsunamis have long wavelengths and high speed in deep oceans but destructive height near coasts.",
+        "Coral reefs thrive between 30°N and 30°S in shallow, warm and saline waters."
+      ],
+      "formulasOrRules": [
+        "Law of Buys Ballot: In Northern Hemisphere, wind blows with low pressure on left side.",
+        "Earthquake focus is the origin point inside Earth; epicentre lies vertically above it.",
+        "Young Fold Mountains are tectonically active and geologically unstable.",
+        "Ocean currents rotate clockwise in Northern Hemisphere and anticlockwise in Southern Hemisphere due to Coriolis force."
+      ],
+      "landmarkFacts": [
+        "Mid-Atlantic Ridge is the world's longest mountain chain.",
+        "Mariana Trench is the deepest oceanic trench in Pacific Ocean.",
+        "Krakatoa eruption of 1883 triggered destructive tsunamis.",
+        "Indian Ocean Tsunami occurred on 26 December 2004 due to Sumatra-Andaman megathrust earthquake.",
+        "Barren Island in Andaman Sea is India's only active volcano.",
+        "El Nino weakens Peru Current upwelling and affects global fisheries.",
+        "Suez Canal connects Mediterranean Sea with Red Sea."
+      ],
+      "commonTraps": [
+        "S-waves do not travel through liquids; many options wrongly mention gases only.",
+        "Tsunamis are not caused by ordinary tides or surface winds.",
+        "Cold currents increase fisheries due to nutrient-rich upwelling, not warm currents.",
+        "Transform boundaries mainly produce earthquakes, not volcanoes."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Plate Boundary",
+            "Divergent: plates move apart",
+            "Convergent: plates collide"
+          ],
+          [
+            "Seismic Wave",
+            "P-wave: passes through solid and liquid",
+            "S-wave: passes only through solid"
+          ],
+          [
+            "Ocean Current",
+            "Warm current raises coastal temperature",
+            "Cold current promotes fog and fisheries"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Heat inside Earth generates convection currents in mantle",
+        "Step 2: Lithospheric plates move and interact at boundaries",
+        "Step 3: Earthquakes, volcanism and mountain building occur",
+        "Step 4: Weathering, erosion and deposition shape final landforms"
+      ],
+      "mainsAngle": "GS-I: Discuss how plate tectonics explains the distribution of earthquakes, volcanoes and fold mountains. Use diagrams, hazard mitigation and tsunami preparedness as way forward.",
+      "flashcards": [
+        {
+          "front": "Which seismic wave cannot travel through liquid outer core?",
+          "back": "S-wave"
+        },
+        {
+          "front": "What type of plate boundary forms the Himalayas?",
+          "back": "Convergent continental-continental boundary"
+        },
+        {
+          "front": "Why are western coasts of continents often deserts?",
+          "back": "Influence of cold ocean currents and subsiding air"
+        }
+      ],
+      "diagramPrompt": "Cross-sectional labeled diagram showing Earth's layers, convection currents, plate boundaries, volcanoes, trenches, ocean currents and tsunami generation"
+    },
+    {
+      "topicId": "geo_climatology",
+      "title": "Atmosphere, Pressure Belts, Winds, Cyclones, ENSO, IOD & World Climates",
+      "titleHi": "वायुमंडल, दाब पट्टियाँ, पवनें, चक्रवात, ENSO, IOD एवं विश्व जलवायु",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Climatology studies atmospheric composition, circulation and weather-climate processes. UPSC repeatedly asks conceptual questions on pressure belts, jet streams, cyclones, monsoon mechanism, ENSO and world climate regions. Current affairs linked to climate change, marine heatwaves and extreme weather have increased its importance. Map-based climate-region identification and elimination-based MCQs are common.",
+      "keyPoints": [
+        "Atmosphere is composed mainly of Nitrogen 78%, Oxygen 21% and Argon 0.93%.",
+        "Troposphere contains almost all weather phenomena and temperature decreases with altitude.",
+        "Subtropical high pressure belts near 30° create major desert regions.",
+        "Trade winds blow from subtropical highs toward equatorial low pressure belt.",
+        "Jet streams influence western disturbances and Indian monsoon onset.",
+        "Cyclones rotate anticlockwise in Northern Hemisphere due to Coriolis force.",
+        "Temperate cyclones form along fronts; tropical cyclones derive energy from latent heat.",
+        "El Nino refers to warming of eastern Pacific Ocean and often weakens Indian monsoon.",
+        "Positive Indian Ocean Dipole can offset adverse El Nino impact on monsoon.",
+        "Koppen classified climates using temperature and precipitation patterns."
+      ],
+      "formulasOrRules": [
+        "Normal lapse rate: temperature decreases by 6.5°C per 1000 m ascent.",
+        "Coriolis force is zero at equator and maximum at poles.",
+        "Tropical cyclones require sea surface temperature above 27°C.",
+        "Relative humidity increases when air cools without moisture loss."
+      ],
+      "landmarkFacts": [
+        "World Meteorological Organization names cyclones region-wise.",
+        "Roaring Forties occur between 40°S and 50°S latitudes.",
+        "Mediterranean climate receives winter rainfall due to westerlies.",
+        "Loo is a hot dry summer wind over northwestern India.",
+        "Western Disturbances originate in Mediterranean region.",
+        "La Nina generally strengthens Indian monsoon.",
+        "Tropical cyclones are called Hurricanes in Atlantic and Typhoons in Pacific."
+      ],
+      "commonTraps": [
+        "Cyclones cannot form exactly at equator due to absence of Coriolis force.",
+        "El Nino is warming, not cooling, of eastern Pacific waters.",
+        "Ozone layer lies mainly in stratosphere, not troposphere.",
+        "Temperate cyclones are frontal systems unlike tropical cyclones."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Cyclone Type",
+            "Tropical cyclone: warm core",
+            "Temperate cyclone: cold core"
+          ],
+          [
+            "Climate",
+            "Equatorial: year-round rainfall",
+            "Mediterranean: winter rainfall"
+          ],
+          [
+            "ENSO Phase",
+            "El Nino weakens monsoon",
+            "La Nina strengthens monsoon"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Differential heating creates pressure belts",
+        "Step 2: Pressure gradients generate planetary winds",
+        "Step 3: Moisture transport forms clouds and precipitation",
+        "Step 4: Ocean-atmosphere interactions modify global climate patterns"
+      ],
+      "mainsAngle": "GS-I and GS-III linkage: Evaluate the role of ENSO, IOD and climate change in increasing extreme weather events in India and suggest adaptation measures.",
+      "flashcards": [
+        {
+          "front": "Which atmospheric layer contains ozone maximum?",
+          "back": "Stratosphere"
+        },
+        {
+          "front": "Why do tropical cyclones weaken over land?",
+          "back": "Loss of warm ocean moisture and latent heat source"
+        },
+        {
+          "front": "What is the normal lapse rate?",
+          "back": "6.5°C temperature decrease per 1000 m"
+        }
+      ],
+      "diagramPrompt": "Global atmospheric circulation model showing pressure belts, trade winds, westerlies, jet streams, cyclone formation and ENSO regions"
+    },
+    {
+      "topicId": "geo_india_physical",
+      "title": "Indian Physiography, Drainage Systems, Himalayan/Peninsular Rivers, Monsoon & Soils",
+      "titleHi": "भारतीय भौतिक भूगोल, अपवाह तंत्र, हिमालयी/प्रायद्वीपीय नदियाँ, मानसून एवं मिट्टियाँ",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Indian physical geography forms one of the most recurring UPSC areas because it integrates physiography, climate, rivers, agriculture, disasters and environment. Questions often combine mapping with monsoon dynamics, river systems, soil distribution and Himalayan geomorphology. Current affairs linked to floods, droughts, glacial lakes and interlinking of rivers enhance relevance. Mains answers require maps, diagrams and regional analysis.",
+      "keyPoints": [
+        "India is divided into Himalayas, Northern Plains, Peninsular Plateau, Coastal Plains and Islands.",
+        "The Himalayas are young fold mountains formed by collision of Indian and Eurasian plates.",
+        "Indus, Ganga and Brahmaputra are antecedent Himalayan river systems.",
+        "Peninsular rivers are mostly seasonal and flow over hard crystalline rocks.",
+        "Western Ghats act as major orographic barrier for southwest monsoon.",
+        "Indian monsoon mechanism involves ITCZ shift, Tibetan Plateau heating and jet streams.",
+        "Black soil is rich in clay and ideal for cotton cultivation.",
+        "Alluvial soil is the most widespread and agriculturally fertile soil in India.",
+        "Laterite soils form under high temperature and heavy rainfall with leaching.",
+        "Sundarbans is the world's largest mangrove delta formed by Ganga-Brahmaputra."
+      ],
+      "formulasOrRules": [
+        "Orographic rainfall occurs when moist air ascends mountain slopes.",
+        "Antecedent rivers maintain course despite uplift due to high erosive power.",
+        "Leaching is maximum in humid tropical regions.",
+        "Retreating monsoon causes rainfall on Coromandel Coast during October-November."
+      ],
+      "landmarkFacts": [
+        "Narmada and Tapi flow westward through rift valleys.",
+        "Loktak Lake in Manipur contains floating phumdis.",
+        "Majuli in Assam is one of the world's largest river islands.",
+        "Kosi is called the Sorrow of Bihar due to frequent course changes.",
+        "Chilika is India's largest brackish water lagoon.",
+        "Laterite soils are rich in iron and aluminium oxides.",
+        "Aravallis are among the oldest fold mountains of India."
+      ],
+      "commonTraps": [
+        "Not all Indian rivers flow eastward; Narmada and Tapi flow westward.",
+        "Western Ghats receive more rainfall on windward than leeward side.",
+        "Black soil is ideal for cotton, not wheat.",
+        "Retreating monsoon mainly affects Tamil Nadu coast, not western coast."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "River Type",
+            "Himalayan rivers: perennial",
+            "Peninsular rivers: seasonal"
+          ],
+          [
+            "Soil",
+            "Black soil: cotton cultivation",
+            "Alluvial soil: diverse crops"
+          ],
+          [
+            "Monsoon Side",
+            "Windward slope: heavy rainfall",
+            "Leeward slope: rain shadow"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Differential heating creates low pressure over Indian landmass",
+        "Step 2: Moist southwest winds enter from Arabian Sea and Bay of Bengal",
+        "Step 3: Western Ghats and Himalayas trigger orographic rainfall",
+        "Step 4: Monsoon retreats from northwest toward southeast India"
+      ],
+      "mainsAngle": "GS-I: Examine the factors responsible for Indian monsoon variability and its impact on agriculture, water security and regional inequality.",
+      "flashcards": [
+        {
+          "front": "Which river forms the Sundarbans delta?",
+          "back": "Ganga-Brahmaputra-Meghna system"
+        },
+        {
+          "front": "Which soil is best suited for cotton cultivation?",
+          "back": "Black or regur soil"
+        },
+        {
+          "front": "Why are Himalayan rivers perennial?",
+          "back": "Fed by glaciers and rainfall"
+        }
+      ],
+      "diagramPrompt": "India physical map showing physiographic divisions, river systems, monsoon branches, rain shadow regions and major soil types"
+    },
+    {
+      "topicId": "geo_mapping_resources",
+      "title": "World Mapping (Straits, Seas, Borders, Conflict Regions), Minerals, Crops & Energy",
+      "titleHi": "विश्व मानचित्रण (जलडमरूमध्य, सागर, सीमाएँ, संघर्ष क्षेत्र), खनिज, फसलें एवं ऊर्जा",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "Mapping and resource geography are highly dynamic UPSC areas linked with international relations, economy, environment and current affairs. Questions test location intelligence involving straits, seas, choke points, borders, minerals, crops and energy resources. UPSC increasingly integrates map-based questions with geopolitical conflicts and supply chains. Conceptual clarity on climatic conditions, resource distribution and trade routes is essential.",
+      "keyPoints": [
+        "Strait of Malacca connects Indian Ocean with South China Sea and Pacific Ocean.",
+        "Hormuz Strait is a major global oil chokepoint between Persian Gulf and Gulf of Oman.",
+        "Suez Canal shortens Europe-Asia sea route significantly.",
+        "Iron ore belts are concentrated in Odisha, Jharkhand and Chhattisgarh in India.",
+        "Petroleum resources are abundant in Middle East sedimentary basins.",
+        "China dominates global rare earth mineral production and processing.",
+        "Rice requires high temperature and water while wheat prefers cooler climate.",
+        "Green Revolution was concentrated mainly in Punjab, Haryana and western Uttar Pradesh.",
+        "Solar energy potential is highest in arid and semi-arid regions.",
+        "Conflict regions like South China Sea and Crimea are important for strategic mapping."
+      ],
+      "formulasOrRules": [
+        "Monsoon Asia supports intensive rice cultivation due to warm wet climate.",
+        "Hydroelectric potential depends on gradient and perennial water availability.",
+        "Resource localization often depends on geology, climate and transport accessibility.",
+        "Choke points influence maritime trade security and energy prices."
+      ],
+      "landmarkFacts": [
+        "Panama Canal connects Atlantic and Pacific Oceans.",
+        "Bosporus Strait separates Europe and Asia.",
+        "Mica production historically concentrated in Jharkhand and Andhra Pradesh.",
+        "Bombay High is a major offshore petroleum field.",
+        "Kudremukh is associated with iron ore mining.",
+        "Ukraine is known as the breadbasket of Europe.",
+        "Lithium Triangle includes Bolivia, Chile and Argentina."
+      ],
+      "commonTraps": [
+        "Malacca Strait does not connect Mediterranean Sea.",
+        "Rare earths are not necessarily geologically rare; extraction is difficult.",
+        "Tea requires acidic soil and humid climate, not arid climate.",
+        "Panama Canal connects Atlantic and Pacific, not Indian Ocean."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Canal",
+            "Suez: sea-level canal",
+            "Panama: lock canal"
+          ],
+          [
+            "Crop",
+            "Rice: high water requirement",
+            "Wheat: moderate water requirement"
+          ],
+          [
+            "Energy",
+            "Conventional: coal and petroleum",
+            "Non-conventional: solar and wind"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Locate major continents, seas and strategic chokepoints",
+        "Step 2: Overlay climatic zones and resource belts",
+        "Step 3: Identify trade routes and geopolitical hotspots",
+        "Step 4: Link mapping with current affairs and economy"
+      ],
+      "mainsAngle": "GS-I and GS-III linkage: Analyze how strategic maritime chokepoints and critical minerals shape global geopolitics, energy security and India's economic interests.",
+      "flashcards": [
+        {
+          "front": "Which strait connects Persian Gulf with Gulf of Oman?",
+          "back": "Strait of Hormuz"
+        },
+        {
+          "front": "Which canal connects Mediterranean Sea with Red Sea?",
+          "back": "Suez Canal"
+        },
+        {
+          "front": "Which countries form the Lithium Triangle?",
+          "back": "Bolivia, Chile and Argentina"
+        }
+      ],
+      "diagramPrompt": "World political-resource map highlighting straits, canals, conflict zones, mineral belts, crop regions and global energy routes"
+    }
+  ]
+}

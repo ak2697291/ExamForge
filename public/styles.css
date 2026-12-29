@@ -225,6 +225,7 @@ button, input, select, textarea {
   max-width: 1340px;
   margin: 0 auto;
   padding: 24px;
+  padding-bottom: 96px;
 }
 
 /* Typography & Cards */
@@ -990,7 +991,7 @@ button, input, select, textarea {
 /* Toast */
 .toast-container {
   position: fixed;
-  bottom: 20px;
+  bottom: 78px;
   right: 20px;
   z-index: 100;
   display: flex;
@@ -1038,8 +1039,8 @@ button, input, select, textarea {
 }
 
 /* ================= RESPONSIVE BREAKPOINTS ================= */
-/* Compact Desktop & Tablet Landscape (e.g., Redmi Pad 2 Pro Landscape 1200-1340px) */
-@media (max-width: 1340px) {
+/* Compact Desktop & Tablet Landscape (e.g., Redmi Pad 2 Pro Landscape 1200-1440px) */
+@media (max-width: 1440px) {
   .topbar {
     flex-wrap: wrap;
     padding: 10px 16px;

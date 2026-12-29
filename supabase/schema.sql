@@ -104,3 +104,40 @@ ALTER TABLE public.ef_papers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.ef_paper_questions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.ef_attempts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.ef_attempt_answers ENABLE ROW LEVEL SECURITY;
+
+-- 6. Unified cloud state management (active track, syllabus mastery checklist, games XP/streaks, AI chat history)
+CREATE TABLE IF NOT EXISTS public.ef_user_state (
+  state_key TEXT PRIMARY KEY,
+  value_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- 7. Saved Newspaper PDF & Live News Analyses (Prelims + Mains GS1-4 notes + MCQ quiz)
+CREATE TABLE IF NOT EXISTS public.ef_saved_notes (
+  id TEXT PRIMARY KEY,
+  edition_title TEXT NOT NULL,
+  focus_area TEXT NOT NULL DEFAULT '',
+  executive_summary TEXT NOT NULL DEFAULT '',
+  analysis_json JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_ef_saved_notes_created_at
+  ON public.ef_saved_notes(created_at DESC);
+
+-- 8. Saved Code-to-Diagram Visual Explainers (SVG infographics)
+CREATE TABLE IF NOT EXISTS public.ef_saved_diagrams (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  style TEXT NOT NULL DEFAULT 'auto',
+  track TEXT NOT NULL DEFAULT 'upsc',
+  svg TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_ef_saved_diagrams_track_created
+  ON public.ef_saved_diagrams(track, created_at DESC);
+
+ALTER TABLE public.ef_user_state ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.ef_saved_notes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.ef_saved_diagrams ENABLE ROW LEVEL SECURITY;

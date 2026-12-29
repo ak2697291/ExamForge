@@ -5,19 +5,36 @@
       "id": "up-tgt-commerce",
       "configFile": "up-tgt-commerce.json",
       "status": "active",
+      "track": "uptgt",
       "badge": "UPESSC 2026 Pattern"
     },
     {
       "id": "up-tgt-gs-2026",
       "configFile": "up-tgt-gs-2026.json",
       "status": "active",
+      "track": "uptgt",
       "badge": "Latest Dec 2026 GS Pattern"
     },
     {
       "id": "up-pgt-commerce",
       "configFile": "up-pgt-commerce.template.json",
       "status": "template",
+      "track": "uptgt",
       "badge": "Extensible Template"
+    },
+    {
+      "id": "upsc-prelims-gs1",
+      "configFile": "upsc-prelims-gs1.json",
+      "status": "active",
+      "track": "upsc",
+      "badge": "UPSC CSE Prelims GS-1"
+    },
+    {
+      "id": "upsc-csat",
+      "configFile": "upsc-csat.json",
+      "status": "active",
+      "track": "upsc",
+      "badge": "UPSC CSE Prelims CSAT"
     }
   ]
 }

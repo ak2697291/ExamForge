@@ -29,6 +29,7 @@ export function listExams() {
       subjectCode: cfg.subjectCode,
       advtReference: cfg.advtReference,
       status: entry.status,
+      track: entry.track || cfg.track || 'uptgt',
       badge: entry.badge,
       examPattern: cfg.examPattern,
       sectionCount: cfg.sections.length,

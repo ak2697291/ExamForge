@@ -1,0 +1,362 @@
+{
+  "examId": "upsc-prelims-gs1",
+  "subjectId": "upsc_economy",
+  "subjectName": "Indian Economy & Social Development",
+  "subjectNameHi": "भारतीय अर्थव्यवस्था एवं सामाजिक विकास",
+  "overview": "Indian Economy is among the highest weightage areas in UPSC Prelims GS Paper I with strong overlap into GS-III Mains, Essay and Interview. UPSC increasingly asks conceptual application-based questions linking macroeconomics, government schemes, external sector and current affairs rather than static definitions alone. Smart preparation requires integrating NCERT basics, Economic Survey, Budget, RBI reports and scheme architecture with elimination techniques and trend analysis.",
+  "generatedAt": "2026-12-29T15:39:02.662Z",
+  "topics": [
+    {
+      "topicId": "eco_macro_growth",
+      "title": "National Income, Growth, Planning, Poverty, Inequality & Employment",
+      "titleHi": "राष्ट्रीय आय, विकास, नियोजन, गरीबी, असमानता एवं रोजगार",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "This topic forms the conceptual foundation of Indian Economy and is repeatedly tested through GDP concepts, planning models, poverty estimation and employment indicators. UPSC focuses on distinctions between growth and development, calculation methods and institutional evolution from Planning Commission to NITI Aayog. Questions frequently combine current economic trends with classical macroeconomic indicators. Understanding inclusive growth, demographic dividend and structural transformation is essential for both Prelims and Mains.",
+      "keyPoints": [
+        "GDP measures value of final goods and services produced within domestic territory during a financial year.",
+        "GNP = GDP + Net Factor Income from Abroad (NFIA).",
+        "NNP at Factor Cost is traditionally called National Income.",
+        "Base year for GDP calculation revised to 2011-12 by CSO under MOSPI.",
+        "Planning Commission established in 1950 through executive resolution; replaced by NITI Aayog on 1 January 2015.",
+        "Mahalanobis Model emphasized heavy industries during Second Five Year Plan (1956-61).",
+        "Tendulkar Committee (2009) shifted poverty estimation toward expenditure on health and education.",
+        "Multidimensional Poverty Index released globally by UNDP and Oxford Poverty and Human Development Initiative.",
+        "Periodic Labour Force Survey conducted by NSO measures unemployment indicators like WPR, LFPR and UR.",
+        "Human Development Index combines health, education and per capita income indicators."
+      ],
+      "formulasOrRules": [
+        "GDP at Market Price = GDP at Factor Cost + Indirect Taxes - Subsidies",
+        "Fiscal Deficit impacts aggregate demand and growth.",
+        "Per Capita Income = National Income / Population",
+        "Economic Growth refers to quantitative rise in output; Economic Development includes qualitative improvements.",
+        "Unemployment Rate = (Unemployed Labour Force / Total Labour Force) × 100"
+      ],
+      "landmarkFacts": [
+        "First Five Year Plan (1951-56) focused on agriculture and irrigation.",
+        "1991 New Economic Policy introduced Liberalisation, Privatisation and Globalisation.",
+        "NITI Aayog follows cooperative and competitive federalism approach.",
+        "Rangarajan Committee (2014) proposed revised poverty estimation methodology.",
+        "SDGs adopted by UN in 2015 with target year 2030.",
+        "India became fifth largest economy in nominal GDP terms in recent IMF estimates."
+      ],
+      "commonTraps": [
+        "GDP and GNP are often swapped in options involving domestic territory and citizenship.",
+        "Planning Commission was not a constitutional or statutory body.",
+        "Economic growth does not automatically imply reduction in inequality.",
+        "HDI is not calculated solely on income criteria."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Coverage",
+            "GDP: Domestic territory production",
+            "GNP: Production by nationals"
+          ],
+          [
+            "Nature",
+            "Economic Growth: Quantitative",
+            "Economic Development: Quantitative + Qualitative"
+          ],
+          [
+            "Institution",
+            "Planning Commission: Centralized planning",
+            "NITI Aayog: Policy think tank"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Production of goods and services",
+        "Step 2: Income generation to factors of production",
+        "Step 3: Consumption, savings and investment",
+        "Step 4: Growth impacts poverty, employment and development indicators"
+      ],
+      "mainsAngle": "GS-III linkage with inclusive growth, demographic dividend and jobless growth. Analytical angle: Evaluate whether high GDP growth without employment generation can ensure sustainable development in India.",
+      "flashcards": [
+        {
+          "front": "What replaced the Planning Commission and in which year?",
+          "back": "NITI Aayog replaced the Planning Commission on 1 January 2015."
+        },
+        {
+          "front": "What is the formula for GNP?",
+          "back": "GNP = GDP + Net Factor Income from Abroad."
+        },
+        {
+          "front": "Which committee recommended a new poverty estimation methodology in 2009?",
+          "back": "Tendulkar Committee."
+        }
+      ],
+      "diagramPrompt": "Create an infographic showing GDP to development transition with planning evolution, poverty indicators and employment cycle in India"
+    },
+    {
+      "topicId": "eco_monetary_banking",
+      "title": "RBI, Monetary Policy, Inflation, Banking, Financial Markets & Bonds",
+      "titleHi": "आरबीआई, मौद्रिक नीति, मुद्रास्फीति, बैंकिंग, वित्तीय बाजार एवं बॉन्ड",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Monetary policy and banking are core dynamic sections heavily linked with current affairs and RBI actions. UPSC tests conceptual clarity on inflation targeting, repo operations, banking regulation and financial instruments. Understanding the transmission mechanism between RBI tools, liquidity and inflation is crucial. Questions also cover NBFCs, bonds, digital banking and financial inclusion architecture.",
+      "keyPoints": [
+        "Reserve Bank of India established under RBI Act, 1934 and nationalized in 1949.",
+        "Monetary Policy Committee established under RBI Act amendment in 2016.",
+        "Inflation targeting framework sets CPI target at 4 percent with tolerance band of +/-2 percent.",
+        "Repo Rate is the rate at which RBI lends short-term funds to commercial banks.",
+        "Reverse Repo Rate is the rate at which RBI borrows from banks.",
+        "CRR is maintained with RBI while SLR is maintained by banks themselves.",
+        "Banking Regulation Act, 1949 governs commercial banking system.",
+        "SEBI established in 1992 regulates securities market.",
+        "Government securities are sovereign debt instruments issued by RBI on behalf of Government of India.",
+        "Priority Sector Lending supports agriculture, MSMEs and weaker sections."
+      ],
+      "formulasOrRules": [
+        "Real Interest Rate = Nominal Interest Rate - Inflation Rate",
+        "Higher Repo Rate generally reduces liquidity and inflation.",
+        "CRR increase reduces lendable resources of banks.",
+        "Bond prices and interest rates move inversely.",
+        "Headline Inflation measured mainly through CPI in India."
+      ],
+      "landmarkFacts": [
+        "Urjit Patel Committee recommended flexible inflation targeting.",
+        "Narasimham Committee recommended banking sector reforms.",
+        "PMC Bank crisis highlighted cooperative banking supervision issues.",
+        "Jan Dhan Yojana launched in 2014 for financial inclusion.",
+        "India Stack and UPI transformed digital payment ecosystem.",
+        "Basel norms relate to banking capital adequacy."
+      ],
+      "commonTraps": [
+        "CRR does not earn interest from RBI.",
+        "Repo rate reduction may not immediately reduce retail lending rates due to transmission lag.",
+        "SEBI does not regulate monetary policy.",
+        "SLR assets are maintained by banks, not deposited with RBI."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Liquidity Effect",
+            "Repo Rate Increase: Tightens liquidity",
+            "Repo Rate Decrease: Expands liquidity"
+          ],
+          [
+            "Reserve Type",
+            "CRR: Cash with RBI",
+            "SLR: Liquid assets with bank"
+          ],
+          [
+            "Institution",
+            "RBI: Monetary regulator",
+            "SEBI: Securities market regulator"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: RBI changes policy rates",
+        "Step 2: Banks adjust lending and deposit rates",
+        "Step 3: Credit demand and liquidity change",
+        "Step 4: Inflation and growth respond over time"
+      ],
+      "mainsAngle": "GS-III linkage with inflation management, banking reforms and digital finance. Analytical angle: Discuss whether inflation targeting alone is sufficient for macroeconomic stability in India.",
+      "flashcards": [
+        {
+          "front": "Which body decides policy rates in India?",
+          "back": "Monetary Policy Committee of RBI."
+        },
+        {
+          "front": "What happens to bond prices when interest rates rise?",
+          "back": "Bond prices generally fall."
+        },
+        {
+          "front": "What is the current inflation targeting framework in India?",
+          "back": "4 percent CPI inflation with tolerance band of +/-2 percent."
+        }
+      ],
+      "diagramPrompt": "Design a flowchart showing RBI monetary tools, banking transmission, inflation control and financial market linkages"
+    },
+    {
+      "topicId": "eco_fiscal_external",
+      "title": "Union Budget, FRBM, GST, Taxation, Balance of Payments, WTO & Trade",
+      "titleHi": "केंद्रीय बजट, एफआरबीएम, जीएसटी, कराधान, भुगतान संतुलन, डब्ल्यूटीओ एवं व्यापार",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "Fiscal policy and external sector questions are increasingly integrated with Budget announcements, taxation reforms and global trade developments. UPSC asks both factual and analytical questions on deficits, GST structure, WTO mechanisms and BoP accounting. Understanding interaction between fiscal deficits, inflation, external stability and exchange rates is essential. Current affairs related to trade agreements, tariffs and capital flows are highly relevant.",
+      "keyPoints": [
+        "FRBM Act enacted in 2003 to institutionalize fiscal discipline.",
+        "Fiscal Deficit = Total Expenditure - Total Receipts excluding borrowings.",
+        "Revenue Deficit occurs when revenue expenditure exceeds revenue receipts.",
+        "GST launched on 1 July 2017 through 101st Constitutional Amendment Act.",
+        "GST Council chaired by Union Finance Minister under Article 279A.",
+        "Current Account records trade in goods, services, income and transfers.",
+        "Capital Account includes FDI, FPI, ECBs and external borrowings.",
+        "WTO established in 1995 replacing GATT.",
+        "Balance of Payments can be in surplus or deficit depending on total external transactions.",
+        "Direct taxes are progressive while indirect taxes may be regressive."
+      ],
+      "formulasOrRules": [
+        "Fiscal Deficit = Budget Expenditure - Budget Receipts excluding borrowings",
+        "Primary Deficit = Fiscal Deficit - Interest Payments",
+        "CAD widens when imports exceed exports significantly.",
+        "GST follows destination-based taxation principle.",
+        "Depreciation of currency can make exports cheaper and imports costlier."
+      ],
+      "landmarkFacts": [
+        "Kelkar Committee recommended fiscal reforms and tax rationalization.",
+        "101st Constitutional Amendment enabled GST framework.",
+        "Disinvestment refers to sale of government stake in PSUs.",
+        "Special Drawing Rights are international reserve assets created by IMF.",
+        "Most Favoured Nation principle is core WTO principle.",
+        "India follows managed float exchange rate regime."
+      ],
+      "commonTraps": [
+        "Revenue deficit and fiscal deficit are not identical.",
+        "GST is destination-based, not origin-based tax.",
+        "Current account deficit does not always imply economic crisis.",
+        "WTO is not a UN specialized agency."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Tax Type",
+            "Direct Tax: Paid directly by taxpayer",
+            "Indirect Tax: Burden can be shifted"
+          ],
+          [
+            "External Sector",
+            "Current Account: Trade and services",
+            "Capital Account: Investments and borrowings"
+          ],
+          [
+            "Deficit",
+            "Revenue Deficit: Revenue gap",
+            "Fiscal Deficit: Overall borrowing need"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Government estimates revenues and expenditure",
+        "Step 2: Budget creates fiscal deficit or surplus",
+        "Step 3: Borrowing and taxation affect economy",
+        "Step 4: Trade and capital flows impact external stability"
+      ],
+      "mainsAngle": "GS-III linkage with fiscal consolidation, GST federalism and trade policy. Analytical angle: Examine whether India can balance welfare spending with fiscal discipline under FRBM constraints.",
+      "flashcards": [
+        {
+          "front": "Which Constitutional Amendment introduced GST?",
+          "back": "101st Constitutional Amendment Act."
+        },
+        {
+          "front": "Who chairs the GST Council?",
+          "back": "Union Finance Minister."
+        },
+        {
+          "front": "What is Primary Deficit?",
+          "back": "Fiscal Deficit minus Interest Payments."
+        }
+      ],
+      "diagramPrompt": "Generate a budget-to-economy infographic linking taxation, deficits, borrowing, GST and balance of payments"
+    },
+    {
+      "topicId": "eco_agri_infra_schemes",
+      "title": "Agriculture, MSP, PDS, Industry, Infrastructure & Welfare Schemes",
+      "titleHi": "कृषि, एमएसपी, पीडीएस, उद्योग, अवसंरचना एवं कल्याणकारी योजनाएँ",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Agriculture and welfare schemes form a major share of UPSC economy questions due to their direct link with inclusive growth and rural transformation. UPSC emphasizes MSP operations, food security, irrigation, infrastructure financing and flagship schemes. Questions often test implementation agencies, beneficiaries and institutional mechanisms. Integration of agriculture with logistics, digital platforms and sustainability is increasingly important.",
+      "keyPoints": [
+        "MSP is announced for 23 crops based on recommendations of Commission for Agricultural Costs and Prices (CACP).",
+        "Food Corporation of India established in 1965 manages procurement and buffer stocks.",
+        "National Food Security Act enacted in 2013.",
+        "PM-KISAN provides direct income support to eligible farmer families.",
+        "PMKSY aims at 'Har Khet Ko Pani' and micro-irrigation expansion.",
+        "e-NAM launched in 2016 integrates agricultural mandis digitally.",
+        "MGNREGA enacted in 2005 provides legal guarantee of wage employment.",
+        "National Infrastructure Pipeline launched for coordinated infrastructure investment.",
+        "MUDRA supports micro and small enterprises through refinance support.",
+        "PLI Scheme promotes domestic manufacturing and global competitiveness."
+      ],
+      "formulasOrRules": [
+        "MSP aims to provide remunerative floor price to farmers.",
+        "Buffer stock helps stabilize food prices and ensure food security.",
+        "PPP model combines public oversight with private efficiency.",
+        "Food subsidy burden rises with higher procurement and distribution costs.",
+        "Crop diversification reduces monoculture risk and enhances sustainability."
+      ],
+      "landmarkFacts": [
+        "Green Revolution initially focused on wheat and rice regions.",
+        "Swaminathan Commission recommended MSP at 50 percent above weighted average cost.",
+        "One Nation One Ration Card improves PDS portability.",
+        "PMJDY launched in 2014 expanded banking access.",
+        "Ayushman Bharat includes PM-JAY health assurance component.",
+        "Dedicated Freight Corridors aim to improve logistics efficiency."
+      ],
+      "commonTraps": [
+        "MSP announcement does not legally guarantee procurement for all crops.",
+        "FCI is not responsible for announcing MSP.",
+        "MGNREGA guarantees wage employment, not permanent jobs.",
+        "PDS and NFSA are related but not identical concepts."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Agriculture Support",
+            "MSP: Price assurance",
+            "PM-KISAN: Income support"
+          ],
+          [
+            "Infrastructure Model",
+            "Public Investment: Government funded",
+            "PPP: Shared public-private participation"
+          ],
+          [
+            "Food Security",
+            "Buffer Stock: Storage mechanism",
+            "PDS: Distribution mechanism"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Agricultural production and procurement",
+        "Step 2: MSP and buffer stock operations",
+        "Step 3: PDS and welfare delivery",
+        "Step 4: Infrastructure and schemes drive inclusive growth"
+      ],
+      "mainsAngle": "GS-III linkage with agricultural reforms, food security and infrastructure-led development. Analytical angle: Discuss whether welfare schemes should shift from subsidy-driven support to productivity-oriented empowerment.",
+      "flashcards": [
+        {
+          "front": "Which body recommends MSP in India?",
+          "back": "Commission for Agricultural Costs and Prices (CACP)."
+        },
+        {
+          "front": "Which Act provides legal basis for food security entitlements?",
+          "back": "National Food Security Act, 2013."
+        },
+        {
+          "front": "What is the main objective of e-NAM?",
+          "back": "Digital integration of agricultural markets across India."
+        }
+      ],
+      "diagramPrompt": "Illustrate a rural economy ecosystem connecting MSP, procurement, PDS, irrigation, infrastructure and welfare schemes"
+    }
+  ]
+}

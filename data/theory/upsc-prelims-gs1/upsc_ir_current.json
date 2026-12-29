@@ -1,0 +1,277 @@
+{
+  "examId": "upsc-prelims-gs1",
+  "subjectId": "upsc_ir_current",
+  "subjectName": "International Relations, Organizations & Current Affairs",
+  "subjectNameHi": "अंतर्राष्ट्रीय संबंध, संगठन एवं समसामयिकी",
+  "overview": "UPSC increasingly asks concept-plus-current affairs integrated questions from international groupings, strategic geography, multilateral institutions and global reports. Prelims focuses on membership, headquarters, reports, treaties, initiatives and recent summits, while Mains tests strategic autonomy, neighbourhood diplomacy, Indo-Pacific and global governance reforms. Questions are frequently framed through elimination using partial factual correctness, making comparative understanding and updated 2025–2026 developments essential.",
+  "generatedAt": "2026-12-29T15:39:39.947Z",
+  "topics": [
+    {
+      "topicId": "ir_groupings_un",
+      "title": "UN System, IMF, World Bank, WTO, G20, BRICS, QUAD, SCO, ASEAN & EU",
+      "titleHi": "संयुक्त राष्ट्र प्रणाली, IMF, विश्व बैंक, WTO, G20, BRICS, QUAD, SCO, ASEAN एवं EU",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "International organizations form the backbone of global governance and are a recurring UPSC hotspot due to their role in trade, finance, security and climate diplomacy. UPSC tests headquarters, membership, voting systems, summit outcomes, institutional reforms and India’s strategic positioning. Current affairs such as BRICS expansion, G20 declarations, WTO disputes and UN reforms are commonly integrated into conceptual questions. Comparative understanding between formal organizations and informal strategic groupings is crucial for elimination-based prelims questions.",
+      "keyPoints": [
+        "United Nations was established in 1945 after the San Francisco Conference; headquarters is in New York.",
+        "UN Security Council has 5 permanent members with veto powers: USA, UK, France, Russia and China.",
+        "IMF and World Bank emerged from the Bretton Woods Conference of 1944.",
+        "IMF headquarters is in Washington DC; Special Drawing Rights (SDR) basket includes USD, Euro, Yuan, Yen and Pound Sterling.",
+        "World Trade Organization came into existence on 1 January 1995 replacing GATT 1947; headquarters is Geneva.",
+        "G20 was formed in 1999 after the Asian Financial Crisis; African Union became a permanent member in 2023 under India’s presidency.",
+        "BRICS originally included Brazil, Russia, India and China in 2009; South Africa joined in 2010; expansion in 2024 included Egypt, Ethiopia, Iran and UAE.",
+        "New Development Bank of BRICS was established in 2014 with headquarters in Shanghai.",
+        "QUAD is an informal strategic grouping of India, USA, Japan and Australia focused on a free, open and inclusive Indo-Pacific.",
+        "Shanghai Cooperation Organisation was founded in 2001; India and Pakistan became full members in 2017."
+      ],
+      "formulasOrRules": [
+        "UNSC substantive matters require 9 votes including concurrence of all P5 members.",
+        "WTO dispute settlement follows Consultation → Panel → Appellate Body → Implementation.",
+        "IMF quota determines voting power, SDR allocation and borrowing access.",
+        "ASEAN Way emphasizes consensus and non-interference.",
+        "BRICS principle: multipolarity and reform of global governance institutions."
+      ],
+      "landmarkFacts": [
+        "UNGA adopted Sustainable Development Goals in 2015 under Agenda 2030.",
+        "Paris Climate Agreement was adopted under UNFCCC in 2015.",
+        "WTO Appellate Body became dysfunctional in 2019 due to appointment deadlock.",
+        "India hosted G20 Summit in New Delhi in 2023 and adopted the New Delhi Leaders’ Declaration.",
+        "ASEAN was formed in 1967 through the Bangkok Declaration.",
+        "European Union functions through institutions including European Commission, European Parliament and European Council.",
+        "SCO Regional Anti-Terrorist Structure headquarters is in Tashkent."
+      ],
+      "commonTraps": [
+        "QUAD is not a military alliance like NATO.",
+        "IMF and World Bank are not specialized agencies created by the UN Charter though they are linked institutions.",
+        "WTO headquarters is Geneva, not The Hague.",
+        "G20 is not a treaty-based organization with a permanent secretariat."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Nature",
+            "QUAD: Informal strategic grouping",
+            "NATO: Formal military alliance"
+          ],
+          [
+            "Primary Focus",
+            "IMF: Monetary stability and balance of payments",
+            "World Bank: Development financing"
+          ],
+          [
+            "Decision Style",
+            "ASEAN: Consensus-driven",
+            "EU: Supranational and treaty-based"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Post-World War II need for global governance",
+        "Step 2: Creation of UN, Bretton Woods institutions and GATT",
+        "Step 3: Rise of regional and strategic groupings like ASEAN, SCO and QUAD",
+        "Step 4: India balancing strategic autonomy with multilateral engagement"
+      ],
+      "mainsAngle": "GS Paper II linkage: Reform of global governance institutions and India’s role in the Global South. Analytical angle: UNSC reforms, BRICS expansion, de-dollarization debates and Indo-Pacific strategic balancing.",
+      "flashcards": [
+        {
+          "front": "Which institution issues Special Drawing Rights?",
+          "back": "International Monetary Fund (IMF)"
+        },
+        {
+          "front": "Which grouping admitted the African Union as a permanent member in 2023?",
+          "back": "G20"
+        },
+        {
+          "front": "Where is the headquarters of the New Development Bank?",
+          "back": "Shanghai, China"
+        }
+      ],
+      "diagramPrompt": "World map showing headquarters and member clusters of UN, IMF, WTO, BRICS, QUAD, SCO, ASEAN, EU and G20 with India highlighted at the center"
+    },
+    {
+      "topicId": "ir_india_neighborhood",
+      "title": "India's Neighbourhood, Indo-Pacific, Treaties, Border Corridors & Strategic Diplomacy",
+      "titleHi": "भारत का पड़ोस, इंडो-पैसिफिक, संधियाँ, सीमा गलियारे एवं रणनीतिक कूटनीति",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "India’s neighbourhood policy and Indo-Pacific strategy are among the most dynamic areas in UPSC Prelims and Mains. UPSC repeatedly asks questions on border disputes, connectivity corridors, river agreements, maritime initiatives and strategic doctrines. Current developments involving China, Myanmar, Maldives, Sri Lanka, Bangladesh and the Indian Ocean Region are especially important. Mapping-based questions and treaty provisions are commonly integrated with geopolitical analysis.",
+      "keyPoints": [
+        "India follows the Neighbourhood First Policy emphasizing regional connectivity, development partnership and security cooperation.",
+        "Act East Policy upgraded the earlier Look East Policy in 2014 with focus on ASEAN and Indo-Pacific engagement.",
+        "India and Bangladesh resolved most boundary disputes through the Land Boundary Agreement of 2015.",
+        "Teesta River dispute remains unresolved between India and Bangladesh primarily involving water sharing.",
+        "India and Nepal share an open border under the 1950 India-Nepal Treaty of Peace and Friendship.",
+        "India-China border is divided into Western, Middle and Eastern sectors; Line of Actual Control is not mutually demarcated.",
+        "China’s String of Pearls strategy refers to strategic maritime footholds in the Indian Ocean Region.",
+        "International North-South Transport Corridor links India with Iran, Central Asia and Russia.",
+        "Chabahar Port in Iran provides India access to Afghanistan and Central Asia bypassing Pakistan.",
+        "India’s SAGAR doctrine means Security and Growth for All in the Region."
+      ],
+      "formulasOrRules": [
+        "Neighbourhood First + SAGAR + Act East = Core regional diplomacy framework.",
+        "India’s Indo-Pacific vision is based on inclusiveness, ASEAN centrality and rule-based maritime order.",
+        "Confidence Building Measures in border disputes include military hotlines, disengagement protocols and buffer zones.",
+        "Strategic corridor logic: Connectivity + Trade Access + Geopolitical Leverage.",
+        "Water diplomacy principle: Upper riparian actions affect downstream security and ecology."
+      ],
+      "landmarkFacts": [
+        "Doklam standoff occurred in 2017 involving India, China and Bhutan tri-junction concerns.",
+        "Galwan Valley clashes took place in June 2020 in Eastern Ladakh.",
+        "India-Sri Lanka fishermen issue centers around the Palk Strait and Katchatheevu island.",
+        "BIMSTEC connects South Asia with Southeast Asia through Bay of Bengal cooperation.",
+        "India is not a part of China’s Belt and Road Initiative due to sovereignty concerns over CPEC.",
+        "India-Myanmar-Thailand Trilateral Highway is a major connectivity initiative under Act East Policy.",
+        "Colombo Security Conclave includes India, Sri Lanka, Maldives, Mauritius and Bangladesh as observer."
+      ],
+      "commonTraps": [
+        "Line of Actual Control is different from Line of Control with Pakistan.",
+        "Chabahar Port is in Iran, not Oman.",
+        "BIMSTEC is not an ASEAN sub-group.",
+        "CPEC passes through Pakistan-occupied Kashmir, which is India’s core objection to BRI."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Strategic Focus",
+            "Act East Policy: Southeast Asia and Indo-Pacific",
+            "Neighbourhood First: Immediate South Asian neighbours"
+          ],
+          [
+            "Boundary Type",
+            "LAC: India-China disputed alignment",
+            "LoC: India-Pakistan military control line"
+          ],
+          [
+            "Connectivity Route",
+            "Chabahar Corridor: Via Iran",
+            "CPEC: China-Pakistan corridor"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Immediate neighbourhood stabilization",
+        "Step 2: Regional connectivity through ports and corridors",
+        "Step 3: Indo-Pacific maritime partnerships and QUAD cooperation",
+        "Step 4: Strategic balancing against regional security threats"
+      ],
+      "mainsAngle": "GS Paper II linkage: India’s regional diplomacy and Indo-Pacific strategy amid China’s rise. Analytical angle: balancing strategic autonomy, maritime security, connectivity diplomacy and neighbourhood trust deficits.",
+      "flashcards": [
+        {
+          "front": "What does SAGAR stand for?",
+          "back": "Security and Growth for All in the Region"
+        },
+        {
+          "front": "Which agreement resolved India-Bangladesh enclave issues?",
+          "back": "Land Boundary Agreement, 2015"
+        },
+        {
+          "front": "Which Indian policy replaced the Look East Policy?",
+          "back": "Act East Policy"
+        }
+      ],
+      "diagramPrompt": "Indian Ocean and Indo-Pacific strategic map showing Chabahar, CPEC, String of Pearls locations, BIMSTEC, QUAD routes and India’s neighbourhood corridors"
+    },
+    {
+      "topicId": "ir_reports_indices",
+      "title": "Global Indices, Conventions, Summits, Awards & Landmark 2025–2026 Current Developments",
+      "titleHi": "वैश्विक सूचकांक, सम्मेलन, अभिसमय, पुरस्कार एवं प्रमुख 2025–2026 समसामयिक घटनाक्रम",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "UPSC frequently asks match-the-following and organization-report based questions from global indices, conventions and international summits. The exam emphasizes publishing organizations, themes, rankings, locations and treaty objectives. Current affairs from 2025–2026 are often linked with climate governance, technology regulation, human development and geopolitical summits. Smart preparation requires connecting institutions with their flagship reports and conventions.",
+      "keyPoints": [
+        "Human Development Report is published by the United Nations Development Programme (UNDP).",
+        "Global Hunger Index is published by Concern Worldwide and Welthungerhilfe.",
+        "World Happiness Report is released under the UN Sustainable Development Solutions Network.",
+        "Global Gender Gap Report is published by the World Economic Forum.",
+        "Corruption Perceptions Index is released by Transparency International.",
+        "Conference of Parties (COP) meetings are held under the UNFCCC framework for climate negotiations.",
+        "Convention on Biological Diversity was opened for signature at the Rio Earth Summit in 1992.",
+        "Ramsar Convention focuses on wetlands of international importance and was signed in 1971 in Iran.",
+        "Montreal Protocol of 1987 targets ozone-depleting substances and is considered highly successful.",
+        "2025–2026 global focus areas include AI governance, climate finance, critical minerals and maritime supply chain resilience."
+      ],
+      "formulasOrRules": [
+        "Remember reports through Institution → Theme → Frequency mapping.",
+        "Climate governance chain: UNFCCC → COP meetings → Paris Agreement implementation.",
+        "Biodiversity framework logic: Conservation + Sustainable Use + Benefit Sharing.",
+        "Index elimination rule: If ranking measures perception, publisher is often a non-state or global advocacy body.",
+        "Summit recall shortcut: Venue + Theme + Declaration."
+      ],
+      "landmarkFacts": [
+        "Stockholm Conference on Human Environment was held in 1972.",
+        "Earth Summit at Rio de Janeiro in 1992 led to UNFCCC and CBD frameworks.",
+        "Kyoto Protocol was adopted in 1997 with binding emission targets for developed countries.",
+        "Paris Agreement seeks to limit global temperature rise preferably to 1.5 degrees Celsius.",
+        "Global Innovation Index is co-published by WIPO.",
+        "Ease of Doing Business Report by World Bank was discontinued in 2021.",
+        "COP28 was hosted by UAE in Dubai in 2023."
+      ],
+      "commonTraps": [
+        "Human Development Report is by UNDP, not UNEP.",
+        "Ramsar Convention is about wetlands, not deserts.",
+        "Kyoto Protocol preceded the Paris Agreement.",
+        "Global Hunger Index is not published by the UN."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Climate Framework",
+            "Kyoto Protocol: Binding targets for developed nations",
+            "Paris Agreement: Nationally Determined Contributions for all"
+          ],
+          [
+            "Environmental Focus",
+            "Ramsar Convention: Wetlands",
+            "CBD: Biodiversity conservation"
+          ],
+          [
+            "Publisher",
+            "HDI Report: UNDP",
+            "Corruption Perceptions Index: Transparency International"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Global challenge identified",
+        "Step 2: Convention or summit framework negotiated",
+        "Step 3: Reports and indices track progress",
+        "Step 4: Countries update commitments and implementation"
+      ],
+      "mainsAngle": "GS Paper II and III linkage: Global governance, climate diplomacy and sustainable development metrics. Analytical angle: credibility of global indices, climate equity, technology governance and reform of multilateral environmental negotiations.",
+      "flashcards": [
+        {
+          "front": "Which organization publishes the Global Gender Gap Report?",
+          "back": "World Economic Forum"
+        },
+        {
+          "front": "Which convention is associated with wetlands conservation?",
+          "back": "Ramsar Convention"
+        },
+        {
+          "front": "Which protocol targeted ozone-depleting substances?",
+          "back": "Montreal Protocol, 1987"
+        }
+      ],
+      "diagramPrompt": "Infographic wheel linking major global reports with publishing organizations, alongside climate conventions, COP summits and SDG icons"
+    }
+  ]
+}

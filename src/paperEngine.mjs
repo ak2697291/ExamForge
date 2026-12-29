@@ -499,7 +499,14 @@ export async function generatePaper(options = {}) {
 
   const paperCountRow = db.prepare('SELECT COUNT(*) AS c FROM papers WHERE exam_id = ?').get(examId);
   const seqNum = (paperCountRow?.c || 0) + 1;
-  const shortName = examCfg.id === 'up-tgt-gs-2026' ? 'UP TGT 2026 GS Special' : examCfg.name.split('(')[0].trim();
+  const shortName =
+    examCfg.id === 'up-tgt-gs-2026'
+      ? 'UP TGT 2026 GS Special'
+      : examCfg.id === 'upsc-prelims-gs1'
+        ? 'UPSC Prelims GS-1'
+        : examCfg.id === 'upsc-csat'
+          ? 'UPSC CSAT Paper II'
+          : examCfg.name.split('(')[0].trim();
   const modeLabels = {
     full_mock: `${shortName} Full Mock Test #${seqNum}`,
     hybrid_ai: `${shortName} Hybrid AI Mock #${seqNum}`,

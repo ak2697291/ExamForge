@@ -1,0 +1,383 @@
+{
+  "examId": "upsc-prelims-gs1",
+  "subjectId": "upsc_polity",
+  "subjectName": "Indian Polity, Constitution & Governance",
+  "subjectNameHi": "भारतीय राजव्यवस्था, संविधान एवं शासन",
+  "overview": "Indian Polity is among the highest-yield UPSC Prelims areas with consistent questions from Fundamental Rights, Parliament, Judiciary, Federalism, Constitutional Bodies and Local Governance. UPSC increasingly asks application-based questions combining Articles, amendments, judgments and institutional powers, making conceptual clarity more important than rote memorization. In Mains, polity overlaps strongly with governance, accountability, federalism, social justice and constitutional morality, requiring balanced constitutional analysis with landmark cases and committee recommendations.",
+  "generatedAt": "2026-12-29T15:39:06.625Z",
+  "topics": [
+    {
+      "topicId": "pol_constitution_rights",
+      "title": "Historical Evolution, Preamble, Fundamental Rights, DPSP & Duties",
+      "titleHi": "ऐतिहासिक विकास, प्रस्तावना, मौलिक अधिकार, नीति निदेशक तत्व एवं मूल कर्तव्य",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "This area forms the philosophical core of the Indian Constitution and is repeatedly tested in both static and current contexts. UPSC frequently asks conceptual distinctions between Fundamental Rights and DPSP, scope of Article 32, Preamble amendments, citizenship provisions and constitutional doctrines. Questions often combine Articles, amendments and landmark judgments such as Kesavananda Bharati, Minerva Mills and Maneka Gandhi. Understanding constitutional evolution from Regulating Act 1773 to the Constituent Assembly debates is essential for eliminating close options.",
+      "keyPoints": [
+        "Regulating Act 1773 was the first step toward centralised administration by the British in India.",
+        "Government of India Act 1935 provided federal scheme, provincial autonomy and became the major source of the Indian Constitution.",
+        "Constituent Assembly first met on 9 December 1946; Constitution adopted on 26 November 1949 and enforced on 26 January 1950.",
+        "Preamble declares India as Sovereign Socialist Secular Democratic Republic; words Socialist, Secular and Integrity added by 42nd Amendment Act 1976.",
+        "Article 12 defines State for Fundamental Rights; includes government, Parliament, state legislatures and authorities under government control.",
+        "Article 13 declares laws inconsistent with Fundamental Rights void and establishes judicial review.",
+        "Article 32 is called the heart and soul of the Constitution by Dr. B.R. Ambedkar.",
+        "Fundamental Duties were added by 42nd Amendment under Article 51A; 11th duty added by 86th Amendment Act 2002.",
+        "DPSPs are contained in Part IV Articles 36 to 51 and are non-justiciable but fundamental in governance.",
+        "Citizenship provisions are covered under Articles 5 to 11; Citizenship Act 1955 governs acquisition and termination."
+      ],
+      "formulasOrRules": [
+        "Reasonable Restrictions Test: Restrictions on FRs must be lawful, non-arbitrary and linked to grounds mentioned in Constitution.",
+        "Basic Structure Doctrine: Parliament can amend Constitution under Article 368 but cannot destroy basic structure.",
+        "Doctrine of Eclipse: Pre-constitutional laws violating FRs remain dormant, not dead.",
+        "Procedure Established by Law after Maneka Gandhi effectively includes fairness, reasonableness and non-arbitrariness.",
+        "Classification Test under Article 14: Intelligible differentia + rational nexus."
+      ],
+      "landmarkFacts": [
+        "Kesavananda Bharati v State of Kerala 1973 established Basic Structure Doctrine.",
+        "Maneka Gandhi v Union of India 1978 expanded Article 21 through due process interpretation.",
+        "Minerva Mills Case 1980 balanced Fundamental Rights and DPSP.",
+        "Golaknath Case 1967 held Parliament cannot amend Fundamental Rights before reversal in Kesavananda.",
+        "Berubari Union Case 1960 held Preamble is not part of Constitution; reversed in Kesavananda.",
+        "86th Constitutional Amendment made education a Fundamental Right under Article 21A.",
+        "42nd Amendment Act 1976 is called Mini Constitution."
+      ],
+      "commonTraps": [
+        "DPSPs are non-justiciable but not non-binding; UPSC often swaps these terms.",
+        "Article 21A applies to children aged 6 to 14 years only, not all minors.",
+        "Fundamental Duties are only for citizens, unlike many Fundamental Rights available to persons.",
+        "Preamble is neither enforceable in court nor a source of power, but it aids constitutional interpretation."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Fundamental Rights",
+          "Directive Principles"
+        ],
+        "rows": [
+          [
+            "Nature",
+            "Justiciable",
+            "Non-justiciable"
+          ],
+          [
+            "Part",
+            "Part III",
+            "Part IV"
+          ],
+          [
+            "Purpose",
+            "Political democracy",
+            "Social-economic democracy"
+          ],
+          [
+            "Enforcement",
+            "Courts can enforce",
+            "Moral-political obligation"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Historical Acts from 1773 to 1935 shape colonial governance",
+        "Step 2: Constituent Assembly debates constitutional philosophy",
+        "Step 3: Preamble + FR + DPSP + Duties create constitutional balance",
+        "Step 4: Judiciary interprets and expands constitutional morality through landmark cases"
+      ],
+      "mainsAngle": "GS Paper II linkage: Constitutional morality, balance between liberty and social justice, judicial activism versus parliamentary supremacy. Possible question: 'Discuss the evolving relationship between Fundamental Rights and Directive Principles in light of judicial interpretation and welfare governance.'",
+      "flashcards": [
+        {
+          "front": "Which Article is called the heart and soul of the Constitution?",
+          "back": "Article 32"
+        },
+        {
+          "front": "Which amendment added Fundamental Duties?",
+          "back": "42nd Constitutional Amendment Act 1976"
+        },
+        {
+          "front": "What is the age group covered under Article 21A?",
+          "back": "Children between 6 and 14 years"
+        }
+      ],
+      "diagramPrompt": "Create a constitutional wheel showing Preamble at center connected to Fundamental Rights, DPSP, Fundamental Duties and landmark Supreme Court cases with Article numbers."
+    },
+    {
+      "topicId": "pol_parliament_exec",
+      "title": "Union & State Executive, Parliament, Bills, President & Governor",
+      "titleHi": "संघ एवं राज्य कार्यपालिका, संसद, विधेयक, राष्ट्रपति एवं राज्यपाल",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "This topic tests constitutional offices, legislative procedures and executive accountability mechanisms. UPSC asks detailed factual questions on Money Bills, Ordinances, parliamentary privileges, election methods and discretionary powers of constitutional heads. The relationship between nominal and real executive remains central for both Prelims and Mains. Current controversies around Governors, anti-defection and parliamentary committees make this section dynamic.",
+      "keyPoints": [
+        "Articles 52 to 78 deal with Union Executive including President, Vice-President, PM and Council of Ministers.",
+        "President is elected by an electoral college consisting of elected MPs and elected MLAs through proportional representation by single transferable vote.",
+        "Article 74 mandates President to act on aid and advice of Council of Ministers.",
+        "Governor is appointed by President under Article 155 and holds office during President's pleasure.",
+        "Money Bill is defined under Article 110 and can be introduced only in Lok Sabha.",
+        "Rajya Sabha is a permanent house and cannot be dissolved; one-third members retire every two years.",
+        "Anti-Defection Law was added by 52nd Amendment Act 1985 under Tenth Schedule.",
+        "Parliamentary committees are classified into standing and ad hoc committees.",
+        "Ordinance-making power of President is under Article 123 and Governor under Article 213.",
+        "No-confidence motion can only be introduced in Lok Sabha."
+      ],
+      "formulasOrRules": [
+        "Money Bill Test: If certified by Speaker and contains only matters under Article 110.",
+        "Collective Responsibility Rule: Council of Ministers collectively responsible to Lok Sabha under Article 75(3).",
+        "Joint Sitting Rule: Allowed under Article 108 except for Constitutional Amendment Bills and Money Bills.",
+        "Ordinance Validity: Ceases six weeks after reassembly of Parliament unless approved."
+      ],
+      "landmarkFacts": [
+        "Shamsher Singh Case 1974 clarified President and Governor act on ministerial advice.",
+        "Kihoto Hollohan Case 1992 upheld constitutional validity of Anti-Defection Law.",
+        "91st Constitutional Amendment Act 2003 strengthened anti-defection provisions.",
+        "Nabam Rebia Case 2016 limited discretionary powers of Governor.",
+        "Office of Profit provisions under Articles 102 and 191 frequently appear in Prelims.",
+        "Departmentally Related Standing Committees introduced in 1993.",
+        "Vice-President is ex-officio Chairman of Rajya Sabha under Article 64."
+      ],
+      "commonTraps": [
+        "Rajya Sabha cannot reject a Money Bill; it can only recommend changes within 14 days.",
+        "President does not possess absolute veto over ordinary legislation in practice.",
+        "Governor is not elected directly by people unlike US Governors.",
+        "Constitutional Amendment Bills do not require President's prior recommendation."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Parliamentary System",
+          "Presidential System"
+        ],
+        "rows": [
+          [
+            "Executive",
+            "Real executive from legislature",
+            "Separate from legislature"
+          ],
+          [
+            "Responsibility",
+            "Collectively responsible",
+            "Fixed tenure"
+          ],
+          [
+            "Head of State",
+            "Nominal",
+            "Real executive"
+          ],
+          [
+            "Example",
+            "India and UK",
+            "USA"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Bill introduced in either House",
+        "Step 2: Readings, committee scrutiny and voting",
+        "Step 3: Passage in both Houses or special Money Bill route",
+        "Step 4: President's assent converts bill into law"
+      ],
+      "mainsAngle": "GS Paper II linkage: Parliamentary accountability, ordinance misuse, role of Governor and legislative decline. Possible question: 'Examine whether the office of Governor has evolved into a source of federal tension in India.'",
+      "flashcards": [
+        {
+          "front": "Which Article defines Money Bill?",
+          "back": "Article 110"
+        },
+        {
+          "front": "Which House alone can pass a no-confidence motion?",
+          "back": "Lok Sabha"
+        },
+        {
+          "front": "Under which Article can the President promulgate ordinances?",
+          "back": "Article 123"
+        }
+      ],
+      "diagramPrompt": "Visualize Indian parliamentary system with President, PM, Council of Ministers, Lok Sabha and Rajya Sabha linked through legislative and executive accountability arrows."
+    },
+    {
+      "topicId": "pol_judiciary_federal",
+      "title": "Judiciary, Basic Structure, Federalism, Centre-State & Emergency",
+      "titleHi": "न्यायपालिका, मूल संरचना, संघवाद, केंद्र-राज्य संबंध एवं आपातकाल",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "This section combines constitutional theory with institutional practice and is highly important for analytical Prelims questions. UPSC regularly tests judicial review, emergency provisions, legislative relations and Finance Commission recommendations. Federal disputes, Article 356 misuse and tribunal reforms remain recurring themes. Landmark judgments and constitutional amendments are essential for mastering this topic.",
+      "keyPoints": [
+        "Supreme Court is established under Article 124 and acts as guardian of Constitution.",
+        "Judicial Review derives from Articles 13, 32, 131, 136, 226 and 227.",
+        "India follows quasi-federal structure with unitary bias.",
+        "Seventh Schedule divides powers into Union List, State List and Concurrent List.",
+        "Article 356 deals with President's Rule in states.",
+        "National Emergency under Article 352 can be declared on war, external aggression or armed rebellion.",
+        "Finance Commission under Article 280 recommends tax devolution between Union and States.",
+        "Inter-State Council established under Article 263 promotes coordination.",
+        "73rd and 74th Amendments strengthened local federalism.",
+        "Basic Structure includes judicial review, federalism, secularism and parliamentary democracy."
+      ],
+      "formulasOrRules": [
+        "Repugnancy Rule under Article 254: Central law prevails over conflicting state law in Concurrent List.",
+        "Emergency Effect Rule: During National Emergency, Parliament can legislate on State List.",
+        "Basic Structure Test: Constitutional amendment invalid if it damages core constitutional identity.",
+        "Federal Balance Rule: Legislative, administrative and financial relations maintain constitutional equilibrium."
+      ],
+      "landmarkFacts": [
+        "S.R. Bommai Case 1994 restricted arbitrary use of Article 356.",
+        "Kesavananda Bharati Case 1973 established Basic Structure Doctrine.",
+        "NJAC Judgment 2015 struck down 99th Constitutional Amendment affecting judicial independence.",
+        "ADM Jabalpur Case 1976 related to suspension of rights during Emergency; later criticized.",
+        "44th Constitutional Amendment Act 1978 replaced internal disturbance with armed rebellion.",
+        "Punchhi Commission 2007 examined Centre-State relations.",
+        "Sarkaria Commission 1983 recommended cooperative federalism reforms."
+      ],
+      "commonTraps": [
+        "Article 360 Financial Emergency has never been declared in India.",
+        "Concurrent List is not borrowed from USA; it is borrowed from Australian Constitution.",
+        "Article 356 concerns state emergency, not national emergency.",
+        "Judicial Review and Judicial Activism are not synonymous concepts."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Federal Features",
+          "Unitary Features"
+        ],
+        "rows": [
+          [
+            "Constitution",
+            "Dual polity",
+            "Single Constitution"
+          ],
+          [
+            "Powers",
+            "Division through Seventh Schedule",
+            "Strong Centre"
+          ],
+          [
+            "Judiciary",
+            "Independent judiciary",
+            "Integrated judiciary"
+          ],
+          [
+            "Emergency",
+            "State autonomy",
+            "Centre gains dominance"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Constitution divides powers between Centre and States",
+        "Step 2: Judiciary interprets disputes through judicial review",
+        "Step 3: Emergencies temporarily alter federal balance",
+        "Step 4: Commissions and councils promote cooperative federalism"
+      ],
+      "mainsAngle": "GS Paper II linkage: Cooperative federalism, judicial independence and emergency misuse. Possible question: 'Evaluate the role of the Supreme Court in preserving constitutional federalism in India.'",
+      "flashcards": [
+        {
+          "front": "Which Article deals with President's Rule?",
+          "back": "Article 356"
+        },
+        {
+          "front": "Which amendment replaced internal disturbance with armed rebellion?",
+          "back": "44th Constitutional Amendment Act 1978"
+        },
+        {
+          "front": "Which case restricted misuse of Article 356?",
+          "back": "S.R. Bommai Case 1994"
+        }
+      ],
+      "diagramPrompt": "Create a federal pyramid showing Union, States and Local Governments with arrows for legislative, administrative and financial relations plus emergency override pathways."
+    },
+    {
+      "topicId": "pol_bodies_local_gov",
+      "title": "Constitutional/Statutory Bodies, Panchayati Raj, Elections & Governance",
+      "titleHi": "संवैधानिक/वैधानिक निकाय, पंचायती राज, चुनाव एवं शासन",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "This section focuses on institutional governance architecture and decentralized democracy. UPSC asks factual and conceptual questions on Election Commission, CAG, Finance Commission, local bodies and governance reforms. Amendments, committee recommendations and constitutional status of bodies are frequently tested. Panchayati Raj and urban governance are increasingly linked to themes of grassroots democracy and fiscal decentralization.",
+      "keyPoints": [
+        "Election Commission is a constitutional body under Article 324.",
+        "Comptroller and Auditor General is provided under Article 148 and audits Union and State accounts.",
+        "Finance Commission is constituted every five years under Article 280.",
+        "73rd Constitutional Amendment Act 1992 added Part IX for Panchayats.",
+        "74th Constitutional Amendment Act 1992 added Part IXA for Municipalities.",
+        "Gram Sabha is the foundation of Panchayati Raj system.",
+        "State Election Commission conducts local body elections under Articles 243K and 243ZA.",
+        "District Planning Committee is constituted under Article 243ZD.",
+        "NITI Aayog replaced Planning Commission in 2015 and is an executive body.",
+        "Lokpal and Lokayuktas Act 2013 established anti-corruption ombudsman framework."
+      ],
+      "formulasOrRules": [
+        "3Fs Principle of Decentralisation: Functions, Funds and Functionaries.",
+        "Constitutional Body Rule: Created directly by Constitution and powers defined therein.",
+        "State Finance Commission Rule: Constituted every five years to review local body finances.",
+        "Reservation Rule in Panchayats: Not less than one-third seats reserved for women under Article 243D."
+      ],
+      "landmarkFacts": [
+        "Balwant Rai Mehta Committee 1957 recommended democratic decentralisation.",
+        "Ashok Mehta Committee 1978 recommended two-tier Panchayati Raj.",
+        "L.M. Singhvi Committee recommended constitutional status to Panchayats.",
+        "73rd and 74th Amendments came into force in 1993.",
+        "CAG is regarded as guardian of public purse.",
+        "Election Commission became multi-member body in 1993.",
+        "GST Council under Article 279A is a federal constitutional body."
+      ],
+      "commonTraps": [
+        "NITI Aayog is not a constitutional or statutory body.",
+        "State Election Commission is separate from Election Commission of India.",
+        "CAG audits expenditure but does not control release of funds.",
+        "Gram Sabha consists of registered voters, not elected representatives alone."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Constitutional Body",
+          "Statutory Body"
+        ],
+        "rows": [
+          [
+            "Creation",
+            "By Constitution",
+            "By Act of Parliament"
+          ],
+          [
+            "Examples",
+            "ECI, CAG, UPSC",
+            "NHRC, CBI"
+          ],
+          [
+            "Amendment",
+            "Needs constitutional amendment",
+            "Simple legislative change"
+          ],
+          [
+            "Powers",
+            "Constitutionally protected",
+            "Defined by statute"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Constitutional bodies ensure accountability and neutrality",
+        "Step 2: Local governments enable decentralised democracy",
+        "Step 3: State Finance and Election Commissions support local autonomy",
+        "Step 4: Governance institutions improve transparency and service delivery"
+      ],
+      "mainsAngle": "GS Paper II linkage: Democratic decentralisation, local governance reforms and institutional accountability. Possible question: 'Why have Panchayati Raj Institutions not fully emerged as institutions of self-government despite constitutional status?'",
+      "flashcards": [
+        {
+          "front": "Which amendment gave constitutional status to Panchayats?",
+          "back": "73rd Constitutional Amendment Act 1992"
+        },
+        {
+          "front": "Under which Article is the Election Commission established?",
+          "back": "Article 324"
+        },
+        {
+          "front": "What are the 3Fs of decentralisation?",
+          "back": "Functions, Funds and Functionaries"
+        }
+      ],
+      "diagramPrompt": "Design a governance ecosystem map connecting constitutional bodies, statutory bodies, Panchayats, Municipalities, State Finance Commission and Election Commission with accountability arrows."
+    }
+  ]
+}

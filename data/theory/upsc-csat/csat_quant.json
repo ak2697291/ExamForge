@@ -1,0 +1,374 @@
+{
+  "examId": "upsc-csat",
+  "subjectId": "csat_quant",
+  "subjectName": "Quantitative Aptitude & Basic Numeracy",
+  "subjectNameHi": "संख्यात्मक अभियोग्यता एवं आधारभूत गणित",
+  "overview": "UPSC CSAT Quantitative Aptitude focuses on speed, conceptual clarity, elimination techniques and interpretation under time pressure rather than advanced mathematics. Recent Prelims trends show increasing integration of arithmetic with logical framing, data interpretation and approximation-based solving, making formula memorization alone insufficient. Strong command over ratios, percentages, number properties, probability and time-work models significantly improves accuracy and helps clear the qualifying CSAT threshold comfortably.",
+  "generatedAt": "2026-12-29T15:40:19.369Z",
+  "topics": [
+    {
+      "topicId": "csat_q_numbers",
+      "title": "Number System, Divisibility, Remainders, HCF-LCM & Digit Puzzles",
+      "titleHi": "संख्या पद्धति, विभाज्यता, शेषफल, महत्तम समापवर्तक-लघुत्तम समापवर्त्य एवं अंक पहेलियाँ",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Number System forms the foundation of most CSAT quantitative questions because divisibility logic, remainders and cyclicity reduce lengthy calculations into pattern recognition. UPSC frequently tests conceptual understanding of factors, co-primes, parity, cyclic remainders and digit behavior rather than direct arithmetic. HCF-LCM applications appear in scheduling, grouping and synchronization questions. Digit puzzles and base properties test observation speed and elimination ability under pressure.",
+      "keyPoints": [
+        "A number divisible by 3 if sum of digits divisible by 3.",
+        "A number divisible by 11 if difference of alternate digit sums is divisible by 11.",
+        "For co-prime numbers a and b: HCF = 1 and LCM = product.",
+        "Product of two numbers = HCF × LCM.",
+        "Remainder theorem shortcut: (a+b)%n = [(a%n)+(b%n)]%n.",
+        "Euler-type cyclicity patterns help in large exponent remainder problems.",
+        "Even × anything = even; odd × odd = odd.",
+        "Trailing zeros in factorial depend on powers of 5.",
+        "Number of factors formula: if n = p^a q^b then total factors = (a+1)(b+1).",
+        "Greatest possible HCF from given remainders can be obtained from difference of numbers."
+      ],
+      "formulasOrRules": [
+        "LCM × HCF = Product of two numbers",
+        "Remainder when a number is divided by n lies between 0 and n-1",
+        "If a leaves remainder r on division by n, then a = nq + r",
+        "For powers: last digit cycles repeat periodically",
+        "Number of trailing zeros in n! = floor(n/5)+floor(n/25)+...",
+        "For fractions: HCF of fractions = HCF of numerators / LCM of denominators",
+        "Digital root obtained by repeated digit sum helps quick checking"
+      ],
+      "landmarkFacts": [
+        "Divisibility by 9 depends on digit sum divisibility by 9.",
+        "Prime numbers greater than 3 are of form 6n±1.",
+        "Consecutive integers are always co-prime.",
+        "LCM of co-prime numbers equals their product.",
+        "Square numbers have odd number of factors.",
+        "Perfect cubes have factor count in form multiple of 3 plus 1.",
+        "Remainder patterns often repeat cyclically after fixed intervals."
+      ],
+      "commonTraps": [
+        "Confusing HCF with LCM in scheduling problems.",
+        "Ignoring zero remainder possibility in divisibility questions.",
+        "Applying divisibility tests incorrectly to negative differences.",
+        "Missing cyclic repetition in large exponent remainder problems."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Meaning",
+            "HCF: Greatest common divisor",
+            "LCM: Least common multiple"
+          ],
+          [
+            "Application",
+            "Grouping and reduction",
+            "Synchronization and repetition"
+          ],
+          [
+            "Co-prime Numbers",
+            "HCF = 1",
+            "LCM = Product"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Identify divisibility or remainder pattern",
+        "Step 2: Reduce expression using modular arithmetic",
+        "Step 3: Apply cyclicity or factorization",
+        "Step 4: Eliminate impossible answer choices"
+      ],
+      "mainsAngle": "Useful for aptitude-based governance exams and data interpretation in GS-III. Analytical angle: role of quantitative reasoning in evidence-based policymaking and administrative efficiency.",
+      "flashcards": [
+        {
+          "front": "What is the relationship between HCF and LCM of two numbers?",
+          "back": "Product of numbers = HCF × LCM"
+        },
+        {
+          "front": "How are trailing zeros in factorial calculated?",
+          "back": "Count powers of 5 using n/5 + n/25 + ..."
+        },
+        {
+          "front": "What is the divisibility rule for 11?",
+          "back": "Difference of alternate digit sums must be divisible by 11"
+        }
+      ],
+      "diagramPrompt": "Visual mind map showing divisibility tests, cyclic remainder wheel, HCF-LCM linkage and digit puzzle shortcuts with color-coded examples"
+    },
+    {
+      "topicId": "csat_q_pnc_prob",
+      "title": "Permutations, Combinations, Probability & Counting Principles",
+      "titleHi": "क्रमचय, संचय, प्रायिकता एवं गणना सिद्धांत",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "UPSC tests counting logic through arrangements, selections and event-based probability situations where conceptual clarity matters more than formula memorization. Questions often combine conditional restrictions, circular arrangements or probability with real-life contexts. Efficient counting through complementary cases and symmetry saves time. Probability questions are increasingly integrated with combinatorics and data interpretation frameworks.",
+      "keyPoints": [
+        "Permutation deals with arrangement; combination deals with selection.",
+        "nPr = n!/(n-r)!",
+        "nCr = n!/[r!(n-r)!]",
+        "nCr = nC(n-r) symmetry principle.",
+        "Probability = favorable outcomes/total outcomes.",
+        "Independent events: P(A and B)=P(A)×P(B).",
+        "Complementary probability often simplifies calculations.",
+        "Circular permutation formula for distinct objects = (n-1)!",
+        "Repeated objects require division by factorial repetition counts.",
+        "At least one type questions are best solved using complement method."
+      ],
+      "formulasOrRules": [
+        "nPr = n!/(n-r)!",
+        "nCr = n!/[r!(n-r)!]",
+        "Probability = Favorable/Total",
+        "P(not A)=1-P(A)",
+        "For independent events: P(A∩B)=P(A)P(B)",
+        "Circular arrangement of n persons = (n-1)!",
+        "Total subsets of n elements = 2^n"
+      ],
+      "landmarkFacts": [
+        "0! = 1 by convention.",
+        "Probability value always lies between 0 and 1.",
+        "Mutually exclusive events cannot occur together.",
+        "Combination values are symmetric around midpoint.",
+        "Derangements count arrangements with no fixed positions.",
+        "Pascal triangle generates combinations.",
+        "Expected value concept sometimes used in advanced CSAT sets."
+      ],
+      "commonTraps": [
+        "Using permutation instead of combination in selection questions.",
+        "Ignoring identical objects in arrangements.",
+        "Adding probabilities of non-mutually exclusive events directly.",
+        "Missing complementary counting shortcuts."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Focus",
+            "Permutation: Arrangement",
+            "Combination: Selection"
+          ],
+          [
+            "Order Importance",
+            "Important",
+            "Not Important"
+          ],
+          [
+            "Formula",
+            "nPr",
+            "nCr"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Identify whether order matters",
+        "Step 2: Choose counting model or probability model",
+        "Step 3: Apply restriction or complement logic",
+        "Step 4: Simplify factorials and verify outcome range"
+      ],
+      "mainsAngle": "Useful in policy analytics, sampling and risk assessment discussions in governance. Analytical angle: probabilistic thinking in disaster management, elections and public health planning.",
+      "flashcards": [
+        {
+          "front": "What is the key difference between permutation and combination?",
+          "back": "Order matters in permutation but not in combination"
+        },
+        {
+          "front": "What is the probability of an impossible event?",
+          "back": "0"
+        },
+        {
+          "front": "What is the formula for circular arrangement of n distinct objects?",
+          "back": "(n-1)!"
+        }
+      ],
+      "diagramPrompt": "Flowchart comparing permutation vs combination, factorial simplification ladder and probability tree diagrams with event branching"
+    },
+    {
+      "topicId": "csat_q_arithmetic",
+      "title": "Percentages, Profit-Loss, Ratio, Average, Mixtures & SI/CI",
+      "titleHi": "प्रतिशत, लाभ-हानि, अनुपात, औसत, मिश्रण एवं साधारण-ब्याज/चक्रवृद्धि-ब्याज",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Arithmetic dominates UPSC CSAT due to its application-based nature and direct linkage with everyday reasoning. UPSC prefers percentage change, ratio transformation, averages, partnership and interest calculations framed in practical contexts. Approximation, unitary methods and proportional reasoning are crucial for solving quickly. Multiple arithmetic concepts are often integrated into a single problem.",
+      "keyPoints": [
+        "Percentage increase and decrease are not mutually reversible.",
+        "Successive percentage changes use multiplication factors.",
+        "Profit% = Profit/CP × 100.",
+        "Discount always calculated on marked price.",
+        "Ratio can be converted into fractions for faster solving.",
+        "Weighted average concept is vital in mixtures.",
+        "Simple interest grows linearly while compound interest grows exponentially.",
+        "For equal investments average = arithmetic mean.",
+        "Alligation rule helps quick mixture calculations.",
+        "Population growth and depreciation use compound growth models."
+      ],
+      "formulasOrRules": [
+        "Profit = SP - CP",
+        "Profit% = (Profit/CP)×100",
+        "SI = (P×R×T)/100",
+        "CI = P(1+R/100)^T - P",
+        "Average = Sum of observations/Number of observations",
+        "New value = Original × (1 ± percentage/100)",
+        "Alligation difference rule for mixtures"
+      ],
+      "landmarkFacts": [
+        "20% increase followed by 20% decrease gives net 4% decrease.",
+        "Ratio and proportion are heavily used in DI and arithmetic integration.",
+        "Compound interest exceeds simple interest after first year.",
+        "Weighted averages dominate mixture questions.",
+        "Successive discounts multiply rather than add.",
+        "Partnership problems use investment × time concept.",
+        "Population and depreciation use same compound formula logic."
+      ],
+      "commonTraps": [
+        "Adding successive percentages directly.",
+        "Using selling price instead of cost price in profit percentage.",
+        "Ignoring time factor in partnership problems.",
+        "Confusing simple interest with compound interest growth."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Interest Growth",
+            "Simple Interest: Linear",
+            "Compound Interest: Exponential"
+          ],
+          [
+            "Average Type",
+            "Arithmetic Mean",
+            "Weighted Mean"
+          ],
+          [
+            "Percentage Change",
+            "Direct Addition Incorrect",
+            "Multiplication Factor Correct"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Convert percentages into fractions or multipliers",
+        "Step 2: Identify relation among quantities",
+        "Step 3: Apply unitary or alligation method",
+        "Step 4: Verify final percentage or ratio logically"
+      ],
+      "mainsAngle": "Useful in economic governance, budgeting and welfare scheme analysis. Analytical angle: inflation, financial inclusion and interest-rate transmission in public policy.",
+      "flashcards": [
+        {
+          "front": "What is the formula for compound interest amount?",
+          "back": "A = P(1+R/100)^T"
+        },
+        {
+          "front": "Why are successive percentages not directly additive?",
+          "back": "Each percentage acts on changed base value"
+        },
+        {
+          "front": "What is the core principle behind alligation?",
+          "back": "Ratio of quantities equals inverse ratio of deviations"
+        }
+      ],
+      "diagramPrompt": "Infographic linking percentages, ratios, averages and interest formulas through real-life money flow and mixture balancing visuals"
+    },
+    {
+      "topicId": "csat_q_tsw_di",
+      "title": "Time-Speed-Distance, Time-Work, Pipes, Mensuration & Data Interpretation",
+      "titleHi": "समय-गति-दूरी, समय-कार्य, पाइप, क्षेत्रमिति एवं आँकड़ा व्याख्या",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "This area tests mathematical modeling, interpretation and speed optimization under time constraints. UPSC frequently frames problems around trains, boats, work efficiency, pipes and charts requiring conversion of verbal information into equations. Data Interpretation questions emphasize ratio-based approximation rather than heavy calculations. Mensuration checks visualization and formula application in practical geometry contexts.",
+      "keyPoints": [
+        "Speed = Distance/Time.",
+        "Average speed for equal distances = 2xy/(x+y).",
+        "Relative speed concept is critical in train problems.",
+        "Work efficiency is inverse of time taken.",
+        "If A can do work in x days, one-day work = 1/x.",
+        "Pipes and cisterns follow same work-rate logic.",
+        "Area and volume formulas must be memorized for standard figures.",
+        "Pie charts and bar graphs often require percentage approximation.",
+        "Boats and streams use upstream-downstream speed adjustments.",
+        "Data interpretation demands comparison rather than exact calculation in many cases."
+      ],
+      "formulasOrRules": [
+        "Speed = Distance/Time",
+        "Distance = Speed × Time",
+        "Work = Rate × Time",
+        "Combined work: 1/T = 1/x + 1/y",
+        "Relative speed in opposite direction = sum of speeds",
+        "Area of circle = πr²",
+        "Volume of cylinder = πr²h"
+      ],
+      "landmarkFacts": [
+        "Train crossing problems depend on total length covered.",
+        "Average speed is not arithmetic mean unless time intervals equal.",
+        "Work rates add algebraically.",
+        "Leakage pipes contribute negative work.",
+        "Mensuration questions often use unit conversion traps.",
+        "DI sets increasingly emphasize approximation and elimination.",
+        "Relative speed simplifies moving body problems drastically."
+      ],
+      "commonTraps": [
+        "Using arithmetic mean instead of harmonic average for equal distances.",
+        "Ignoring train length while crossing poles or platforms.",
+        "Adding times directly instead of work rates.",
+        "Forgetting unit conversion in mensuration and DI."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Movement",
+            "Same Direction: Difference of Speeds",
+            "Opposite Direction: Sum of Speeds"
+          ],
+          [
+            "Work Logic",
+            "Individual Efficiency",
+            "Combined Efficiency"
+          ],
+          [
+            "DI Method",
+            "Exact Calculation",
+            "Approximation and Elimination"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Translate statement into rate relation",
+        "Step 2: Standardize units and variables",
+        "Step 3: Apply formula or proportional logic",
+        "Step 4: Approximate intelligently for quick elimination"
+      ],
+      "mainsAngle": "Relevant for infrastructure planning, productivity analysis and evidence-based administration. Analytical angle: efficiency optimization in public service delivery and data-driven governance.",
+      "flashcards": [
+        {
+          "front": "What is the formula for average speed over equal distances?",
+          "back": "2xy/(x+y)"
+        },
+        {
+          "front": "How is combined work calculated?",
+          "back": "Add individual work rates: 1/x + 1/y"
+        },
+        {
+          "front": "What is relative speed in opposite directions?",
+          "back": "Sum of individual speeds"
+        }
+      ],
+      "diagramPrompt": "Dynamic visual showing train crossing models, work-rate pipelines, mensuration solids and colorful DI charts with shortcut annotations"
+    }
+  ]
+}

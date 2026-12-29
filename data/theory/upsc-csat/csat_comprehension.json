@@ -1,0 +1,274 @@
+{
+  "examId": "upsc-csat",
+  "subjectId": "csat_comprehension",
+  "subjectName": "Reading Comprehension & Inference",
+  "subjectNameHi": "बोधगम्यता एवं निष्कर्ष",
+  "overview": "UPSC CSAT Reading Comprehension increasingly tests inference quality rather than direct factual extraction, with emphasis on logical consistency, tone recognition, and hidden assumptions. Passages are often drawn from governance, ethics, economy, environment, science, and philosophy, demanding quick elimination of extreme or emotionally loaded options. In recent Prelims trends, implication-based and critical reasoning questions have shown high weightage because they assess analytical reading, decision-making, and civil-service aptitude simultaneously.",
+  "generatedAt": "2026-12-29T15:40:16.341Z",
+  "topics": [
+    {
+      "topicId": "csat_rc_inference",
+      "title": "Logical Inference, Corollary & Implication Passages",
+      "titleHi": "तार्किक निष्कर्ष, परिणाम एवं निहितार्थ आधारित गद्यांश",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Inference questions test the ability to derive what is logically supported by the passage without introducing external assumptions. UPSC frequently frames close options where one is directly supported while others are exaggerated, emotionally loaded, or partially true. Corollary and implication questions require identifying the natural consequence of the author's reasoning rather than factual recall. Candidates must distinguish between what is stated, implied, and merely possible. Precision in reading qualifiers such as 'most', 'likely', 'rarely', and 'cannot' is central to accuracy.",
+      "keyPoints": [
+        "Inference must arise strictly from the passage and not from personal knowledge.",
+        "Corollary means a logical extension that necessarily follows from the argument.",
+        "Implication refers to an indirect but reasonably deducible meaning.",
+        "UPSC commonly uses governance and ethics passages to test policy implications.",
+        "Extreme words such as 'always', 'never', and 'completely' are often incorrect unless explicitly supported.",
+        "Read author intent before evaluating answer choices.",
+        "Differentiate between 'possible inference' and 'best inference'; UPSC asks the strongest supported conclusion.",
+        "Negative framing traps are common: 'cannot be inferred' versus 'can be inferred'.",
+        "Pay attention to contrast indicators like however, although, despite, yet, and nevertheless.",
+        "Time-efficient approach: read question first, then identify relevant paragraph lines."
+      ],
+      "formulasOrRules": [
+        "Inference Rule: Stated Fact + Logical Extension - External Assumption = Valid Inference",
+        "Corollary Test: If denial of the statement weakens the passage logic, it is likely valid.",
+        "Elimination Shortcut: Reject options with emotional exaggeration or universal claims.",
+        "Keyword Tracking Rule: Trace qualifiers such as some, many, often, rarely, majority, and likely.",
+        "Implication Test: Ask whether the author would reasonably agree with the statement."
+      ],
+      "landmarkFacts": [
+        "UPSC CSAT 2014 onwards shifted from direct comprehension to analytical inference-heavy passages.",
+        "Ethics-themed passages frequently test administrative implications and public reasoning.",
+        "Environmental passages often use scientific uncertainty to test nuanced inference.",
+        "Economic reform passages commonly include hidden causality traps.",
+        "Philosophical passages usually require identifying implied worldview rather than factual detail.",
+        "Science passages test distinction between hypothesis, evidence, and conclusion."
+      ],
+      "commonTraps": [
+        "Choosing an option that sounds factually correct but is unsupported by the passage.",
+        "Confusing implication with author's explicit opinion.",
+        "Selecting extreme conclusions from moderate statements.",
+        "Ignoring double negatives in question framing."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Nature",
+            "Inference: logically derived conclusion",
+            "Assumption: unstated premise"
+          ],
+          [
+            "Evidence Level",
+            "Supported by passage clues",
+            "Required for argument validity"
+          ],
+          [
+            "UPSC Trap",
+            "Over-reading implications",
+            "Injecting external beliefs"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Read question stem carefully for 'infer', 'imply', or 'follow'.",
+        "Step 2: Identify core argument and author stance in the passage.",
+        "Step 3: Eliminate options with exaggeration, emotion, or outside knowledge.",
+        "Step 4: Select the option most strongly supported by textual logic."
+      ],
+      "mainsAngle": "GS Paper IV linkage through ethical reasoning and evidence-based decision making; analytical angle includes balancing logical interpretation with administrative prudence in policymaking.",
+      "flashcards": [
+        {
+          "front": "What is the key difference between inference and assumption in RC?",
+          "back": "Inference is derived from the passage; assumption is an unstated premise underlying the argument."
+        },
+        {
+          "front": "Which options are commonly incorrect in inference questions?",
+          "back": "Extreme, emotional, or externally sourced statements."
+        },
+        {
+          "front": "What is the safest strategy in implication questions?",
+          "back": "Choose the most logically supported and least exaggerated option."
+        }
+      ],
+      "diagramPrompt": "Create a decision-tree diagram showing passage statement to inference validation, elimination of extreme options, and final logical implication selection."
+    },
+    {
+      "topicId": "csat_rc_assumption",
+      "title": "Valid Assumptions, Main Idea & Crux of the Passage",
+      "titleHi": "वैध मान्यताएँ, मुख्य विचार एवं गद्यांश का सार",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Assumption-based questions examine whether candidates can identify hidden premises on which the author's argument depends. Main idea and crux questions test the ability to compress an entire passage into its central theme without distortion. UPSC often includes abstract philosophical or socio-economic passages where distractors focus on minor details instead of the core argument. The challenge lies in distinguishing supporting examples from the primary thesis. Accurate comprehension requires understanding structure, tone, and recurring keywords.",
+      "keyPoints": [
+        "An assumption is unstated but necessary for the argument to hold.",
+        "Main idea questions focus on the author's central purpose rather than isolated facts.",
+        "The crux is the shortest accurate summary preserving the author's intent.",
+        "UPSC frequently uses social justice, democracy, ethics, and development themes.",
+        "Repeated concepts and keywords usually indicate the central idea.",
+        "Examples and anecdotes are generally supportive, not the main idea.",
+        "Assumption questions can be solved using the negation technique.",
+        "Avoid options that are too broad or too narrow compared to the passage scope.",
+        "Introductory and concluding lines often contain the core thesis.",
+        "Balanced summaries are preferred over sensational or moralistic conclusions."
+      ],
+      "formulasOrRules": [
+        "Negation Test: If negating a statement weakens the argument, it is likely an assumption.",
+        "Main Idea Formula: Repeated Theme + Author Purpose + Overall Scope.",
+        "Crux Rule: Preserve meaning while removing examples and decorative details.",
+        "Scope Filter: Correct option matches the passage breadth exactly.",
+        "Keyword Anchor Rule: Trace recurring nouns and value judgments."
+      ],
+      "landmarkFacts": [
+        "UPSC CSAT 2018 and 2020 featured several abstract philosophy-based main idea questions.",
+        "Development and governance passages often test hidden assumptions about state capacity.",
+        "Gender and social justice passages commonly include broad-value distractors.",
+        "Technology passages frequently test assumptions regarding human behavior.",
+        "Passages from editorials are usually argumentative and assumption-heavy.",
+        "Scientific passages use causal assumptions that can be tested through negation."
+      ],
+      "commonTraps": [
+        "Mistaking a supporting example for the main idea.",
+        "Selecting an option that introduces moral judgment absent in the passage.",
+        "Ignoring hidden assumptions behind cause-effect arguments.",
+        "Choosing summaries that are either too specific or too general."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Focus",
+            "Main Idea: central theme",
+            "Title: catchy representation"
+          ],
+          [
+            "Nature",
+            "Assumption: hidden premise",
+            "Inference: logical conclusion"
+          ],
+          [
+            "Technique",
+            "Negation test works",
+            "Evidence test works"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Identify repeated theme and author objective.",
+        "Step 2: Separate examples from core argument.",
+        "Step 3: Apply negation test for assumptions.",
+        "Step 4: Select the most balanced and comprehensive summary."
+      ],
+      "mainsAngle": "Useful for GS Paper II and Essay where extracting the central thesis from policy debates is essential; analytical angle includes identifying implicit assumptions in governance reforms and development narratives.",
+      "flashcards": [
+        {
+          "front": "How can assumptions be tested quickly in CSAT?",
+          "back": "Use the negation technique to see whether the argument collapses."
+        },
+        {
+          "front": "What usually indicates the main idea of a passage?",
+          "back": "Repeated themes, opening thesis, and concluding emphasis."
+        },
+        {
+          "front": "Why are examples dangerous in summary questions?",
+          "back": "They may distract from the central thesis and appear more specific than the passage intent."
+        }
+      ],
+      "diagramPrompt": "Visualize a pyramid with examples at the base, supporting arguments in the middle, and the central thesis/main idea at the top with assumption links beneath."
+    },
+    {
+      "topicId": "csat_rc_tone_critical",
+      "title": "Critical Message, Rationality & Practical Suggestion Passages",
+      "titleHi": "आलोचनात्मक संदेश, तर्कसंगतता एवं व्यावहारिक सुझाव आधारित गद्यांश",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "Tone and critical message questions evaluate whether candidates can detect the author's attitude, reasoning style, and practical orientation. UPSC often frames nuanced tones such as skeptical, cautiously optimistic, analytical, reformist, or satirical rather than obvious emotional categories. Rationality-based questions test logical consistency and evidence-based argumentation. Practical suggestion questions require identifying realistic and implementable recommendations emerging from the passage. Success depends on sensitivity to language intensity, criticism style, and argumentative balance.",
+      "keyPoints": [
+        "Tone is inferred from word choice, criticism level, and argumentative balance.",
+        "UPSC prefers subtle tones such as analytical, pragmatic, reformist, or cautionary.",
+        "Rational arguments rely on evidence, coherence, and absence of contradiction.",
+        "Practical suggestions are feasible, moderate, and context-sensitive.",
+        "Emotionally charged or idealistic options are often traps.",
+        "Words like unfortunately, surprisingly, alarming, and promising indicate tone direction.",
+        "Constructive criticism differs from cynical dismissal.",
+        "Passages on governance often end with practical reform-oriented suggestions.",
+        "Scientific and economic passages usually maintain analytical or cautious tones.",
+        "The author's recommendation must logically emerge from the discussed problem."
+      ],
+      "formulasOrRules": [
+        "Tone Detection Rule: Adjective intensity + criticism style + conclusion direction.",
+        "Rationality Test: Evidence + coherence + practical feasibility.",
+        "Suggestion Filter: Implementable, balanced, and passage-linked recommendation.",
+        "Elimination Shortcut: Reject emotionally absolute or utopian solutions.",
+        "Critical Message Formula: Core problem + author's evaluative stance + proposed direction."
+      ],
+      "landmarkFacts": [
+        "UPSC frequently uses editorials discussing democracy, technology, environment, and ethics.",
+        "Analytical and balanced tones dominate official and policy-oriented passages.",
+        "Satirical tones are rare but subtle irony occasionally appears.",
+        "Economic reform passages often end with calibrated policy suggestions.",
+        "Governance passages commonly test distinction between criticism and pessimism.",
+        "Climate and sustainability passages frequently adopt cautionary-pragmatic tones."
+      ],
+      "commonTraps": [
+        "Confusing critical tone with negative or hostile tone.",
+        "Choosing impractical idealistic recommendations.",
+        "Ignoring subtle qualifiers that soften the author's stance.",
+        "Mistaking descriptive narration for endorsement."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Tone",
+            "Analytical: evidence-focused",
+            "Emotional: feeling-focused"
+          ],
+          [
+            "Criticism",
+            "Constructive: solution-oriented",
+            "Cynical: dismissive"
+          ],
+          [
+            "Suggestion",
+            "Practical: feasible",
+            "Idealistic: unrealistic"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Identify emotionally loaded or evaluative words.",
+        "Step 2: Detect whether criticism is balanced or hostile.",
+        "Step 3: Trace the author's concluding recommendation.",
+        "Step 4: Match the option with tone consistency and practical logic."
+      ],
+      "mainsAngle": "Relevant for Essay and GS Paper IV where balanced criticism and feasible recommendations are essential; analytical angle includes evidence-based governance reform and pragmatic policymaking.",
+      "flashcards": [
+        {
+          "front": "What type of tone does UPSC usually prefer in RC passages?",
+          "back": "Balanced, analytical, and nuanced tones rather than extreme emotional positions."
+        },
+        {
+          "front": "How can practical suggestions be identified?",
+          "back": "They are realistic, moderate, and directly linked to the problem discussed."
+        },
+        {
+          "front": "Why is constructive criticism important in tone questions?",
+          "back": "Because UPSC often distinguishes reform-oriented critique from pessimistic dismissal."
+        }
+      ],
+      "diagramPrompt": "Create a tone-spectrum infographic ranging from optimistic to cynical, highlighting analytical, cautionary, reformist, and pragmatic author attitudes with logical suggestion mapping."
+    }
+  ]
+}

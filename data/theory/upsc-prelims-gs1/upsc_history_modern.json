@@ -1,0 +1,274 @@
+{
+  "examId": "upsc-prelims-gs1",
+  "subjectId": "upsc_history_modern",
+  "subjectName": "Modern Indian History & Post-Independence",
+  "subjectNameHi": "आधुनिक भारतीय इतिहास एवं स्वातंत्र्योत्तर भारत",
+  "overview": "Modern Indian History consistently contributes 12–18 questions in UPSC Prelims, with repeated focus on chronology, constitutional developments, reform movements, peasant-tribal uprisings, and Gandhian phases. UPSC increasingly frames analytical questions by combining personalities, organizations, acts, and ideological differences, making conceptual clarity more important than rote memorization. Post-Independence topics are gaining weight in both Prelims and GS-I Mains, especially integration of states, linguistic reorganization, planning, non-alignment, and nation-building challenges.",
+  "generatedAt": "2026-12-29T15:38:58.764Z",
+  "topics": [
+    {
+      "topicId": "mod_british_1857_reforms",
+      "title": "British Expansion, Economic Impact, Tribal/Peasant Uprisings, 1857 & Socio-Religious Reforms",
+      "titleHi": "ब्रिटिश विस्तार, आर्थिक प्रभाव, जनजातीय/किसान विद्रोह, 1857 और सामाजिक-धार्मिक सुधार",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "This theme covers the transition from Mughal decline to British political dominance through wars, alliances, and economic penetration. UPSC frequently tests the economic consequences of colonialism, nature of tribal and peasant resistance, and the multi-dimensional causes of the Revolt of 1857. Socio-religious reform movements are important because they linked social awakening with emerging nationalism. Questions often combine chronology, reformers, acts, and ideological objectives in statement-based formats.",
+      "keyPoints": [
+        "Battle of Plassey (1757) established Company political influence; Battle of Buxar (1764) secured Diwani rights in Bengal, Bihar, and Orissa through Treaty of Allahabad (1765).",
+        "Subsidiary Alliance was introduced by Lord Wellesley; Doctrine of Lapse was aggressively used by Lord Dalhousie.",
+        "Permanent Settlement (1793) by Lord Cornwallis created Zamindari system in Bengal; Ryotwari system associated with Thomas Munro and Mahalwari with Holt Mackenzie.",
+        "Drain of Wealth theory was articulated by Dadabhai Naoroji in 'Poverty and Un-British Rule in India'.",
+        "Santhal Rebellion (1855–56) was led by Sidhu and Kanhu; Munda Ulgulan (1899–1900) led by Birsa Munda.",
+        "Indigo Revolt (1859–60), Deccan Riots (1875), and Pabna Movement were major peasant protests against exploitative agrarian systems.",
+        "Immediate cause of Revolt of 1857 was Enfield rifle cartridge controversy; political, military, economic, and religious causes collectively contributed.",
+        "Government of India Act 1858 ended East India Company rule and transferred authority to the British Crown.",
+        "Raja Rammohan Roy founded Brahmo Sabha in 1828; Swami Dayanand Saraswati founded Arya Samaj in 1875.",
+        "Aligarh Movement was led by Sir Syed Ahmad Khan; Ramakrishna Mission was founded by Swami Vivekananda in 1897."
+      ],
+      "formulasOrRules": [
+        "1757 Plassey -> Political foothold; 1764 Buxar -> Revenue control; 1858 -> Crown rule.",
+        "Subsidiary Alliance = British troops + Indian ruler pays subsidy + loss of foreign policy autonomy.",
+        "Doctrine of Lapse applies where adopted heir not recognized by Company.",
+        "Economic impact pattern: Deindustrialization + commercialization of agriculture + drain of wealth."
+      ],
+      "landmarkFacts": [
+        "Charter Act 1813 ended East India Company trade monopoly except tea and China trade.",
+        "Charter Act 1833 made Governor-General of Bengal the Governor-General of India.",
+        "Widow Remarriage Act passed in 1856 under influence of Ishwar Chandra Vidyasagar.",
+        "Vernacular Press Act 1878 was passed by Lord Lytton.",
+        "Hunter Commission (1882) dealt with education.",
+        "Ilbert Bill controversy occurred during Lord Ripon's tenure in 1883.",
+        "Sati was abolished in 1829 by Lord William Bentinck."
+      ],
+      "commonTraps": [
+        "Confusing Permanent Settlement with Ryotwari system and their regions.",
+        "Treating Revolt of 1857 as entirely nationalistic or entirely sepoy-based; UPSC prefers nuanced interpretation.",
+        "Swapping founders of Brahmo Samaj, Arya Samaj, and Prarthana Samaj.",
+        "Incorrectly attributing Doctrine of Lapse to Lord Wellesley instead of Lord Dalhousie."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Land Revenue",
+            "Permanent Settlement - Zamindars",
+            "Ryotwari - Direct settlement with cultivators"
+          ],
+          [
+            "British Expansion",
+            "Subsidiary Alliance - indirect control",
+            "Doctrine of Lapse - annexation policy"
+          ],
+          [
+            "Reform Movement",
+            "Brahmo Samaj - monotheism and reform",
+            "Arya Samaj - return to Vedas"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Mughal decline and rise of regional states",
+        "Step 2: European rivalry and British military victories",
+        "Step 3: Economic exploitation and social discontent",
+        "Step 4: Revolt of 1857 and socio-religious awakening"
+      ],
+      "mainsAngle": "GS-I linkage: Evaluate whether the Revolt of 1857 was a national war of independence or a collection of localized grievances. Use themes of peasant anger, sepoy grievances, princely interests, and colonial restructuring with balanced historiography.",
+      "flashcards": [
+        {
+          "front": "Who introduced the Subsidiary Alliance system?",
+          "back": "Lord Wellesley."
+        },
+        {
+          "front": "Which Act transferred power from East India Company to the British Crown?",
+          "back": "Government of India Act, 1858."
+        },
+        {
+          "front": "Who gave the Drain of Wealth theory?",
+          "back": "Dadabhai Naoroji."
+        }
+      ],
+      "diagramPrompt": "Create a timeline map from Plassey to 1857 showing British expansion policies, major tribal-peasant uprisings, socio-religious reform movements, and consequences of the Revolt of 1857."
+    },
+    {
+      "topicId": "mod_freedom_struggle",
+      "title": "INC Phases, Swadeshi, Gandhian Era, Revolutionary Movement & Constitutional Acts (1909–1947)",
+      "titleHi": "कांग्रेस के चरण, स्वदेशी, गांधी युग, क्रांतिकारी आंदोलन एवं संवैधानिक अधिनियम (1909–1947)",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "The national movement evolved from moderate constitutional methods to mass mobilization under Gandhi and parallel revolutionary activities. UPSC frequently asks about Congress sessions, constitutional reforms, ideological differences, and chronological sequencing. Gandhian movements remain a core area because they combined political strategy, social mobilization, and economic symbolism. Constitutional Acts from 1909 to 1947 are repeatedly tested through statement-based and matching questions.",
+      "keyPoints": [
+        "Indian National Congress was founded in 1885 by A.O. Hume; first session at Bombay under W.C. Bonnerjee.",
+        "Partition of Bengal (1905) triggered Swadeshi and Boycott movements; annulled in 1911.",
+        "Morley-Minto Reforms under Indian Councils Act 1909 introduced separate electorates for Muslims.",
+        "Lucknow Pact (1916) brought Congress and Muslim League together.",
+        "Champaran (1917), Ahmedabad (1918), and Kheda (1918) were Gandhi's early satyagrahas in India.",
+        "Non-Cooperation Movement (1920–22) was withdrawn after Chauri Chaura incident.",
+        "Civil Disobedience Movement began with Dandi March on 12 March 1930; Gandhi-Irwin Pact signed in 1931.",
+        "Government of India Act 1935 introduced provincial autonomy and proposed All-India Federation.",
+        "Quit India Movement launched on 8 August 1942 with slogan 'Do or Die'.",
+        "Cabinet Mission Plan (1946) proposed a three-tier federation and rejected full partition initially."
+      ],
+      "formulasOrRules": [
+        "Moderates -> constitutional agitation; Extremists -> passive resistance and swadeshi; Gandhi -> mass satyagraha.",
+        "1909 Separate electorates -> 1919 Dyarchy -> 1935 Provincial autonomy.",
+        "Gandhian method: Truth + Non-violence + Mass participation + Civil disobedience.",
+        "Chronology shortcut: Swadeshi (1905) -> Home Rule (1916) -> NCM (1920) -> CDM (1930) -> Quit India (1942)."
+      ],
+      "landmarkFacts": [
+        "Surat Split occurred in 1907 between Moderates and Extremists.",
+        "Rowlatt Act was passed in 1919 despite unanimous opposition by Indian members.",
+        "Jallianwala Bagh massacre took place on 13 April 1919 under General Dyer.",
+        "Nehru Report (1928) recommended dominion status and joint electorates.",
+        "Poona Pact (1932) was signed between Mahatma Gandhi and B.R. Ambedkar.",
+        "Cripps Mission came in 1942 offering dominion status after World War II.",
+        "Indian Independence Act 1947 partitioned British India into India and Pakistan."
+      ],
+      "commonTraps": [
+        "Confusing provisions of 1909, 1919, and 1935 Acts.",
+        "Incorrectly linking Poona Pact with Muslim separate electorates instead of depressed classes.",
+        "Treating Home Rule League as a Gandhian movement; it preceded Gandhi's mass phase.",
+        "Mixing up Lahore Session (1929) with Karachi Session (1931) resolutions."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Leadership",
+            "Moderates - Dadabhai Naoroji",
+            "Extremists - Bal Gangadhar Tilak"
+          ],
+          [
+            "Method",
+            "Non-Cooperation - boycott institutions",
+            "Civil Disobedience - break laws openly"
+          ],
+          [
+            "Constitutional Reform",
+            "1909 - Separate electorates",
+            "1935 - Provincial autonomy"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Formation of INC and Moderate phase",
+        "Step 2: Swadeshi movement and rise of Extremists",
+        "Step 3: Gandhian mass movements and constitutional negotiations",
+        "Step 4: Quit India, Cabinet Mission, and Independence"
+      ],
+      "mainsAngle": "GS-I linkage: Discuss the evolution of strategies in the Indian national movement from constitutionalism to mass civil disobedience. Include ideological debates, role of peasants and workers, and constitutional negotiations.",
+      "flashcards": [
+        {
+          "front": "Which Act introduced separate electorates for Muslims?",
+          "back": "Indian Councils Act 1909 (Morley-Minto Reforms)."
+        },
+        {
+          "front": "Which Congress session declared Purna Swaraj as the goal?",
+          "back": "Lahore Session, 1929 under Jawaharlal Nehru."
+        },
+        {
+          "front": "What was the immediate trigger for withdrawal of the Non-Cooperation Movement?",
+          "back": "Chauri Chaura incident in 1922."
+        }
+      ],
+      "diagramPrompt": "Design a layered timeline from 1885 to 1947 showing Congress phases, Gandhian movements, revolutionary organizations, constitutional acts, and partition-related negotiations."
+    },
+    {
+      "topicId": "mod_post_independence",
+      "title": "Integration of Princely States, Linguistic Reorganization & Early Foreign/Economic Policy",
+      "titleHi": "रियासतों का एकीकरण, भाषाई पुनर्गठन एवं प्रारंभिक विदेश/आर्थिक नीति",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "Post-independence consolidation involved political integration, constitutional restructuring, planned economic development, and management of regional aspirations. UPSC increasingly asks analytical questions linking federalism, language policy, planning, and national integration. The role of Sardar Patel, States Reorganisation Commission, Five-Year Plans, and Non-Aligned Movement are highly important. Questions also test constitutional provisions related to state formation and linguistic minorities.",
+      "keyPoints": [
+        "Sardar Vallabhbhai Patel and V.P. Menon integrated more than 560 princely states into the Indian Union.",
+        "Junagadh was integrated through plebiscite in 1948; Hyderabad through Operation Polo (1948); Goa through Operation Vijay (1961).",
+        "Article 1 describes India as a 'Union of States'; Article 3 empowers Parliament to reorganize states.",
+        "States Reorganisation Commission (1953) headed by Fazl Ali recommended linguistic reorganization; States Reorganisation Act passed in 1956.",
+        "Sikkim became an associate state in 1974 and a full state through 36th Constitutional Amendment Act, 1975.",
+        "Planning Commission was established in 1950; First Five-Year Plan emphasized agriculture and irrigation.",
+        "Second Five-Year Plan based on Mahalanobis model emphasized heavy industries.",
+        "Non-Aligned Movement principles were shaped by Nehru, Tito, and Nasser; Bandung Conference held in 1955.",
+        "Official Languages Act 1963 allowed continued use of English along with Hindi for official purposes.",
+        "Green Revolution during the 1960s increased wheat and rice productivity using HYV seeds, irrigation, and fertilizers."
+      ],
+      "formulasOrRules": [
+        "Article 3: Parliament can create new states by simple majority after Presidential reference to concerned state legislature.",
+        "Integration model: Instrument of Accession -> Merger agreements -> Constitutional integration.",
+        "Planning pattern: 1st Plan agriculture -> 2nd Plan heavy industry -> Green Revolution in mid-1960s.",
+        "NAM principle: Strategic autonomy without joining military blocs."
+      ],
+      "landmarkFacts": [
+        "Dhar Commission (1948) initially opposed linguistic states.",
+        "JVP Committee included Jawaharlal Nehru, Vallabhbhai Patel, and Pattabhi Sitaramayya.",
+        "Andhra Pradesh became the first linguistic state in 1953 after Potti Sriramulu's movement.",
+        "Panchsheel Agreement signed between India and China in 1954.",
+        "Five-Year Plans were discontinued after 2014; NITI Aayog formed in 2015.",
+        "Bank nationalization occurred in 1969 under Indira Gandhi.",
+        "42nd Constitutional Amendment added the words 'Socialist' and 'Secular' to the Preamble."
+      ],
+      "commonTraps": [
+        "Confusing States Reorganisation Commission recommendations with Dhar Commission views.",
+        "Incorrectly assuming Article 3 requires constitutional amendment procedure under Article 368.",
+        "Mixing Operation Polo with Goa liberation instead of Hyderabad integration.",
+        "Attributing Green Revolution primarily to the First Five-Year Plan instead of the mid-1960s phase."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "State Integration",
+            "Junagadh - plebiscite",
+            "Hyderabad - police action"
+          ],
+          [
+            "Economic Planning",
+            "First Plan - agriculture focus",
+            "Second Plan - heavy industry focus"
+          ],
+          [
+            "Foreign Policy",
+            "Non-Alignment - strategic autonomy",
+            "Military alliance - bloc politics"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Integration of princely states after 1947",
+        "Step 2: Linguistic demands and state reorganization",
+        "Step 3: Planned economic development through Five-Year Plans",
+        "Step 4: Non-alignment and nation-building challenges"
+      ],
+      "mainsAngle": "GS-I linkage: Analyze how linguistic reorganization strengthened rather than weakened Indian federalism. Include accommodation of diversity, administrative efficiency, and continuing regional aspirations.",
+      "flashcards": [
+        {
+          "front": "Which Article empowers Parliament to reorganize states?",
+          "back": "Article 3 of the Constitution."
+        },
+        {
+          "front": "Who headed the States Reorganisation Commission?",
+          "back": "Fazl Ali."
+        },
+        {
+          "front": "Which Five-Year Plan emphasized heavy industries?",
+          "back": "Second Five-Year Plan based on the Mahalanobis model."
+        }
+      ],
+      "diagramPrompt": "Visualize a post-1947 India map showing princely state integration, linguistic reorganization timeline, Five-Year Plan priorities, and major Non-Aligned Movement milestones."
+    }
+  ]
+}

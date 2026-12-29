@@ -1,0 +1,366 @@
+{
+  "examId": "upsc-prelims-gs1",
+  "subjectId": "upsc_scitech",
+  "subjectName": "Science, Technology, Space, Biotech & Defence",
+  "subjectNameHi": "विज्ञान, प्रौद्योगिकी, अंतरिक्ष, जैव प्रौद्योगिकी एवं रक्षा",
+  "overview": "Science & Technology in UPSC Prelims increasingly focuses on current affairs-backed conceptual science rather than deep numerical detail. UPSC frequently asks application-oriented questions linking ISRO missions, biotechnology tools, AI governance, cybersecurity, nuclear energy and defence systems with national initiatives and global developments. For Mains, emphasis is on ethical regulation, strategic autonomy, indigenous innovation, sustainability, digital sovereignty and dual-use technologies.",
+  "generatedAt": "2026-12-29T15:39:44.610Z",
+  "topics": [
+    {
+      "topicId": "sci_space_physics",
+      "title": "Space Tech, ISRO Missions, Orbits, Astrophysics, Quantum & Emerging Physics",
+      "titleHi": "अंतरिक्ष प्रौद्योगिकी, इसरो मिशन, कक्षाएँ, खगोलभौतिकी एवं क्वांटम भौतिकी",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "UPSC regularly tests the intersection of India’s space programme, satellite applications, astrophysics discoveries and emerging physics technologies. Questions often combine conceptual physics with current missions such as Chandrayaan, Aditya-L1 and Gaganyaan. Understanding orbital mechanics, electromagnetic spectrum, gravitational waves, dark matter and quantum technologies helps in eliminating tricky statements. UPSC also emphasizes strategic uses of satellites in agriculture, communication, navigation and disaster management.",
+      "keyPoints": [
+        "ISRO established in 1969; Department of Space created in 1972.",
+        "Chandrayaan-3 achieved soft landing near lunar south pole in August 2023 using Vikram lander and Pragyan rover.",
+        "Aditya-L1 launched in 2023 to study the Sun from Lagrange Point L1 located about 1.5 million km from Earth.",
+        "Gaganyaan aims for India’s first human spaceflight mission using LVM3 launch vehicle.",
+        "PSLV is known for polar and sun-synchronous orbit launches; GSLV Mk III/LVM3 used for heavy payloads and crew missions.",
+        "NavIC is India’s regional navigation satellite system covering India and up to 1500 km beyond.",
+        "Sun-synchronous satellites maintain consistent solar illumination and are heavily used in remote sensing.",
+        "Gravitational waves were first detected by LIGO in 2015 confirming Einstein’s General Relativity.",
+        "India-based Neutrino Observatory (INO) proposed in Tamil Nadu to study atmospheric neutrinos.",
+        "Quantum communication uses principles like entanglement and superposition for highly secure transmission."
+      ],
+      "formulasOrRules": [
+        "Escape velocity from Earth ≈ 11.2 km/s.",
+        "Geostationary orbit altitude ≈ 35,786 km above equator.",
+        "Kepler’s Third Law: T² proportional to R³.",
+        "Electromagnetic waves travel in vacuum at speed of light ≈ 3 × 10^8 m/s.",
+        "Quantum superposition allows a particle to exist in multiple states simultaneously."
+      ],
+      "landmarkFacts": [
+        "Aryabhata was India’s first satellite launched in 1975.",
+        "Mars Orbiter Mission (Mangalyaan) made India first Asian nation to reach Mars orbit in first attempt in 2014.",
+        "OneWeb satellites launched by ISRO’s LVM3 for global broadband connectivity.",
+        "Event Horizon Telescope released first black hole image in 2019.",
+        "LIGO-India approved in Maharashtra for gravitational wave detection collaboration.",
+        "SPADEX mission focuses on in-space docking technology.",
+        "Reusable Launch Vehicle-Technology Demonstrator (RLV-TD) supports low-cost launch ambitions."
+      ],
+      "commonTraps": [
+        "Geostationary and polar orbit characteristics are often swapped in options.",
+        "L1 point is between Earth and Sun, not beyond the Sun.",
+        "PSLV is wrongly associated with geostationary heavy satellites.",
+        "Dark matter does not emit electromagnetic radiation directly."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Geostationary Orbit",
+          "Polar Sun-Synchronous Orbit"
+        ],
+        "rows": [
+          [
+            "Altitude",
+            "~35,786 km",
+            "600–900 km"
+          ],
+          [
+            "Coverage",
+            "Continuous over one region",
+            "Global Earth coverage"
+          ],
+          [
+            "Major Use",
+            "Communication satellites",
+            "Remote sensing and mapping"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Launch vehicle lifts payload beyond dense atmosphere",
+        "Step 2: Rocket stages separate sequentially",
+        "Step 3: Satellite injected into transfer orbit",
+        "Step 4: Orbital correction achieves final mission orbit"
+      ],
+      "mainsAngle": "GS-3 linkage through India’s space economy, private participation, strategic deterrence and quantum technology race. Analytical angle: balancing commercialization, national security and international space governance.",
+      "flashcards": [
+        {
+          "front": "Why is PSLV called ISRO’s workhorse?",
+          "back": "Because of its reliability and repeated use for polar and sun-synchronous satellite launches."
+        },
+        {
+          "front": "What is the significance of Lagrange Point L1?",
+          "back": "It allows uninterrupted observation of the Sun with minimal fuel consumption."
+        },
+        {
+          "front": "What confirms Einstein’s prediction on spacetime ripples?",
+          "back": "Detection of gravitational waves by LIGO in 2015."
+        }
+      ],
+      "diagramPrompt": "Draw Earth with geostationary, polar and sun-synchronous orbits, ISRO launch vehicles, Chandrayaan-3 landing and Aditya-L1 at L1 point."
+    },
+    {
+      "topicId": "sci_biotech_health",
+      "title": "Biotechnology, CRISPR, Vaccines, mRNA, Stem Cells, GM Crops & Human Diseases",
+      "titleHi": "जैव प्रौद्योगिकी, क्रिस्पर, टीके, एमआरएनए, स्टेम सेल, जीएम फसलें एवं मानव रोग",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Biotechnology is a recurring UPSC hotspot because it connects agriculture, medicine, ethics and national regulation. Questions generally test conceptual clarity on DNA, RNA, vaccines, gene editing, PCR, stem cells and GM crops. UPSC also asks about biotechnology institutions, biosafety mechanisms and disease outbreaks. Current developments such as mRNA vaccines, CRISPR-Cas9 and genome sequencing are highly relevant.",
+      "keyPoints": [
+        "CRISPR-Cas9 is a gene-editing technology derived from bacterial immune defense mechanisms.",
+        "mRNA vaccines deliver messenger RNA instructions to produce antigen proteins and trigger immunity.",
+        "PCR technique amplifies DNA and was developed by Kary Mullis in 1983.",
+        "ELISA is used to detect antigen-antibody interactions in diagnostics.",
+        "Bt cotton contains gene from Bacillus thuringiensis providing resistance against bollworm.",
+        "India approved National Guidelines for Stem Cell Research through ICMR and DBT.",
+        "Genome sequencing identifies complete nucleotide sequence of an organism.",
+        "Golden Rice is biofortified with beta-carotene precursor of Vitamin A.",
+        "Monoclonal antibodies are lab-produced antibodies targeting specific antigens.",
+        "Bioremediation uses microorganisms to detoxify pollutants and oil spills."
+      ],
+      "formulasOrRules": [
+        "Central Dogma: DNA → RNA → Protein.",
+        "Restriction enzymes cut DNA at specific recognition sites.",
+        "Complementary base pairing: Adenine-Thymine and Guanine-Cytosine.",
+        "mRNA vaccines do not alter human genomic DNA.",
+        "Totipotent stem cells can develop into complete organisms."
+      ],
+      "landmarkFacts": [
+        "Human Genome Project officially completed in 2003.",
+        "India’s first DNA vaccine ZyCoV-D developed by Zydus Cadila.",
+        "Cartagena Protocol on Biosafety adopted in 2000 under CBD.",
+        "GEAC functions under Ministry of Environment, Forest and Climate Change.",
+        "CRISPR developers Jennifer Doudna and Emmanuelle Charpentier won Nobel Prize in 2020.",
+        "Covaxin developed by Bharat Biotech with ICMR collaboration.",
+        "Stem Cell research ethics regulated by ICMR-DBT guidelines."
+      ],
+      "commonTraps": [
+        "mRNA vaccines are wrongly claimed to integrate permanently into DNA.",
+        "Bt cotton resists insects, not drought.",
+        "PCR amplifies DNA, not proteins.",
+        "All GM crops are not necessarily transgenic food crops."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "mRNA Vaccine",
+          "Traditional Inactivated Vaccine"
+        ],
+        "rows": [
+          [
+            "Core Material",
+            "Messenger RNA",
+            "Killed pathogen"
+          ],
+          [
+            "Immune Trigger",
+            "Host cells produce antigen",
+            "Direct antigen exposure"
+          ],
+          [
+            "Production Speed",
+            "Rapid",
+            "Relatively slower"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Identify target gene or antigen",
+        "Step 2: Isolate or synthesize genetic material",
+        "Step 3: Introduce into vector or delivery platform",
+        "Step 4: Expression produces therapeutic or agricultural trait"
+      ],
+      "mainsAngle": "GS-3 focus on bioethics, food security, affordable healthcare and regulation of emerging biotechnology. Analytical angle: balancing innovation, biosafety, IPR and public trust.",
+      "flashcards": [
+        {
+          "front": "What is the main function of CRISPR-Cas9?",
+          "back": "Precise editing of genetic sequences by cutting DNA at targeted locations."
+        },
+        {
+          "front": "Which body regulates GM crop approvals in India?",
+          "back": "Genetic Engineering Appraisal Committee (GEAC)."
+        },
+        {
+          "front": "Why are mRNA vaccines considered rapid to develop?",
+          "back": "Because only the genetic sequence of the pathogen antigen is needed."
+        }
+      ],
+      "diagramPrompt": "Illustrate DNA to RNA to protein pathway, CRISPR gene editing, PCR amplification cycles and vaccine immune response."
+    },
+    {
+      "topicId": "sci_it_ai_cyber",
+      "title": "AI, Blockchain, Web3, 5G/6G, Cybersecurity, Semiconductors & Digital Public Infra",
+      "titleHi": "एआई, ब्लॉकचेन, वेब3, 5जी/6जी, साइबर सुरक्षा, सेमीकंडक्टर एवं डिजिटल सार्वजनिक अवसंरचना",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "UPSC increasingly integrates digital technology with governance, economy and security. Questions often test basic working principles of AI, blockchain, semiconductor fabrication, quantum computing and cybersecurity frameworks. India-specific initiatives such as IndiaAI Mission, Aadhaar, UPI, DigiLocker and semiconductor incentives are important. UPSC also emphasizes data privacy, cyber warfare and digital inclusion.",
+      "keyPoints": [
+        "Artificial Intelligence uses machine learning and neural networks to mimic cognitive functions.",
+        "Generative AI creates text, image, audio or code using large language or diffusion models.",
+        "Blockchain is a decentralized distributed ledger secured through cryptographic hashing.",
+        "5G uses high-frequency spectrum, massive MIMO and low latency communication.",
+        "6G research focuses on terahertz communication, AI-native networks and holographic communication.",
+        "Semiconductors rely mainly on silicon and gallium nitride for integrated circuits.",
+        "India Semiconductor Mission launched in 2021 to promote domestic chip manufacturing.",
+        "UPI developed by NPCI transformed interoperable digital payments infrastructure.",
+        "CERT-In is the national nodal agency for cybersecurity incident response.",
+        "Quantum computing uses qubits exploiting superposition and entanglement."
+      ],
+      "formulasOrRules": [
+        "Blockchain blocks are linked using cryptographic hash functions.",
+        "Moore’s Law predicts doubling of transistor count approximately every two years.",
+        "Low latency is critical for autonomous systems and remote surgery.",
+        "Encryption converts plaintext into ciphertext using cryptographic algorithms.",
+        "AI models require training datasets, algorithms and computational infrastructure."
+      ],
+      "landmarkFacts": [
+        "Digital Personal Data Protection Act enacted in 2023.",
+        "IndiaAI Mission approved in 2024 for AI ecosystem development.",
+        "Aadhaar implemented by UIDAI under Aadhaar Act 2016.",
+        "National Quantum Mission approved in 2023.",
+        "5G rollout in India commercially started in 2022.",
+        "DigiLocker provides digital document storage under Digital India initiative.",
+        "Semicon India Programme incentivizes fabs and display manufacturing."
+      ],
+      "commonTraps": [
+        "Blockchain and cryptocurrency are not synonymous.",
+        "5G speed alone is not the only defining feature; low latency is equally important.",
+        "AI does not inherently possess consciousness or independent intent.",
+        "Quantum computers are not replacements for all classical computers."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Blockchain",
+          "Traditional Database"
+        ],
+        "rows": [
+          [
+            "Control",
+            "Decentralized",
+            "Centralized"
+          ],
+          [
+            "Record Editing",
+            "Highly immutable",
+            "Easily editable"
+          ],
+          [
+            "Trust Mechanism",
+            "Consensus protocol",
+            "Central authority"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: User generates digital request or transaction",
+        "Step 2: Data encrypted and transmitted via network",
+        "Step 3: Authentication and validation occur",
+        "Step 4: Secure storage and service delivery through digital infrastructure"
+      ],
+      "mainsAngle": "GS-3 relevance through digital sovereignty, cyber resilience, AI ethics and semiconductor self-reliance. Analytical angle: balancing innovation with privacy, competition and national security.",
+      "flashcards": [
+        {
+          "front": "What is the main advantage of blockchain technology?",
+          "back": "Tamper-resistant decentralized record keeping without a central intermediary."
+        },
+        {
+          "front": "Which organization developed UPI?",
+          "back": "National Payments Corporation of India (NPCI)."
+        },
+        {
+          "front": "What is the role of CERT-In?",
+          "back": "National cybersecurity incident response and coordination."
+        }
+      ],
+      "diagramPrompt": "Create a layered diagram showing AI models, cloud computing, semiconductor chips, blockchain ledger, 5G towers and digital payment ecosystem."
+    },
+    {
+      "topicId": "sci_defence_nuclear",
+      "title": "Defence Platforms, Missiles, Submarines, Nuclear Energy Programme & Energy Storage",
+      "titleHi": "रक्षा प्लेटफॉर्म, मिसाइलें, पनडुब्बियाँ, परमाणु ऊर्जा कार्यक्रम एवं ऊर्जा भंडारण",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "UPSC frequently asks factual-conceptual questions on missiles, defence systems, nuclear reactors, submarines and strategic programmes. The focus is on indigenous defence production, deterrence doctrine, reactor technology and clean energy transition. Questions also involve lithium-ion batteries, hydrogen fuel cells and renewable energy storage systems. Current affairs related to DRDO, INS vessels, Agni missiles and small modular reactors remain important.",
+      "keyPoints": [
+        "India follows a No First Use nuclear doctrine announced in 2003.",
+        "DRDO develops indigenous missile systems including Agni, Prithvi, Akash and BrahMos.",
+        "BrahMos is a supersonic cruise missile jointly developed by India and Russia.",
+        "INS Arihant is India’s first indigenously built nuclear-powered ballistic missile submarine.",
+        "India’s three-stage nuclear programme was proposed by Homi J. Bhabha.",
+        "Stage 1 uses Pressurized Heavy Water Reactors with natural uranium.",
+        "Stage 2 uses Fast Breeder Reactors to generate plutonium and utilize thorium cycle.",
+        "Kudankulam Nuclear Power Plant uses Russian VVER reactor technology.",
+        "Lithium-ion batteries operate through reversible movement of lithium ions between electrodes.",
+        "Green hydrogen is produced using electrolysis powered by renewable energy."
+      ],
+      "formulasOrRules": [
+        "Nuclear fission releases energy by splitting heavy nuclei like Uranium-235.",
+        "Cruise missiles fly within atmosphere with sustained propulsion.",
+        "Ballistic missiles follow projectile trajectory after boost phase.",
+        "Energy density of lithium-ion batteries is higher than lead-acid batteries.",
+        "Hydrogen fuel cells produce electricity through electrochemical reaction of hydrogen and oxygen."
+      ],
+      "landmarkFacts": [
+        "Pokhran-II nuclear tests conducted in 1998 under Operation Shakti.",
+        "Nuclear Power Corporation of India Limited (NPCIL) operates civilian nuclear plants.",
+        "India became member of Missile Technology Control Regime in 2016.",
+        "BrahMos derives name from Brahmaputra and Moskva rivers.",
+        "INS Vikrant is India’s first indigenous aircraft carrier commissioned in 2022.",
+        "National Green Hydrogen Mission launched in 2023.",
+        "Prototype Fast Breeder Reactor located at Kalpakkam."
+      ],
+      "commonTraps": [
+        "Cruise missiles are often incorrectly described as exo-atmospheric ballistic missiles.",
+        "Thorium is abundant in India but not directly fissile.",
+        "Nuclear-powered submarines are not necessarily nuclear-armed submarines.",
+        "Hydrogen fuel cells emit water vapor, not carbon dioxide."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Ballistic Missile",
+          "Cruise Missile"
+        ],
+        "rows": [
+          [
+            "Trajectory",
+            "Parabolic",
+            "Guided atmospheric flight"
+          ],
+          [
+            "Speed",
+            "Very high",
+            "Relatively lower"
+          ],
+          [
+            "Guidance",
+            "Mainly boost phase",
+            "Continuous guidance"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Uranium fuel undergoes controlled fission in reactor core",
+        "Step 2: Heat converts water into steam",
+        "Step 3: Steam rotates turbine connected to generator",
+        "Step 4: Electricity transmitted to grid and spent fuel managed safely"
+      ],
+      "mainsAngle": "GS-3 linkage with strategic deterrence, energy security, Atmanirbhar Bharat and clean transition technologies. Analytical angle: balancing defence preparedness, nuclear safety and sustainable energy goals.",
+      "flashcards": [
+        {
+          "front": "What is the core difference between cruise and ballistic missiles?",
+          "back": "Cruise missiles remain guided throughout atmospheric flight while ballistic missiles mainly follow projectile trajectory."
+        },
+        {
+          "front": "Who proposed India’s three-stage nuclear programme?",
+          "back": "Dr. Homi Jehangir Bhabha."
+        },
+        {
+          "front": "What is green hydrogen?",
+          "back": "Hydrogen produced using renewable-energy-powered electrolysis."
+        }
+      ],
+      "diagramPrompt": "Show India’s nuclear triad, missile categories, three-stage nuclear programme and lithium-ion battery working mechanism."
+    }
+  ]
+}

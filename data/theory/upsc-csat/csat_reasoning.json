@@ -1,0 +1,281 @@
+{
+  "examId": "upsc-csat",
+  "subjectId": "csat_reasoning",
+  "subjectName": "Logical Reasoning & Analytical Ability",
+  "subjectNameHi": "तार्किक कौशल एवं विश्लेषणात्मक क्षमता",
+  "overview": "UPSC CSAT Paper II consistently tests logical structuring, elimination ability, pattern recognition and time-efficient reasoning through moderate-to-high difficulty analytical questions. Recent trends show a shift from direct formula-based questions toward multi-condition puzzles, inference accuracy and data sufficiency requiring disciplined interpretation. Strong command over symbolic logic, arrangement frameworks, series patterns and statement analysis significantly improves both accuracy and speed in the qualifying CSAT paper.",
+  "generatedAt": "2026-12-29T15:40:16.139Z",
+  "topics": [
+    {
+      "topicId": "csat_r_syllogism_ds",
+      "title": "Syllogisms, Statement-Conclusion & Data Sufficiency",
+      "titleHi": "सिलॉजिज़्म, कथन-निष्कर्ष एवं डेटा पर्याप्तता",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "This area tests deductive logic, validity of conclusions and sufficiency of information under constrained conditions. UPSC frequently frames questions where candidates must avoid assumptions and rely strictly on given premises. Syllogisms examine set relationships through Venn logic, while statement-conclusion questions test inference discipline and logical necessity. Data sufficiency problems evaluate whether available information is enough to uniquely answer a question without actual computation. Precision in language interpretation is the core skill tested.",
+      "keyPoints": [
+        "In syllogisms, conclusions must follow only from given premises and not from real-world knowledge.",
+        "Use Venn diagrams for universal statements: All, Some, No and Some not.",
+        "The statement 'Some A are B' is existential and reversible only partially.",
+        "Conclusions containing extreme words like only, all, always and never are frequently traps.",
+        "Data sufficiency questions focus on adequacy of information, not final answer calculation.",
+        "Standard DS options generally include: Statement I sufficient, II sufficient, both sufficient, either sufficient or neither sufficient.",
+        "In statement-assumption questions, implicit assumptions are unstated conditions necessary for argument validity.",
+        "Cause-effect questions require temporal consistency and logical dependency.",
+        "Either-or conclusions are valid only when premises create complementary possibilities.",
+        "UPSC often combines coded statements with conditional reasoning and elimination techniques."
+      ],
+      "formulasOrRules": [
+        "All A are B => A subset B",
+        "No A are B => A intersection B is null",
+        "Some A are B => At least one common element exists",
+        "Some A are not B => Partial exclusion exists",
+        "If conclusion introduces a new term absent in premises, it is invalid",
+        "Possibility conclusions are valid when premises do not prohibit them",
+        "In data sufficiency, test statements independently before combining",
+        "Conditional logic: If P then Q; converse and inverse are not automatically valid"
+      ],
+      "landmarkFacts": [
+        "UPSC CSAT 2014 featured high-difficulty statement-assumption and syllogism combinations.",
+        "UPSC CSAT 2020 emphasized inference-based reasoning rather than direct symbolic logic.",
+        "Existential conclusions from universal premises are invalid unless explicitly stated.",
+        "Either-or conclusions require mutually exclusive and collectively exhaustive outcomes.",
+        "Data sufficiency questions often hide redundancy through numerical camouflage.",
+        "Negative conclusions should be checked carefully against partial overlap cases."
+      ],
+      "commonTraps": [
+        "Assuming practical truth instead of logical validity from premises.",
+        "Treating 'Some' as 'All' or vice versa.",
+        "Ignoring the possibility case in Venn diagram questions.",
+        "Using external knowledge while solving data sufficiency."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Logic Type",
+            "Deductive Reasoning",
+            "Assumption-Based Guessing"
+          ],
+          [
+            "Data Sufficiency Focus",
+            "Enough information",
+            "Exact numerical answer"
+          ],
+          [
+            "Statement Nature",
+            "Universal",
+            "Existential"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Identify premise keywords such as All, Some, No, Only",
+        "Step 2: Draw minimal Venn representation or symbolic relation",
+        "Step 3: Test each conclusion independently without assumptions",
+        "Step 4: Eliminate extreme or unsupported inferences"
+      ],
+      "mainsAngle": "Useful in GS-IV ethics case studies and essay structuring through logical consistency, evidence-based conclusions and assumption testing. Analytical angle: role of critical reasoning in public policy and administrative decision-making.",
+      "flashcards": [
+        {
+          "front": "Can a universal statement imply existence automatically?",
+          "back": "No. 'All A are B' does not guarantee existence of A."
+        },
+        {
+          "front": "What is the core objective in data sufficiency questions?",
+          "back": "To determine whether information is adequate to answer uniquely."
+        },
+        {
+          "front": "When is an either-or conclusion valid?",
+          "back": "When two conclusions are mutually exclusive and collectively exhaustive."
+        }
+      ],
+      "diagramPrompt": "Create a clean UPSC reasoning infographic with intersecting Venn diagrams, conditional arrows, statement boxes and elimination-based logic flow."
+    },
+    {
+      "topicId": "csat_r_puzzles_seating",
+      "title": "Seating Arrangements, Blood Relations, Directions & Ranking Puzzles",
+      "titleHi": "बैठक व्यवस्था, रक्त संबंध, दिशा एवं रैंकिंग पहेलियाँ",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "This topic evaluates structured analytical thinking under multiple constraints and is highly scoring with systematic practice. UPSC frames linear, circular and mixed arrangement puzzles combined with relational clues to test information organization skills. Blood relation and direction questions require diagrammatic representation to avoid confusion. Ranking and ordering puzzles assess comparative reasoning and positional interpretation. Speed depends on coding information accurately and avoiding premature assumptions.",
+      "keyPoints": [
+        "Linear seating arrangements may face north, south or mixed directions.",
+        "Circular arrangements require checking whether people face center or outside.",
+        "Blood relation questions often involve generation mapping and coded relationships.",
+        "Direction sense problems use displacement, turning angles and shortest distance concepts.",
+        "Ranking puzzles may involve left-right position or top-bottom ordering.",
+        "Use symbols for gender, generation and direction to reduce cognitive load.",
+        "In circular puzzles, rotational symmetry may create multiple equivalent arrangements.",
+        "Mixed arrangement puzzles combine profession, color, city or hobby attributes.",
+        "Shortest distance in direction questions often uses Pythagoras triples.",
+        "UPSC frequently embeds negative conditions such as 'not adjacent' or 'not immediate left'."
+      ],
+      "formulasOrRules": [
+        "Clockwise and anticlockwise directions reverse when facing south",
+        "Right turn from north => east; left turn from west => south",
+        "Generation mapping: grandfather -> father -> son",
+        "Total persons between two people in circle can be counted both ways",
+        "Ranking formula: Total persons = Left rank + Right rank - 1",
+        "Use tabular grids for multi-variable puzzles",
+        "Inward-facing circle: left-right interpretation reverses"
+      ],
+      "landmarkFacts": [
+        "UPSC CSAT 2013 featured difficult circular arrangement sets.",
+        "Direction-distance questions are frequently combined with shortest-path logic.",
+        "Blood relation coding questions often test uncle-nephew and in-law relations.",
+        "Ranking puzzles commonly use hidden total-count deductions.",
+        "Mixed attribute puzzles are time-intensive and should be solved selectively.",
+        "Negative conditions generally provide strongest elimination clues."
+      ],
+      "commonTraps": [
+        "Forgetting inward-facing left-right reversal in circular arrangements.",
+        "Ignoring equivalent rotations in circular puzzles.",
+        "Confusing maternal and paternal relations in blood relation chains.",
+        "Miscounting rank positions from opposite ends."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Arrangement Type",
+            "Linear",
+            "Circular"
+          ],
+          [
+            "Facing Direction",
+            "Inward",
+            "Outward"
+          ],
+          [
+            "Relation Basis",
+            "Blood Relation",
+            "Ranking Relation"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Read all clues and mark definite placements first",
+        "Step 2: Create a rough diagram or table framework",
+        "Step 3: Apply restrictive conditions like immediate left/right and not adjacent",
+        "Step 4: Verify all clues before finalizing arrangement"
+      ],
+      "mainsAngle": "Helps in administrative aptitude and structured problem-solving discussions in ethics and governance papers. Analytical angle: importance of information organization and systems thinking in public administration.",
+      "flashcards": [
+        {
+          "front": "How does left-right interpretation change in inward-facing circles?",
+          "back": "Directions reverse compared to outward-facing arrangements."
+        },
+        {
+          "front": "What is the formula for total persons using ranks from both sides?",
+          "back": "Total = Left rank + Right rank - 1."
+        },
+        {
+          "front": "Which clues are usually solved first in puzzles?",
+          "back": "Direct placement and restrictive negative conditions."
+        }
+      ],
+      "diagramPrompt": "Design a puzzle-solving board with circular seating icons, family tree branches, compass directions and ranking ladders connected through colored logic clues."
+    },
+    {
+      "topicId": "csat_r_series_clock",
+      "title": "Number/Letter Series, Coding-Decoding, Clocks, Calendars & Venn Diagrams",
+      "titleHi": "संख्या/अक्षर श्रेणी, कूटलेखन, घड़ी, कैलेंडर एवं वेन आरेख",
+      "weightage": "Medium",
+      "readMinutes": 12,
+      "summary": "This topic measures pattern recognition, symbolic transformation and visualization ability through compact reasoning problems. Number and letter series require identification of arithmetic, geometric or positional trends. Coding-decoding tests rule extraction and symbol manipulation, while clock and calendar questions evaluate cyclic reasoning. Venn diagrams assess set relationships and classification logic. UPSC often combines multiple concepts to test observation speed and elimination accuracy.",
+      "keyPoints": [
+        "Number series may involve arithmetic progression, geometric progression, squares, cubes or alternating patterns.",
+        "Letter series frequently use alphabetical positions and reverse ordering.",
+        "Coding-decoding can be based on substitution, shifting, matrix or pattern rules.",
+        "Clock problems test angle relations between hour and minute hands.",
+        "Calendar questions rely on odd days and leap year calculations.",
+        "Venn diagrams represent logical inclusion, exclusion and overlap of sets.",
+        "Leap year rule: divisible by 4, but century years only if divisible by 400.",
+        "Right angle in clock occurs multiple times in 12 hours.",
+        "Alphabet positions: A=1 to Z=26 remain foundational in coding problems.",
+        "UPSC favors mixed-pattern series rather than direct progressions."
+      ],
+      "formulasOrRules": [
+        "Angle between clock hands = |30H - 5.5M| degrees",
+        "Coincidence of hands occurs 11 times in 12 hours",
+        "Odd days in normal year = 1; leap year = 2",
+        "Leap year: divisible by 4 and not by 100 unless divisible by 400",
+        "Alphabet reverse positions: A=26, B=25 and so on",
+        "Venn diagrams solve inclusion-exclusion relations visually",
+        "Series solving approach: check difference, ratio, alternation and positional jumps"
+      ],
+      "landmarkFacts": [
+        "UPSC CSAT repeatedly asks mixed arithmetic-logical series.",
+        "Clock angle questions often involve approximation traps.",
+        "Calendar problems frequently test day repetition cycles after leap years.",
+        "Coding-decoding may use symbol substitution and positional reversal together.",
+        "Venn diagrams are commonly linked with syllogism interpretation.",
+        "Alphabet position tricks are recurring in CSAT practice sets."
+      ],
+      "commonTraps": [
+        "Ignoring alternating or grouped patterns in series.",
+        "Using wrong leap year rule for century years.",
+        "Confusing clockwise and anticlockwise angle measurements in clocks.",
+        "Drawing incomplete overlaps in Venn diagrams."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Pattern Type",
+            "Arithmetic Series",
+            "Geometric Series"
+          ],
+          [
+            "Time Logic",
+            "Clock Problems",
+            "Calendar Problems"
+          ],
+          [
+            "Diagram Type",
+            "Venn Inclusion",
+            "Venn Exclusion"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Identify visible progression or transformation pattern",
+        "Step 2: Test arithmetic, ratio, positional or alternate logic",
+        "Step 3: Apply formula for clocks or calendars if relevant",
+        "Step 4: Eliminate options violating established pattern"
+      ],
+      "mainsAngle": "Supports data interpretation and analytical structuring needed in governance and decision-making contexts. Analytical angle: importance of pattern recognition and evidence-based reasoning in administration and technology-driven governance.",
+      "flashcards": [
+        {
+          "front": "What is the formula for angle between clock hands?",
+          "back": "Angle = |30H - 5.5M| degrees."
+        },
+        {
+          "front": "How many times do clock hands coincide in 12 hours?",
+          "back": "11 times."
+        },
+        {
+          "front": "What is the leap year exception for century years?",
+          "back": "Century years are leap years only if divisible by 400."
+        }
+      ],
+      "diagramPrompt": "Visualize a UPSC aptitude dashboard containing number sequences, alphabet wheels, clock faces, calendar grids and colorful Venn intersections with logic arrows."
+    }
+  ]
+}

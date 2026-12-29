@@ -1,68 +1,42 @@
-# ExamForge — Extensible AI Exam Paper Generator & Calibration Analytics Platform
+# ExamForge — Dual-Track AI Preparation Platform (UP TGT & UPSC CSE)
 
-Built for **UPESSC UP TGT Commerce (2026 Revised Pattern — 120 MCQs, 360 Marks, +3 / −1 / 0)** and architected as a config-driven platform that scales effortlessly to **UP PGT Commerce**, **UPPSC LT Grade**, **UGC NET**, or any other objective competitive exam.
+An extensible, cloud-persistent competitive exam platform supporting **two full preparation tracks** toggleable instantly from the top header:
+
+- **UP TGT Track:** UP TGT Commerce (2026 Revised 120-Q Pattern, `+3 / −1`), UP TGT 2026 GS Special (30-Q Dec 2026 Pattern), and your imported real UP TGT 2026 Exam (`OMR AS1226A`).
+- **UPSC CSE Track:** Exact Official **Prelims GS Paper I (2023–2026)** & **CSAT Paper II (2023–2024)** PYQ Papers, AI Mock Studio, Interactive Chapter-wise **Theory Atlas**, **Newspaper PDF Analyzer**, **Multi-Agent AI Mentor** (Web + Wikipedia + Google News + Screenshot Vision), **Code-to-Diagram Visual Studio**, and **Interactive Prep Games**.
 
 ---
 
-## Key Capabilities
+## Core Features
 
-1. **Structured Theory & Formula Knowledge Base (`data/theory/up-tgt-commerce/`)**
-   - Covers all **13 subjects** (7 General Studies + 6 Commerce Units) and **69 syllabus topics**.
-   - Includes concise summaries, high-yield key points, formulas & journal rules, landmark acts/legal cases, and common `+3 / -1` negative-marking traps.
-   - Powers both in-app revision and grounded AI question generation.
-
-2. **Blind-Verified, Balanced Bilingual Question Bank (`data/questions/up-tgt-commerce/`)**
-   - **Thousands of bilingual (English + Hindi) MCQs** evenly balanced across all 13 subjects and 69 topics proportional to official UPESSC blueprint quotas.
-   - Mixes **Conceptual**, **Multi-Statement (I, II, III)**, **Numerical / Case-Study**, and **Match / Classification** styles matching the latest Dec 2026 UPESSC papers.
-   - **Zero-Trust Answer Verification Gate:** Every generated batch passes through an independent blind GPT-5 solver (which does *not* see the claimed key). Only questions with **100% blind-solver agreement**, **high confidence**, and **zero ambiguity flags** are admitted into the active bank.
-
-3. **Smart Paper Generation Engine (`src/paperEngine.mjs`)**
-   - **Full 120-Q UPESSC 2026 Mock:** 30 GS + 90 Commerce, strictly respecting per-topic quotas and avoiding previously seen questions.
-   - **Automatic AI Fallback:** Whenever unseen bank questions run short for any topic (or when **Fresh AI Paper** mode is selected), the engine invokes Azure OpenAI GPT-5 grounded in saved theory files + existing paper stems, blind-verifies each generated question, persists it permanently to SQLite + JSON, and completes the paper.
-   - **Part II Commerce-Only (90 Qs)**, **Weak-Topic Targeted Drill**, and **Custom Subject/Topic Builder**.
-   - **Printable Paper + Verified Answer Key** export.
-
-4. **CBT Exam Arena & Confident vs. Guess Calibration Analytics (`src/analyticsEngine.mjs`)**
-   - Exact **+3 Correct / −1 Incorrect / 0 Unattempted** scoring.
-   - Bilingual toggle (`EN + HI`, `English`, `हिन्दी`), section switcher, countdown timer, question palette, per-question time tracking, and keyboard shortcuts (`1-4` options, `C` Confident, `G` Guess, `←/→` navigate).
-   - **Dual Calibration Analysis:**
-     - **2×2 Matrix:** *Confident & Correct* (Mastery), *Confident & Wrong* (Dangerous Misconceptions), *Guess & Correct* (Fragile Knowledge), *Guess & Wrong* (Negative-Marking Leak).
-     - **Guessing ROI & What-If Simulator:** Measures Guess Accuracy against the **25% break-even threshold** for `+3/−1` marking, showing exact marks gained/lost from guessing vs skipping.
-     - **Priority Practice Prescription:** Ranks subjects and topics that need more practice, diagnoses misconception vs. coverage gaps, and provides 1-click links to Theory Notes and Weak-Topic Drills.
+1. **Dual-Track Global Switch (`UP TGT` ⇄ `UPSC CSE`)**
+   - Instantly toggles navigation tabs, theme palette, exam registry, mock generator, and analytics.
+2. **Exact Official PYQ Papers (`data/pyq_papers/upsc/`)**
+   - Attempt verbatim **UPSC Prelims GS Paper I** (`+2 / −0.67`, 200 Marks, 120 Min) and **CSAT Paper II** (`+2.5 / −0.83`, 200 Marks, 33% Qualifying) papers under full CBT exam mode with Confident/Guess calibration, **`✎ Edit Key`**, and **`✎ Edit My Pick`**.
+3. **Interactive Theory Atlas (`data/theory/upsc-prelims-gs1/`, `upsc-csat/`)**
+   - Built from the 65-page UPSC Syllabus Compilation with collapsible chapters, mastery checkboxes, visual process flows, comparison tables, **3D flip flashcards**, Mains analytical angles, Prelims elimination traps, and 1-click chapter quizzes.
+4. **ExamForge Multi-Agent AI Mentor (`src/webAgents.mjs`)**
+   - Accessible as a floating drawer from any screen (`🤖 ExamForge AI`) or dedicated full-page tab.
+   - Runs **5+ parallel specialist agents**: *Planner & Vision Router*, *Live Web Agent (DuckDuckGo)*, *Wikipedia Fact Agent*, *Google News Agent*, *Local Syllabus Agent*, and *Mentor Synthesizer*.
+   - Supports **image / screenshot upload & `Ctrl+V` clipboard paste** analyzed via GPT-5 Vision, with clickable citations & live agent execution trace chips.
+5. **Newspaper PDF Analyzer & Live News-to-Quiz**
+   - Upload **The Hindu / Indian Express / PIB PDFs** (client-side `pdf.js` text extraction + scanned-page Vision fallback), paste text, or click **Fetch Live Google News**.
+   - Produces **Prelims High-Yield Facts**, **Mains GS1–GS4 Editorial Analysis**, **Wikipedia Static Links**, exportable **Markdown/Printable Notes**, and an **instant MCQ Quiz** directly from the news.
+6. **Code-to-Diagram Visual Explainer Studio (`src/diagramEngine.mjs`)**
+   - Generates crisp, sanitized inline **SVG infographics** (flowcharts, cycles, timelines, comparisons, mindmaps, pyramids) directly from code — with editable SVG source, preset gallery, and **SVG / High-Res PNG download**.
+7. **Interactive Prep Games (`public/games.js`)**
+   - *"How Many Correct?" Elimination Lab*, *Article/Schedule/Convention Match Sprint*, *History & Polity Chronology Builder*, and *3D Active-Recall Flashcard Arena* with persistent XP & streaks.
+8. **Cloud Persistence & Mobile/Tablet Ready**
+   - Full **Supabase PostgreSQL** sync + SQLite auto-hydration, 3-minute keep-alive heartbeat, tab-refresh instant resume (`#exam/<attemptId>`), delete-demo-test rollback, and full responsiveness for **Redmi Pad 2 Pro** & mobile phones.
 
 ---
 
 ## Quick Start
 
 ```bash
-# 1. Ensure .env contains your Azure OpenAI credentials (see .env.example)
-# 2. Seed SQLite from verified JSON bank (also happens automatically on server start)
-npm run seed
-
-# 3. Start ExamForge server (default: http://localhost:3080)
-npm start
+# Ensure .env has Azure OpenAI (+ optional Supabase keys)
+npm start   # http://localhost:3080
 ```
 
-### Useful CLI Scripts
-```bash
-npm run stats               # Print subject/topic balance & verification audit report
-npm run generate:theory     # Generate/update theory JSON files for an exam
-npm run generate:questions  # Expand & blind-verify question bank for an exam
-npm run seed                # Sync verified JSON bank into SQLite
-```
-
----
-
-## Extending to New Exams (e.g., UP PGT Commerce, LT Grade, UGC NET)
-
-ExamForge has **zero hardcoded exam logic**. To add a new exam:
-
-1. Copy `config/exams/up-pgt-commerce.template.json` to `config/exams/<your-exam-id>.json` and define its `examPattern` (question count, duration, marking scheme) and `sections -> subjects -> topics` with per-topic `quota` and `targetBankSize`.
-2. Register it in `config/exams/index.json` with `"status": "active"`.
-3. Run the pipeline for your new exam ID:
-   ```bash
-   node scripts/generate_theory.mjs <your-exam-id>
-   node scripts/generate_questions.mjs <your-exam-id> 8 1
-   node scripts/seed_db.mjs <your-exam-id>
-   ```
-Your new exam will immediately appear in the top Exam Switcher with full Paper Studio, CBT Arena, Theory Library, Question Bank Explorer, and Calibration Analytics!
+## Extending to New Exams
+Copy any blueprint inside `config/exams/`, register it in `config/exams/index.json` with `"track": "uptgt"` or `"track": "upsc"`, run `scripts/generate_theory.mjs` / `scripts/generate_questions.mjs`, and restart.

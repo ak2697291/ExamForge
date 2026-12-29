@@ -1,0 +1,145 @@
+{
+  "id": "upsc-prelims-gs1",
+  "name": "UPSC CSE Prelims — GS Paper I",
+  "nameHi": "यूपीएससी सिविल सेवा प्रारंभिक — सामान्य अध्ययन प्रश्नपत्र I",
+  "conductingBody": "Union Public Service Commission (UPSC)",
+  "subjectCode": "CSE-GS1",
+  "advtReference": "UPSC CSE Prelims (2018–2026 Syllabus & PYQ Pattern)",
+  "track": "upsc",
+  "languages": ["en"],
+  "defaultLanguage": "en",
+  "examPattern": {
+    "totalQuestions": 100,
+    "durationMinutes": 120,
+    "marksCorrect": 2,
+    "marksIncorrect": -0.6667,
+    "marksUnattempted": 0,
+    "maxMarks": 200,
+    "passingBenchmarkPct": 48,
+    "selectionBenchmarkPct": 58
+  },
+  "difficultyDistribution": {
+    "easy": 0.20,
+    "medium": 0.50,
+    "hard": 0.30
+  },
+  "questionTypeDistribution": {
+    "conceptual": 0.25,
+    "multi_statement": 0.45,
+    "numerical_case": 0.10,
+    "match_classification": 0.20
+  },
+  "sections": [
+    {
+      "id": "upsc_gs1_core",
+      "name": "General Studies Paper I (100 MCQs • 200 Marks)",
+      "nameHi": "सामान्य अध्ययन प्रश्नपत्र I",
+      "questionCount": 100,
+      "marks": 200,
+      "subjects": [
+        {
+          "id": "upsc_polity",
+          "name": "Indian Polity, Constitution & Governance",
+          "nameHi": "भारतीय राजव्यवस्था, संविधान एवं शासन",
+          "questionCount": 16,
+          "targetBankSize": 64,
+          "topics": [
+            { "id": "pol_constitution_rights", "name": "Historical Evolution, Preamble, Fundamental Rights, DPSP & Duties", "nameHi": "संवैधानिक विकास, प्रस्तावना, मौलिक अधिकार व नीति निदेशक तत्व", "quota": 4 },
+            { "id": "pol_parliament_exec", "name": "Union & State Executive, Parliament, Bills, President & Governor", "nameHi": "संघ व राज्य कार्यपालिका, संसद, राष्ट्रपति व राज्यपाल", "quota": 4 },
+            { "id": "pol_judiciary_federal", "name": "Judiciary, Basic Structure, Federalism, Centre-State & Emergency", "nameHi": "न्यायपालिका, मूल संरचना, संघवाद एवं आपातकाल", "quota": 4 },
+            { "id": "pol_bodies_local_gov", "name": "Constitutional/Statutory Bodies, Panchayati Raj, Elections & Governance", "nameHi": "संवैधानिक/सांविधिक निकाय, पंचायती राज एवं शासन", "quota": 4 }
+          ]
+        },
+        {
+          "id": "upsc_economy",
+          "name": "Indian Economy & Social Development",
+          "nameHi": "भारतीय अर्थव्यवस्था एवं सामाजिक विकास",
+          "questionCount": 16,
+          "targetBankSize": 64,
+          "topics": [
+            { "id": "eco_macro_growth", "name": "National Income, Growth, Planning, Poverty, Inequality & Employment", "nameHi": "राष्ट्रीय आय, समृद्धि, नियोजन, निर्धनता व रोजगार", "quota": 4 },
+            { "id": "eco_monetary_banking", "name": "RBI, Monetary Policy, Inflation, Banking, Financial Markets & Bonds", "nameHi": "आरबीआई, मौद्रिक नीति, मुद्रास्फीति, बैंकिंग एवं वित्तीय बाजार", "quota": 4 },
+            { "id": "eco_fiscal_external", "name": "Union Budget, FRBM, GST, Taxation, Balance of Payments, WTO & Trade", "nameHi": "बजट, राजकोषीय नीति, जीएसटी, भुगतान संतुलन व व्यापार", "quota": 4 },
+            { "id": "eco_agri_infra_schemes", "name": "Agriculture, MSP, PDS, Industry, Infrastructure & Welfare Schemes", "nameHi": "कृषि, एमएसपी, पीडीएस, उद्योग, अवसंरचना एवं योजनाएँ", "quota": 4 }
+          ]
+        },
+        {
+          "id": "upsc_history_ancient_med",
+          "name": "Ancient, Medieval History & Art-Culture",
+          "nameHi": "प्राचीन, मध्यकालीन इतिहास एवं कला-संस्कृति",
+          "questionCount": 11,
+          "targetBankSize": 48,
+          "topics": [
+            { "id": "his_pre_ivc_vedic", "name": "Prehistory, Indus Valley Civilization, Vedic Era & Mahajanapadas", "nameHi": "प्रागैतिहासिक, सिंधु घाटी, वैदिक काल एवं महाजनपद", "quota": 2 },
+            { "id": "his_buddh_jain_maurya", "name": "Buddhism, Jainism, Mauryas, Post-Mauryan, Guptas & Sangam Age", "nameHi": "बौद्ध/जैन धर्म, मौर्य, गुप्त एवं संगम काल", "quota": 3 },
+            { "id": "his_medieval_bhakti", "name": "Early Medieval, Cholas, Delhi Sultanate, Vijayanagara, Mughals & Bhakti-Sufi", "nameHi": "पूर्व मध्यकाल, चोल, दिल्ली सल्तनत, विजयनगर, मुगल व भक्ति-सूफी", "quota": 3 },
+            { "id": "his_art_culture", "name": "Temple Architecture, Sculptural Art, Paintings, Dances, Music & Literature", "nameHi": "स्थापत्य कला, मूर्ति कला, चित्रकला, नृत्य, संगीत व साहित्य", "quota": 3 }
+          ]
+        },
+        {
+          "id": "upsc_history_modern",
+          "name": "Modern Indian History & Post-Independence",
+          "nameHi": "आधुनिक भारतीय इतिहास एवं स्वातंत्र्योत्तर भारत",
+          "questionCount": 8,
+          "targetBankSize": 36,
+          "topics": [
+            { "id": "mod_british_1857_reforms", "name": "British Expansion, Economic Impact, Tribal/Peasant Uprisings, 1857 & Socio-Religious Reforms", "nameHi": "ब्रिटिश विस्तार, 1857 क्रांति एवं सामाजिक-धार्मिक सुधार", "quota": 3 },
+            { "id": "mod_freedom_struggle", "name": "INC Phases, Swadeshi, Gandhian Era, Revolutionary Movement & Constitutional Acts (1909–1947)", "nameHi": "राष्ट्रीय आंदोलन, गांधी युग, क्रांतिकारी एवं संवैधानिक अधिनियम", "quota": 3 },
+            { "id": "mod_post_independence", "name": "Integration of Princely States, Linguistic Reorganization & Early Foreign/Economic Policy", "nameHi": "रियासतों का एकीकरण, राज्य पुनर्गठन एवं स्वातंत्र्योत्तर नीतियाँ", "quota": 2 }
+          ]
+        },
+        {
+          "id": "upsc_geography",
+          "name": "Geography (World, Physical & Indian)",
+          "nameHi": "भूगोल (विश्व, भौतिक एवं भारत)",
+          "questionCount": 14,
+          "targetBankSize": 56,
+          "topics": [
+            { "id": "geo_geomorph_ocean", "name": "Geomorphology, Plate Tectonics, Landforms, Oceanography, Currents & Tides", "nameHi": "भू-आकृति विज्ञान, प्लेट विवर्तनिकी एवं समुद्र विज्ञान", "quota": 4 },
+            { "id": "geo_climatology", "name": "Atmosphere, Pressure Belts, Winds, Cyclones, ENSO, IOD & World Climates", "nameHi": "जलवायु विज्ञान, पवनें, चक्रवात, अल-नीनो व हिंद महासागर द्विध्रुव", "quota": 3 },
+            { "id": "geo_india_physical", "name": "Indian Physiography, Drainage Systems, Himalayan/Peninsular Rivers, Monsoon & Soils", "nameHi": "भारत का भौतिक स्वरूप, नदियाँ, मानसून व मृदा", "quota": 4 },
+            { "id": "geo_mapping_resources", "name": "World Mapping (Straits, Seas, Borders, Conflict Regions), Minerals, Crops & Energy", "nameHi": "विश्व मानचित्रण, खनिज, कृषि एवं ऊर्जा संसाधन", "quota": 3 }
+          ]
+        },
+        {
+          "id": "upsc_environment",
+          "name": "Environment, Ecology & Disaster Management",
+          "nameHi": "पर्यावरण, पारिस्थितिकी एवं आपदा प्रबंधन",
+          "questionCount": 15,
+          "targetBankSize": 60,
+          "topics": [
+            { "id": "env_ecology_biomes", "name": "Ecology, Ecosystems, Energy Flow, Biogeochemical Cycles, Wetlands & Biomes", "nameHi": "पारिस्थितिकी, पारितंत्र, जैव-भू-रासायनिक चक्र एवं आर्द्रभूमियाँ", "quota": 4 },
+            { "id": "env_biodiversity_species", "name": "Biodiversity, IUCN Species, National Parks, Biosphere Reserves, Tiger Reserves & Invasive Species", "nameHi": "जैव विविधता, राष्ट्रीय उद्यान, बायोस्फीयर एवं संकटग्रस्त प्रजातियाँ", "quota": 4 },
+            { "id": "env_climate_conventions", "name": "Climate Change, Paris Agreement, CBD, Ramsar, CITES, UNFCCC COP & Carbon Markets", "nameHi": "जलवायु परिवर्तन, पेरिस समझौता, रामसर, सीबीडी एवं कार्बन बाजार", "quota": 4 },
+            { "id": "env_pollution_laws", "name": "Air/Water Pollution, EIA, EPA 1986, Wildlife Act, Forest Rights, NGT & Disaster Management", "nameHi": "प्रदूषण, पर्यावरण अधिनियम एवं आपदा प्रबंधन", "quota": 3 }
+          ]
+        },
+        {
+          "id": "upsc_scitech",
+          "name": "Science, Technology, Space, Biotech & Defence",
+          "nameHi": "विज्ञान, प्रौद्योगिकी, अंतरिक्ष, जैव प्रौद्योगिकी एवं रक्षा",
+          "questionCount": 11,
+          "targetBankSize": 48,
+          "topics": [
+            { "id": "sci_space_physics", "name": "Space Tech, ISRO Missions, Orbits, Astrophysics, Quantum & Emerging Physics", "nameHi": "अंतरिक्ष प्रौद्योगिकी, इसरो मिशन एवं क्वांटम भौतिकी", "quota": 3 },
+            { "id": "sci_biotech_health", "name": "Biotechnology, CRISPR, Vaccines, mRNA, Stem Cells, GM Crops & Human Diseases", "nameHi": "जैव प्रौद्योगिकी, क्रिस्पर, टीके, जीएम फसलें व रोग", "quota": 3 },
+            { "id": "sci_it_ai_cyber", "name": "AI, Blockchain, Web3, 5G/6G, Cybersecurity, Semiconductors & Digital Public Infra", "nameHi": "एआई, ब्लॉकचेन, 5G, साइबर सुरक्षा एवं सेमीकंडक्टर", "quota": 3 },
+            { "id": "sci_defence_nuclear", "name": "Defence Platforms, Missiles, Submarines, Nuclear Energy Programme & Energy Storage", "nameHi": "रक्षा प्रणाली, मिसाइलें एवं परमाणु ऊर्जा कार्यक्रम", "quota": 2 }
+          ]
+        },
+        {
+          "id": "upsc_ir_current",
+          "name": "International Relations, Organizations & Current Affairs",
+          "nameHi": "अंतर्राष्ट्रीय संबंध, संगठन एवं समसामयिकी",
+          "questionCount": 9,
+          "targetBankSize": 40,
+          "topics": [
+            { "id": "ir_groupings_un", "name": "UN System, IMF, World Bank, WTO, G20, BRICS, QUAD, SCO, ASEAN & EU", "nameHi": "संयुक्त राष्ट्र, G20, ब्रिक्स, क्वाड, आसियान एवं यूरोपीय संघ", "quota": 3 },
+            { "id": "ir_india_neighborhood", "name": "India's Neighbourhood, Indo-Pacific, Treaties, Border Corridors & Strategic Diplomacy", "nameHi": "भारत के पड़ोसी देश, हिंद-प्रशांत एवं प्रमुख संधियाँ", "quota": 3 },
+            { "id": "ir_reports_indices", "name": "Global Indices, Conventions, Summits, Awards & Landmark 2025–2026 Current Developments", "nameHi": "वैश्विक सूचकांक, सम्मेलन एवं समसामयिक घटनाक्रम", "quota": 3 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -198,13 +198,29 @@ STRICT ACCURACY & QUALITY RULES:
 - For Biology/Health, Higher Ed (UGC/CEC/NAAC/INFLIBNET/SWAYAM/ARPIT/NEP 2020), Govt Apps (Meghdoot/Damini/UMANG/VLTD/DigiLocker), ICT modes (Simplex/Half-duplex/Full-duplex), Orbits (LEO/MEO/GEO/HEO), Defence platforms, Geography, and History/Acts, ONLY use 100% indisputable, textbook/official facts (NEVER invent fictional appointments, fake IPOs, or speculative unverified news!).`
       : '';
 
+  const upscStyleGuide =
+    examCfg.id === 'upsc-prelims-gs1'
+      ? `\nREAL UPSC CSE PRELIMS GS-1 STYLE (2023–2026):
+- Heavily use modern UPSC analytical formats:
+  • "How many of the above statements are correct?" (Only one / Only two / All three / None)
+  • "Statement-I / Statement-II" (both correct & II explains I / both correct & II does not explain I / I correct II incorrect / I incorrect II correct)
+  • "How many of the above pairs are correctly matched?"
+  • Conceptual nuance, institutional powers, exceptions, species habitats, economic mechanisms, and geographic linkages.
+- Note: For UPSC Prelims GS-1, keep questionHi concise/equivalent (English is primary).`
+      : examCfg.id === 'upsc-csat'
+        ? `\nREAL UPSC CSE PRELIMS CSAT (PAPER II) STYLE:
+- For Reading Comprehension topics, include a crisp, realistic 90–140 word analytical passage INSIDE questionEn followed by a logical inference/assumption/crux/corollary question.
+- For Quantitative Aptitude topics, verify EVERY arithmetic, divisibility, remainder, P&C, probability, or percentage calculation step-by-step so the answer is 100% mathematically indisputable!
+- For Logical Reasoning topics, include crisp syllogisms, data sufficiency, seating, directions, clocks, or calendars with exact verified logic.`
+        : '';
+
   const userPrompt = `Generate exactly ${count} UNIQUE, verified bilingual MCQs for:
 - Exam: ${examCfg.name} (${examCfg.advtReference})
 - Section: ${section.name}
 - Subject: ${subject.name} (${subject.nameHi})
 - Topic: ${topic.name} (${topic.nameHi}) [topicId="${topic.id}"]
 - Target Difficulty Mix: ~${difficultyMix.easy} easy, ~${difficultyMix.medium} medium, ~${difficultyMix.hard} hard
-${gs26StyleGuide}
+${gs26StyleGuide}${upscStyleGuide}
 
 ${theorySnippet}
 ${avoidSnippet}

@@ -1,0 +1,81 @@
+{
+  "id": "upsc-csat",
+  "name": "UPSC CSE Prelims — CSAT (Paper II)",
+  "nameHi": "यूपीएससी सिविल सेवा प्रारंभिक — सीसैट (प्रश्नपत्र II)",
+  "conductingBody": "Union Public Service Commission (UPSC)",
+  "subjectCode": "CSE-CSAT",
+  "advtReference": "Qualifying Paper: 33% (66 / 200 Marks Required)",
+  "track": "upsc",
+  "languages": ["en"],
+  "defaultLanguage": "en",
+  "examPattern": {
+    "totalQuestions": 80,
+    "durationMinutes": 120,
+    "marksCorrect": 2.5,
+    "marksIncorrect": -0.8333,
+    "marksUnattempted": 0,
+    "maxMarks": 200,
+    "passingBenchmarkPct": 33,
+    "selectionBenchmarkPct": 45,
+    "qualifyingOnly": true
+  },
+  "difficultyDistribution": {
+    "easy": 0.25,
+    "medium": 0.45,
+    "hard": 0.30
+  },
+  "questionTypeDistribution": {
+    "conceptual": 0.30,
+    "multi_statement": 0.15,
+    "numerical_case": 0.45,
+    "match_classification": 0.10
+  },
+  "sections": [
+    {
+      "id": "upsc_csat_core",
+      "name": "CSAT Paper II (80 MCQs • 200 Marks • 33% Qualifying)",
+      "nameHi": "सीसैट प्रश्नपत्र II (अर्हकारी)",
+      "questionCount": 80,
+      "marks": 200,
+      "subjects": [
+        {
+          "id": "csat_comprehension",
+          "name": "Reading Comprehension & Inference",
+          "nameHi": "बोधगम्यता एवं निष्कर्ष",
+          "questionCount": 28,
+          "targetBankSize": 48,
+          "topics": [
+            { "id": "csat_rc_inference", "name": "Logical Inference, Corollary & Implication Passages", "nameHi": "तार्किक निष्कर्ष एवं अनुमिति गद्यांश", "quota": 10 },
+            { "id": "csat_rc_assumption", "name": "Valid Assumptions, Main Idea & Crux of the Passage", "nameHi": "वैध धारणाएँ एवं मुख्य विचार", "quota": 10 },
+            { "id": "csat_rc_tone_critical", "name": "Critical Message, Rationality & Practical Suggestion Passages", "nameHi": "मुख्य संदेश एवं समालोचनात्मक बोधगम्यता", "quota": 8 }
+          ]
+        },
+        {
+          "id": "csat_quant",
+          "name": "Quantitative Aptitude & Basic Numeracy",
+          "nameHi": "संख्यात्मक अभियोग्यता एवं आधारभूत गणित",
+          "questionCount": 28,
+          "targetBankSize": 56,
+          "topics": [
+            { "id": "csat_q_numbers", "name": "Number System, Divisibility, Remainders, HCF-LCM & Digit Puzzles", "nameHi": "संख्या पद्धति, विभाज्यता, शेषफल एवं ल.स.-म.स.", "quota": 10 },
+            { "id": "csat_q_pnc_prob", "name": "Permutations, Combinations, Probability & Counting Principles", "nameHi": "क्रमचय, संचय एवं प्रायिकता", "quota": 6 },
+            { "id": "csat_q_arithmetic", "name": "Percentages, Profit-Loss, Ratio, Average, Mixtures & SI/CI", "nameHi": "प्रतिशत, लाभ-हानि, अनुपात, औसत व मिश्रण", "quota": 6 },
+            { "id": "csat_q_tsw_di", "name": "Time-Speed-Distance, Time-Work, Pipes, Mensuration & Data Interpretation", "nameHi": "समय-चाल-दूरी, कार्य-समय एवं डेटा व्याख्या", "quota": 6 }
+          ]
+        },
+        {
+          "id": "csat_reasoning",
+          "name": "Logical Reasoning & Analytical Ability",
+          "nameHi": "तार्किक कौशल एवं विश्लेषणात्मक क्षमता",
+          "questionCount": 24,
+          "targetBankSize": 48,
+          "topics": [
+            { "id": "csat_r_syllogism_ds", "name": "Syllogisms, Statement-Conclusion & Data Sufficiency", "nameHi": "न्याय निगमन, कथन-निष्कर्ष एवं डेटा पर्याप्तता", "quota": 8 },
+            { "id": "csat_r_puzzles_seating", "name": "Seating Arrangements, Blood Relations, Directions & Ranking Puzzles", "nameHi": "बैठक व्यवस्था, रक्त संबंध, दिशा व क्रम", "quota": 8 },
+            { "id": "csat_r_series_clock", "name": "Number/Letter Series, Coding-Decoding, Clocks, Calendars & Venn Diagrams", "nameHi": "श्रृंखला, कोडिंग, घड़ी, कैलेंडर एवं वेन आरेख", "quota": 8 }
+          ]
+        }
+      ]
+    }
+  ]
+}

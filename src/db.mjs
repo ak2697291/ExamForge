@@ -163,6 +163,30 @@ function initSchema(db) {
       FOREIGN KEY (attempt_id) REFERENCES attempts(id) ON DELETE CASCADE,
       FOREIGN KEY (question_id) REFERENCES questions(id)
     );
+
+    CREATE TABLE IF NOT EXISTS user_state (
+      state_key TEXT PRIMARY KEY,
+      value_json TEXT NOT NULL DEFAULT '{}',
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS saved_notes (
+      id TEXT PRIMARY KEY,
+      edition_title TEXT NOT NULL,
+      focus_area TEXT NOT NULL DEFAULT '',
+      executive_summary TEXT NOT NULL DEFAULT '',
+      analysis_json TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS saved_diagrams (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      style TEXT NOT NULL DEFAULT 'auto',
+      track TEXT NOT NULL DEFAULT 'upsc',
+      svg TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
   `);
 
   // Safe migrations for existing SQLite databases created before auto-save columns were added

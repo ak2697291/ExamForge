@@ -1,0 +1,363 @@
+{
+  "examId": "upsc-prelims-gs1",
+  "subjectId": "upsc_environment",
+  "subjectName": "Environment, Ecology & Disaster Management",
+  "subjectNameHi": "पर्यावरण, पारिस्थितिकी एवं आपदा प्रबंधन",
+  "overview": "Environment and Ecology has become a consistently high-weightage area in UPSC Prelims with strong overlap across Geography, Economy, Agriculture, Science and Current Affairs. UPSC increasingly asks conceptual application-based questions on ecosystems, species status, international conventions, pollution laws and climate governance rather than pure factual recall. In Mains, the subject intersects with GS-III themes like sustainable development, conservation, disaster resilience, climate justice, environmental governance and community participation.",
+  "generatedAt": "2026-12-29T15:39:39.025Z",
+  "topics": [
+    {
+      "topicId": "env_ecology_biomes",
+      "title": "Ecology, Ecosystems, Energy Flow, Biogeochemical Cycles, Wetlands & Biomes",
+      "titleHi": "पारिस्थितिकी, पारितंत्र, ऊर्जा प्रवाह, जैव-भूरासायनिक चक्र, आर्द्रभूमि एवं बायोम",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Ecology studies interactions between organisms and their environment, while ecosystems explain energy flow and nutrient cycling through biotic and abiotic components. UPSC frequently tests trophic levels, ecological succession, productivity, wetlands, Ramsar concepts and Indian biomes through conceptual elimination. Wetlands, mangroves, coral reefs and grasslands are linked with biodiversity conservation and climate resilience. Questions often combine static ecology with current environmental reports, species and conventions.",
+      "keyPoints": [
+        "Ecology term was coined by Ernst Haeckel in 1866.",
+        "10% Law of energy transfer was proposed by Raymond Lindeman.",
+        "Ecotone is a transitional zone between two ecosystems and shows edge effect with higher biodiversity.",
+        "Primary succession begins on barren land while secondary succession occurs where soil already exists.",
+        "Net Primary Productivity = Gross Primary Productivity minus Respiration losses.",
+        "Biomagnification refers to increasing concentration of non-biodegradable toxins across trophic levels; DDT and mercury are classic examples.",
+        "Nitrogen fixation is mainly carried out by Rhizobium, Azotobacter and cyanobacteria.",
+        "Ramsar Convention was adopted in 1971 at Ramsar, Iran and came into force in 1975.",
+        "Montreux Record is a register of Ramsar sites facing ecological changes due to human interference.",
+        "India's biogeographic classification was given by Wildlife Institute of India based on Rodgers and Panwar classification."
+      ],
+      "formulasOrRules": [
+        "10% Law: Only around 10% energy passes to next trophic level.",
+        "NPP = GPP - Respiration",
+        "Food chains rarely exceed 4-5 trophic levels due to energy loss.",
+        "Limiting factor principle: Organism growth is controlled by the scarcest ecological factor.",
+        "Law of tolerance by Shelford: Species survival depends on minimum and maximum tolerance range."
+      ],
+      "landmarkFacts": [
+        "Chilika Lake was removed from Montreux Record in 2002 after restoration success.",
+        "Sundarbans is the world's largest mangrove ecosystem and a UNESCO World Heritage Site.",
+        "Keoladeo National Park and Loktak Lake are associated with Ramsar and wetland conservation questions.",
+        "Coral bleaching is primarily linked to rising sea surface temperatures and ocean acidification.",
+        "Tundra biome has permafrost and low biodiversity.",
+        "Thar Desert is one of the most densely populated deserts in the world.",
+        "Mangroves are halophytic plants adapted to saline coastal conditions."
+      ],
+      "commonTraps": [
+        "UPSC swaps primary and secondary succession sequence stages.",
+        "Statements wrongly treat all wetlands as freshwater ecosystems.",
+        "Food web is often incorrectly stated to be less stable than food chain.",
+        "Ramsar Convention is incorrectly linked with UNESCO instead of an independent intergovernmental treaty."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Succession",
+            "Primary: starts without soil",
+            "Secondary: starts with existing soil"
+          ],
+          [
+            "Productivity",
+            "GPP: total biomass produced",
+            "NPP: usable biomass after respiration"
+          ],
+          [
+            "Nutrient Flow",
+            "Energy flow is unidirectional",
+            "Nutrients are cyclic"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Solar energy captured by producers",
+        "Step 2: Herbivores consume producers at primary trophic level",
+        "Step 3: Carnivores and decomposers recycle nutrients",
+        "Step 4: Biogeochemical cycles restore nutrients to ecosystem"
+      ],
+      "mainsAngle": "GS-III linkage with climate resilience and ecosystem services. Analytical angle: Discuss the role of wetlands and mangroves in biodiversity conservation, flood mitigation and carbon sequestration with challenges in implementation of wetland rules.",
+      "flashcards": [
+        {
+          "front": "What is the difference between food chain and food web?",
+          "back": "Food chain is a linear feeding pathway; food web is an interconnected network of food chains providing ecosystem stability."
+        },
+        {
+          "front": "Which convention governs wetlands of international importance?",
+          "back": "Ramsar Convention, adopted in 1971 at Ramsar, Iran."
+        },
+        {
+          "front": "What causes biomagnification?",
+          "back": "Accumulation of non-biodegradable toxic substances across higher trophic levels."
+        }
+      ],
+      "diagramPrompt": "Create a colorful ecosystem diagram showing trophic levels, energy flow, nutrient cycles, wetlands, mangroves and biome distribution across India."
+    },
+    {
+      "topicId": "env_biodiversity_species",
+      "title": "Biodiversity, IUCN Species, National Parks, Biosphere Reserves, Tiger Reserves & Invasive Species",
+      "titleHi": "जैव विविधता, IUCN प्रजातियाँ, राष्ट्रीय उद्यान, जैवमंडल आरक्षित क्षेत्र, टाइगर रिजर्व एवं आक्रामक प्रजातियाँ",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "Biodiversity conservation is one of the most recurring areas in UPSC Prelims, especially species status, protected area categories and invasive species. Questions are frequently asked on endemic, keystone, flagship and invasive species along with UNESCO Biosphere Reserves and Project Tiger. UPSC also links biodiversity with climate change, indigenous communities and ecological services. Current affairs related to species discovery, IUCN updates and protected areas are highly important.",
+      "keyPoints": [
+        "IUCN Red List categories include Critically Endangered, Endangered, Vulnerable and Near Threatened.",
+        "India is one of the 17 megadiverse countries of the world.",
+        "Biodiversity hotspots concept was given by Norman Myers.",
+        "A biodiversity hotspot must have at least 1500 endemic vascular plants and 70% habitat loss.",
+        "Project Tiger was launched in 1973.",
+        "National Parks provide stricter protection than Wildlife Sanctuaries under Wildlife Protection Act 1972.",
+        "UNESCO Man and Biosphere Programme was launched in 1971.",
+        "Core-buffer-transition zonation is a key feature of biosphere reserves.",
+        "Lantana camara, water hyacinth and Prosopis juliflora are major invasive species in India.",
+        "India has four biodiversity hotspots: Himalaya, Indo-Burma, Western Ghats-Sri Lanka and Sundaland."
+      ],
+      "formulasOrRules": [
+        "Endemic species are restricted to a specific geographic region.",
+        "Keystone species exert disproportionately high ecological influence relative to abundance.",
+        "Flagship species are used for conservation awareness campaigns.",
+        "In-situ conservation protects species in natural habitats; ex-situ conservation occurs outside natural habitats."
+      ],
+      "landmarkFacts": [
+        "Kaziranga National Park is famous for one-horned rhinoceros.",
+        "Nilgiri Biosphere Reserve was India's first biosphere reserve established in 1986.",
+        "Great Indian Bustard is Critically Endangered.",
+        "Snow leopard conservation is linked with SECURE Himalaya initiative.",
+        "Gir National Park is the only natural habitat of Asiatic lions.",
+        "Red Panda is found in Eastern Himalayas.",
+        "Project Elephant was launched in 1992."
+      ],
+      "commonTraps": [
+        "UPSC often swaps National Park and Wildlife Sanctuary protection provisions.",
+        "Species names are paired with wrong habitats or states.",
+        "Biosphere reserves are incorrectly treated as legal categories under Wildlife Protection Act.",
+        "Invasive species are wrongly assumed to always be exotic; some can become invasive after ecological imbalance."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Protected Areas",
+            "National Park: stricter protection",
+            "Wildlife Sanctuary: regulated human activity possible"
+          ],
+          [
+            "Conservation",
+            "In-situ: natural habitat",
+            "Ex-situ: outside natural habitat"
+          ],
+          [
+            "Species Type",
+            "Endemic: restricted distribution",
+            "Invasive: spreads aggressively"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Identify biodiversity-rich ecosystem",
+        "Step 2: Assess threats like habitat loss and invasive species",
+        "Step 3: Apply in-situ and ex-situ conservation measures",
+        "Step 4: Monitor through IUCN and protected area management"
+      ],
+      "mainsAngle": "GS-III linkage with conservation governance and community participation. Analytical angle: Evaluate the effectiveness of Project Tiger and biosphere reserves in balancing conservation with local livelihoods.",
+      "flashcards": [
+        {
+          "front": "Who proposed the biodiversity hotspot concept?",
+          "back": "Norman Myers."
+        },
+        {
+          "front": "What are the three zones of a biosphere reserve?",
+          "back": "Core zone, buffer zone and transition zone."
+        },
+        {
+          "front": "Which invasive species is associated with aquatic ecosystems in India?",
+          "back": "Water hyacinth."
+        }
+      ],
+      "diagramPrompt": "Illustrate India's biodiversity hotspots, tiger reserves, biosphere reserve zonation and invasive species spread map."
+    },
+    {
+      "topicId": "env_climate_conventions",
+      "title": "Climate Change, Paris Agreement, CBD, Ramsar, CITES, UNFCCC COP & Carbon Markets",
+      "titleHi": "जलवायु परिवर्तन, पेरिस समझौता, CBD, रामसर, CITES, UNFCCC COP एवं कार्बन बाज़ार",
+      "weightage": "Very High",
+      "readMinutes": 12,
+      "summary": "International environmental conventions form a major current affairs-driven area in UPSC Prelims. Questions test institutional frameworks, legally binding provisions, conference outcomes, climate finance and carbon market mechanisms. UPSC often asks statement-based elimination questions on CBD, UNFCCC, Kyoto Protocol, Paris Agreement and CITES appendices. India’s climate commitments, NDCs and COP developments are highly relevant for both Prelims and Mains.",
+      "keyPoints": [
+        "UNFCCC was adopted at Rio Earth Summit in 1992 and came into force in 1994.",
+        "Kyoto Protocol was adopted in 1997 and imposed binding emission targets on developed countries.",
+        "Paris Agreement was adopted in 2015 under COP21 in Paris.",
+        "Paris Agreement aims to limit warming well below 2°C and pursue efforts toward 1.5°C.",
+        "CBD has three objectives: conservation, sustainable use and fair benefit sharing.",
+        "Cartagena Protocol deals with biosafety and LMOs.",
+        "Nagoya Protocol concerns access and benefit sharing of genetic resources.",
+        "CITES regulates international trade in endangered species through Appendix I, II and III.",
+        "Ramsar Convention focuses on wetlands of international importance.",
+        "Carbon markets include compliance markets and voluntary carbon markets."
+      ],
+      "formulasOrRules": [
+        "Common But Differentiated Responsibilities principle under UNFCCC.",
+        "Carbon credit generally represents one tonne of CO2 equivalent reduced or removed.",
+        "NDCs are nationally determined climate commitments under Paris Agreement.",
+        "REDD+ focuses on reducing emissions from deforestation and forest degradation."
+      ],
+      "landmarkFacts": [
+        "IPCC was established in 1988 by UNEP and WMO.",
+        "COP26 Glasgow emphasized net-zero and methane reduction initiatives.",
+        "India announced Panchamrit climate commitments at COP26.",
+        "Montreal Protocol is considered highly successful for ozone protection.",
+        "Global Environment Facility acts as a financial mechanism for multiple conventions.",
+        "Bonn is the headquarters of UNFCCC Secretariat.",
+        "CITES Secretariat is located in Geneva."
+      ],
+      "commonTraps": [
+        "Kyoto Protocol and Paris Agreement provisions are frequently interchanged.",
+        "CBD is wrongly linked with climate emission reduction targets.",
+        "CITES regulates trade, not habitat conservation directly.",
+        "Ramsar Convention is often confused with wetland restoration funding mechanisms."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Climate Framework",
+            "Kyoto: binding targets for developed nations",
+            "Paris: NDC-based universal participation"
+          ],
+          [
+            "Convention Scope",
+            "CBD: biodiversity conservation",
+            "UNFCCC: climate governance"
+          ],
+          [
+            "Market Type",
+            "Compliance carbon market",
+            "Voluntary carbon market"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Greenhouse gas emissions increase",
+        "Step 2: International negotiations under UNFCCC COP",
+        "Step 3: Countries submit NDCs and mitigation plans",
+        "Step 4: Carbon markets and climate finance support implementation"
+      ],
+      "mainsAngle": "GS-III linkage with climate diplomacy and sustainable development. Analytical angle: Critically examine equity and climate justice concerns in global climate negotiations with reference to CBDR and carbon markets.",
+      "flashcards": [
+        {
+          "front": "What is the main objective of the Paris Agreement?",
+          "back": "Limit global warming well below 2°C while pursuing 1.5°C target."
+        },
+        {
+          "front": "Which protocol deals with biosafety under CBD?",
+          "back": "Cartagena Protocol."
+        },
+        {
+          "front": "What does CITES regulate?",
+          "back": "International trade in endangered wild fauna and flora."
+        }
+      ],
+      "diagramPrompt": "Design a global climate governance infographic linking UNFCCC, COP process, Paris Agreement, CBD, CITES and carbon trading mechanisms."
+    },
+    {
+      "topicId": "env_pollution_laws",
+      "title": "Air/Water Pollution, EIA, EPA 1986, Wildlife Act, Forest Rights, NGT & Disaster Management",
+      "titleHi": "वायु/जल प्रदूषण, EIA, पर्यावरण संरक्षण अधिनियम 1986, वन्यजीव अधिनियम, वन अधिकार, NGT एवं आपदा प्रबंधन",
+      "weightage": "High",
+      "readMinutes": 12,
+      "summary": "Environmental governance in India combines pollution control, conservation laws, environmental impact assessment and disaster management institutions. UPSC repeatedly asks questions on constitutional provisions, acts, pollution control boards and environmental tribunals. Disaster management has increasing relevance due to climate-induced disasters and urban vulnerabilities. Current affairs around EIA notifications, forest rights, air quality and NGT judgments are highly important.",
+      "keyPoints": [
+        "Environment Protection Act 1986 was enacted after the Bhopal Gas Tragedy.",
+        "Air (Prevention and Control of Pollution) Act was passed in 1981.",
+        "Water (Prevention and Control of Pollution) Act was enacted in 1974.",
+        "National Green Tribunal Act was enacted in 2010.",
+        "Wildlife Protection Act was passed in 1972.",
+        "Forest Rights Act 2006 recognizes rights of forest-dwelling Scheduled Tribes and traditional forest dwellers.",
+        "Article 48A directs the State to protect environment and wildlife.",
+        "Article 51A(g) imposes fundamental duty on citizens to protect natural environment.",
+        "National Disaster Management Act was enacted in 2005.",
+        "EIA Notification 2006 categorized projects into Category A and B."
+      ],
+      "formulasOrRules": [
+        "Polluter Pays Principle requires polluter to bear environmental restoration cost.",
+        "Precautionary Principle supports preventive action despite scientific uncertainty.",
+        "Public Trust Doctrine treats natural resources as public assets held by the State.",
+        "Disaster management cycle: mitigation, preparedness, response, recovery."
+      ],
+      "landmarkFacts": [
+        "Bhopal Gas Tragedy occurred in 1984 due to methyl isocyanate leak.",
+        "CPCB was constituted under Water Act 1974.",
+        "NGT principal bench is located in New Delhi.",
+        "Coastal Regulation Zone notification was first issued in 1991.",
+        "Oleum Gas Leak case strengthened absolute liability doctrine.",
+        "Chipko Movement became a landmark forest conservation movement.",
+        "Sendai Framework 2015-2030 guides global disaster risk reduction."
+      ],
+      "commonTraps": [
+        "UPSC swaps years of Water Act, Air Act and EPA.",
+        "NGT is incorrectly treated as a constitutional body instead of statutory body.",
+        "Forest Rights Act is wrongly interpreted as anti-conservation legislation.",
+        "EIA and environmental clearance authorities are frequently confused."
+      ],
+      "comparisonTable": {
+        "title": "Quick Contrast Table",
+        "headers": [
+          "Dimension",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Pollution Law",
+            "Water Act 1974",
+            "Air Act 1981"
+          ],
+          [
+            "Institution",
+            "CPCB: central authority",
+            "SPCB: state authority"
+          ],
+          [
+            "Disaster Type",
+            "Natural disaster",
+            "Man-made disaster"
+          ]
+        ]
+      },
+      "visualFlow": [
+        "Step 1: Identify environmental risk or pollution source",
+        "Step 2: Conduct EIA and regulatory appraisal",
+        "Step 3: Implement mitigation and compliance measures",
+        "Step 4: Monitor through CPCB, NGT and disaster management institutions"
+      ],
+      "mainsAngle": "GS-III linkage with environmental governance and disaster resilience. Analytical angle: Examine the effectiveness of India's environmental regulatory framework in balancing economic growth with ecological sustainability.",
+      "flashcards": [
+        {
+          "front": "Which act was enacted after the Bhopal Gas Tragedy?",
+          "back": "Environment Protection Act 1986."
+        },
+        {
+          "front": "What is the constitutional basis for environmental protection in DPSP?",
+          "back": "Article 48A."
+        },
+        {
+          "front": "Which body adjudicates environmental disputes in India?",
+          "back": "National Green Tribunal."
+        }
+      ],
+      "diagramPrompt": "Generate a governance flowchart showing environmental laws, pollution control institutions, EIA process, NGT and disaster management cycle."
+    }
+  ]
+}

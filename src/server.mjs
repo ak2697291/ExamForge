@@ -9,7 +9,7 @@ import {
   loadTheoryForExam,
   getQuestionsDir,
 } from './configLoader.mjs';
-import { getDb, getBankSummary, upsertQuestions, rowToQuestion } from './db.mjs';
+import { getDb, getBankSummary, upsertQuestions, rowToQuestion, runInTransaction } from './db.mjs';
 import { isAIConfigured } from './aiClient.mjs';
 import {
   generatePaper,
@@ -31,8 +31,25 @@ import {
   updateAttemptUserAnswer,
   deleteAttempt,
 } from './analyticsEngine.mjs';
-import { hydrateSqliteFromSupabase, isSupabaseConfigured } from './supabaseStore.mjs';
+import {
+  hydrateSqliteFromSupabase,
+  isSupabaseConfigured,
+  syncUserStateToSupabase,
+  syncSavedNoteToSupabase,
+  deleteSavedNoteFromSupabase,
+  syncSavedDiagramToSupabase,
+  deleteSavedDiagramFromSupabase,
+} from './supabaseStore.mjs';
 import { syncImportedTests } from './importedTests.mjs';
+import { syncPyqPapers, listPyqPapers } from './pyqPapers.mjs';
+import {
+  runMultiAgentAssistant,
+  analyzeNewspaperContent,
+  searchGoogleNews,
+  searchWikipedia,
+  searchWebDuckDuckGo,
+} from './webAgents.mjs';
+import { generateVisualDiagram, PRESET_DIAGRAMS } from './diagramEngine.mjs';
 
 const PORT = Number(process.env.PORT || 3080);
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
@@ -62,7 +79,7 @@ function readJsonBody(req) {
     let raw = '';
     req.on('data', (chunk) => {
       raw += chunk;
-      if (raw.length > 5_000_000) {
+      if (raw.length > 25_000_000) {
         reject(new Error('Request body too large'));
       }
     });
@@ -437,6 +454,224 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, result);
   }
 
+  // ==================== UPSC PYQ PAPERS, MULTI-AGENT AI, NEWS, WIKI & DIAGRAMS ====================
+  if (method === 'GET' && p === '/api/pyq-papers') {
+    const examId = url.searchParams.get('examId') || null;
+    return sendJson(res, 200, { papers: listPyqPapers(examId) });
+  }
+
+  // Multi-Agent ExamForge AI Assistant (Web + Wikipedia + Google News + Local Syllabus + Vision + Diagrams)
+  if (method === 'POST' && p === '/api/ai/assistant') {
+    const body = await readJsonBody(req);
+    const result = await runMultiAgentAssistant({
+      question: body.question || '',
+      history: body.history || [],
+      imageDataUrl: body.imageDataUrl || null,
+      track: body.track || 'upsc',
+      includeWeb: body.includeWeb !== false,
+      includeWiki: body.includeWiki !== false,
+      includeNews: body.includeNews !== false,
+      generateDiagram: Boolean(body.generateDiagram),
+    });
+    return sendJson(res, 200, result);
+  }
+
+  // Live Google News RSS endpoint
+  if (method === 'GET' && p === '/api/news/live') {
+    const q = url.searchParams.get('q') || 'India polity economy environment science UPSC';
+    const limit = Math.min(25, Math.max(3, Number(url.searchParams.get('limit') || 12)));
+    const articles = await searchGoogleNews(q, limit);
+    return sendJson(res, 200, { query: q, articles });
+  }
+
+  // Live Wikipedia lookup endpoint
+  if (method === 'GET' && p === '/api/wiki/search') {
+    const q = url.searchParams.get('q') || '';
+    if (!q.trim()) return sendJson(res, 400, { error: 'Query parameter q is required' });
+    const articles = await searchWikipedia(q, 4);
+    return sendJson(res, 200, { query: q, articles });
+  }
+
+  // Live DuckDuckGo web search endpoint
+  if (method === 'GET' && p === '/api/web/search') {
+    const q = url.searchParams.get('q') || '';
+    if (!q.trim()) return sendJson(res, 400, { error: 'Query parameter q is required' });
+    const results = await searchWebDuckDuckGo(q, 6);
+    return sendJson(res, 200, { query: q, results });
+  }
+
+  // ==================== SUPABASE-BACKED STATE MANAGEMENT (user_state, saved_notes, saved_diagrams) ====================
+  if (method === 'GET' && p === '/api/state') {
+    const db = getDb();
+    const rows = db.prepare('SELECT state_key, value_json, updated_at FROM user_state').all();
+    const stateObj = {};
+    for (const r of rows) {
+      try {
+        stateObj[r.state_key] = JSON.parse(r.value_json);
+      } catch {
+        stateObj[r.state_key] = r.value_json;
+      }
+    }
+    return sendJson(res, 200, { supabaseConfigured: isSupabaseConfigured(), state: stateObj });
+  }
+
+  m = p.match(/^\/api\/state\/([^/]+)$/);
+  if ((method === 'PUT' || method === 'POST') && m) {
+    const stateKey = decodeURIComponent(m[1]).replace(/[^a-z0-9_:-]/gi, '').slice(0, 64);
+    if (!stateKey) return sendJson(res, 400, { error: 'Invalid state key' });
+    const body = await readJsonBody(req);
+    const val = body.value !== undefined ? body.value : body;
+    const now = new Date().toISOString();
+    runInTransaction((txDb) => {
+      txDb
+        .prepare(
+          `INSERT INTO user_state (state_key, value_json, updated_at)
+           VALUES (?, ?, ?)
+           ON CONFLICT(state_key) DO UPDATE SET value_json = excluded.value_json, updated_at = excluded.updated_at`
+        )
+        .run(stateKey, JSON.stringify(val ?? {}), now);
+    });
+    await syncUserStateToSupabase(stateKey, val ?? {});
+    return sendJson(res, 200, { ok: true, key: stateKey, updatedAt: now, cloudSynced: isSupabaseConfigured() });
+  }
+
+  // Saved Newspaper Analyses (Prelims + Mains + Quiz)
+  if (method === 'GET' && p === '/api/news/saved') {
+    const rows = getDb()
+      .prepare('SELECT id, edition_title, focus_area, executive_summary, analysis_json, created_at FROM saved_notes ORDER BY created_at DESC LIMIT 30')
+      .all();
+    return sendJson(res, 200, {
+      notes: rows.map((r) => ({
+        id: r.id,
+        editionTitle: r.edition_title,
+        focusArea: r.focus_area,
+        executiveSummary: r.executive_summary,
+        analysis: JSON.parse(r.analysis_json || '{}'),
+        createdAt: r.created_at,
+      })),
+    });
+  }
+  m = p.match(/^\/api\/news\/saved\/([^/]+)$/);
+  if (method === 'DELETE' && m) {
+    const id = decodeURIComponent(m[1]);
+    runInTransaction((txDb) => txDb.prepare('DELETE FROM saved_notes WHERE id = ?').run(id));
+    await deleteSavedNoteFromSupabase(id);
+    return sendJson(res, 200, { ok: true, deletedId: id });
+  }
+
+  // Newspaper PDF / Text / Live News Analyzer (auto-saves to Supabase + SQLite!)
+  if (method === 'POST' && p === '/api/news/analyze') {
+    const body = await readJsonBody(req);
+    const analysis = await analyzeNewspaperContent({
+      text: body.text || '',
+      pageImages: Array.isArray(body.pageImages) ? body.pageImages : [],
+      title: body.title || 'Daily Newspaper Edition',
+      quizCount: Number(body.quizCount || 10),
+      enrichLiveNews: Boolean(body.enrichLiveNews),
+      focusArea: body.focusArea || '',
+    });
+    const noteId = `note_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const createdAt = new Date().toISOString();
+    const record = {
+      id: noteId,
+      editionTitle: analysis.editionTitle || body.title || 'Daily Edition',
+      focusArea: body.focusArea || '',
+      executiveSummary: analysis.executiveSummary || '',
+      analysis,
+      createdAt,
+    };
+    runInTransaction((txDb) => {
+      txDb
+        .prepare(
+          `INSERT INTO saved_notes (id, edition_title, focus_area, executive_summary, analysis_json, created_at)
+           VALUES (?, ?, ?, ?, ?, ?)`
+        )
+        .run(record.id, record.editionTitle, record.focusArea, record.executiveSummary, JSON.stringify(analysis), createdAt);
+    });
+    await syncSavedNoteToSupabase(record);
+    return sendJson(res, 200, { analysis, savedNoteId: noteId, createdAt });
+  }
+
+  // Code-to-Diagram Visual Explainer Studio (presets + saved custom diagrams in Supabase!)
+  if (method === 'GET' && p === '/api/diagrams/presets') {
+    const savedRows = getDb()
+      .prepare('SELECT id, title, style, track, svg, created_at FROM saved_diagrams ORDER BY created_at DESC LIMIT 40')
+      .all();
+    return sendJson(res, 200, {
+      presets: PRESET_DIAGRAMS,
+      saved: savedRows.map((d) => ({
+        id: d.id,
+        title: d.title,
+        style: d.style,
+        track: d.track,
+        svg: d.svg,
+        createdAt: d.created_at,
+      })),
+    });
+  }
+  if (method === 'POST' && p === '/api/diagrams/generate') {
+    const body = await readJsonBody(req);
+    const diagram = await generateVisualDiagram({
+      topic: body.topic || '',
+      style: body.style || 'auto',
+      track: body.track || 'upsc',
+    });
+    const diagRecord = {
+      id: `diag_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      title: diagram.title,
+      style: diagram.style,
+      track: body.track || 'upsc',
+      svg: diagram.svg,
+      createdAt: diagram.createdAt,
+    };
+    runInTransaction((txDb) => {
+      txDb
+        .prepare(
+          `INSERT INTO saved_diagrams (id, title, style, track, svg, created_at)
+           VALUES (?, ?, ?, ?, ?, ?)`
+        )
+        .run(diagRecord.id, diagRecord.title, diagRecord.style, diagRecord.track, diagRecord.svg, diagRecord.createdAt);
+    });
+    await syncSavedDiagramToSupabase(diagRecord);
+    return sendJson(res, 200, { diagram: diagRecord });
+  }
+  m = p.match(/^\/api\/diagrams\/saved\/([^/]+)$/);
+  if (method === 'DELETE' && m) {
+    const id = decodeURIComponent(m[1]);
+    runInTransaction((txDb) => txDb.prepare('DELETE FROM saved_diagrams WHERE id = ?').run(id));
+    await deleteSavedDiagramFromSupabase(id);
+    return sendJson(res, 200, { ok: true, deletedId: id });
+  }
+
+  // Quick topic/subject flashcards for interactive recall games
+  if (method === 'GET' && p === '/api/flashcards') {
+    const track = url.searchParams.get('track') || 'upsc';
+    const examIds = track === 'upsc' ? ['upsc-prelims-gs1', 'upsc-csat'] : ['up-tgt-commerce', 'up-tgt-gs-2026'];
+    const cards = [];
+    for (const eid of examIds) {
+      const theoryMap = loadTheoryForExam(eid);
+      for (const sub of Object.values(theoryMap)) {
+        for (const t of sub.topics || []) {
+          for (const fc of t.flashcards || []) {
+            if (fc.front && fc.back) {
+              cards.push({ subject: sub.subjectName, topic: t.title, front: fc.front, back: fc.back });
+            }
+          }
+          // Fallback: turn common traps & keyPoints into instant cards if no dedicated flashcards
+          if (!(t.flashcards || []).length && (t.commonTraps || []).length) {
+            cards.push({
+              subject: sub.subjectName,
+              topic: t.title,
+              front: `What is a key exam trap in "${t.title}"?`,
+              back: t.commonTraps[0],
+            });
+          }
+        }
+      }
+    }
+    return sendJson(res, 200, { count: cards.length, cards });
+  }
+
   return sendJson(res, 404, { error: `Unknown API route: ${method} ${p}` });
 }
 
@@ -469,6 +704,8 @@ async function bootstrap() {
   }
 
   await hydrateSqliteFromSupabase();
+  const pyqCount = syncPyqPapers();
+  if (pyqCount > 0) console.log(`[Server] Synced ${pyqCount} official UPSC PYQ papers into SQLite.`);
   await syncImportedTests();
 
   const HOST = process.env.HOST || '0.0.0.0';

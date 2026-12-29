@@ -1,8 +1,33 @@
-// ExamForge SPA — Extensible AI Paper Generator, CBT Arena & Confident/Guess Calibration Analytics
+// ExamForge SPA — Dual-Track (UP TGT & UPSC CSE) AI Exam Generator, Multi-Agent Mentor & Calibration Analytics
+import {
+  renderAiDrawer,
+  renderAiPageView,
+  renderNewspaperAnalyzer,
+  renderDiagramStudio,
+  hydrateAiChat,
+  attachToolsGlobals,
+} from './tools.js';
+import { renderGamesView, hydrateGamesXp, attachGamesGlobals } from './games.js';
+import {
+  loadUpscData,
+  renderUpscHub,
+  renderUpscPyqVault,
+  renderUpscTheoryAtlas,
+  hydrateUpscMastery,
+  attachUpscGlobals,
+} from './upsc.js';
 
 const LOCAL_SESSION_KEY = 'examforge_active_session_v1';
+const TRACK_KEY = 'examforge_active_track_v1';
 
 const state = {
+  track: (() => {
+    try {
+      return localStorage.getItem(TRACK_KEY) === 'upsc' ? 'upsc' : 'uptgt';
+    } catch {
+      return 'uptgt';
+    }
+  })(),
   exams: [],
   activeExamId: 'up-tgt-commerce',
   blueprint: null,
@@ -78,11 +103,80 @@ async function api(url, opts = {}) {
   return data;
 }
 
+function renderNavForTrack() {
+  document.body.classList.toggle('track-upsc', state.track === 'upsc');
+  document.getElementById('trackBtnUptgt')?.classList.toggle('active', state.track === 'uptgt');
+  document.getElementById('trackBtnUpsc')?.classList.toggle('active', state.track === 'upsc');
+
+  const tabs =
+    state.track === 'upsc'
+      ? [
+          ['upsc_hub', 'UPSC Hub'],
+          ['upsc_pyq', 'PYQ Papers'],
+          ['studio', 'Mock Studio'],
+          ['upsc_atlas', 'Theory Atlas'],
+          ['news', 'News Analyzer'],
+          ['diagrams', 'Diagrams'],
+          ['games', 'Games'],
+          ['ai_assistant', 'AI Mentor'],
+          ['analytics', 'Analysis'],
+        ]
+      : [
+          ['dashboard', 'Overview'],
+          ['gs2026', 'GS 2026'],
+          ['studio', 'Generate Paper'],
+          ['theory', 'Theory'],
+          ['bank', 'Q Bank'],
+          ['news', 'News AI'],
+          ['diagrams', 'Diagrams'],
+          ['analytics', 'Analysis'],
+        ];
+
+  const nav = document.getElementById('mainNav');
+  if (nav) {
+    nav.innerHTML = tabs
+      .map(
+        ([view, label]) =>
+          `<button class="nav-btn ${state.currentView === view ? 'active' : ''}" data-view="${view}" onclick="App.navigate('${view}')">${label}</button>`
+      )
+      .join('');
+  }
+
+  // Filter Exam Switcher dropdown to current track's exams
+  const sel = document.getElementById('examSwitcher');
+  if (sel && state.exams.length) {
+    const filtered = state.exams.filter((e) => (e.track || 'uptgt') === state.track);
+    const list = filtered.length ? filtered : state.exams;
+    sel.innerHTML = list
+      .map(
+        (e) =>
+          `<option value="${esc(e.id)}" ${e.id === state.activeExamId ? 'selected' : ''}>${esc(e.name)}${
+            e.status === 'template' ? ' (Template)' : ''
+          }</option>`
+      )
+      .join('');
+  }
+}
+
 async function init() {
   try {
-    const [{ exams }, health] = await Promise.all([api('/api/exams'), api('/api/health')]);
+    const [{ exams }, health, cloudStateRes] = await Promise.all([
+      api('/api/exams'),
+      api('/api/health'),
+      api('/api/state').catch(() => ({ state: {} })),
+    ]);
     state.exams = exams;
     state.supabaseConfigured = Boolean(health.supabaseConfigured);
+
+    // Hydrate cross-device state from Supabase (active track, mastered chapters, game XP, AI chat history)
+    const cs = cloudStateRes.state || {};
+    if (cs.upsc_mastered_topics) hydrateUpscMastery(cs.upsc_mastered_topics);
+    if (cs.games_xp) hydrateGamesXp(cs.games_xp);
+    if (cs.ai_chat_history) hydrateAiChat(cs.ai_chat_history);
+    if (!localStorage.getItem(TRACK_KEY) && (cs.active_track === 'upsc' || cs.active_track === 'uptgt')) {
+      state.track = cs.active_track;
+    }
+
     const pill = document.getElementById('aiStatusPill');
     if (health.aiConfigured) {
       pill.textContent = state.supabaseConfigured ? 'AI + Cloud DB' : 'AI: GPT-5 Connected';
@@ -92,16 +186,13 @@ async function init() {
       pill.classList.add('offline');
     }
 
-    const sel = document.getElementById('examSwitcher');
-    sel.innerHTML = exams
-      .map(
-        (e) =>
-          `<option value="${esc(e.id)}" ${e.id === state.activeExamId ? 'selected' : ''}>${esc(e.name)} (${esc(
-            e.status === 'active' ? 'Active' : 'Template'
-          )})</option>`
-      )
-      .join('');
+    if (state.track === 'upsc') {
+      state.activeExamId = 'upsc-prelims-gs1';
+      state.currentView = 'upsc_hub';
+      loadUpscData(api).then(() => render()).catch(() => {});
+    }
 
+    renderNavForTrack();
     await loadExamData(state.activeExamId);
 
     // Auto-resume seamlessly if user refreshed the tab during an active exam (#exam/<attemptId>)
@@ -243,6 +334,41 @@ function mergeLocalBackupIntoInProgress(examId, serverList) {
   return list;
 }
 
+async function switchTrack(track) {
+  if (state.examSession) {
+    if (!confirm('Pause your current exam and switch tracks? Your progress is auto-saved.')) return;
+    recordTimeOnCurrentQuestion();
+    writeLocalBackup(state.examSession);
+    syncProgressToServer(state.examSession, true).catch(() => {});
+    stopExamTimers();
+    state.examSession = null;
+    if (window.location.hash.startsWith('#exam/')) history.replaceState(null, '', window.location.pathname);
+  }
+  state.track = track === 'upsc' ? 'upsc' : 'uptgt';
+  try {
+    localStorage.setItem(TRACK_KEY, state.track);
+  } catch {
+    // ignore
+  }
+  api('/api/state/active_track', { method: 'PUT', body: JSON.stringify({ value: state.track }) }).catch(() => {});
+  const targetExam = state.track === 'upsc' ? 'upsc-prelims-gs1' : 'up-tgt-commerce';
+  state.activeExamId = targetExam;
+  state.activeTheorySubjectId = null;
+  state.bankPage = null;
+  state.currentView = state.track === 'upsc' ? 'upsc_hub' : 'dashboard';
+  renderNavForTrack();
+  render();
+  await Promise.all([
+    loadExamData(targetExam),
+    state.track === 'upsc' ? loadUpscData(api) : Promise.resolve(),
+  ]);
+  render();
+}
+
+function goHome() {
+  navigate(state.track === 'upsc' ? 'upsc_hub' : 'dashboard');
+}
+
 function setActiveNav(view) {
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === view);
@@ -263,6 +389,7 @@ function navigate(view) {
     loadExamData(state.activeExamId).then(() => render()).catch(() => render());
   }
   state.currentView = view;
+  renderNavForTrack();
   setActiveNav(view);
   if (view === 'bank' && !state.bankPage) {
     loadBankQuestions();
@@ -270,7 +397,13 @@ function navigate(view) {
   if (view === 'gs2026') {
     loadGs2026Data();
   }
+  if (['upsc_hub', 'upsc_pyq', 'upsc_atlas'].includes(view)) {
+    loadUpscData(api).then(() => render()).catch(() => {});
+  }
   render();
+  if (typeof window !== 'undefined' && window.scrollTo) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 }
 
 async function loadGs2026Data() {
@@ -310,8 +443,13 @@ async function switchExam(examId) {
 }
 
 function render() {
+  // Always keep floating AI Assistant drawer synced
+  const drawerHost = document.getElementById('aiDrawerHost');
+  if (drawerHost) drawerHost.innerHTML = renderAiDrawer();
+
   const root = document.getElementById('viewContainer');
-  if (!state.blueprint) {
+  document.body.classList.toggle('in-exam', state.currentView === 'exam' && Boolean(state.examSession));
+  if (!state.blueprint && !['ai_assistant', 'news', 'diagrams', 'games'].includes(state.currentView)) {
     root.innerHTML = `<div class="empty-state"><div class="spinner dark"></div><p>Loading ExamForge...</p></div>`;
     return;
   }
@@ -322,6 +460,27 @@ function render() {
   switch (state.currentView) {
     case 'dashboard':
       renderDashboard(root);
+      break;
+    case 'upsc_hub':
+      renderUpscHub(root);
+      break;
+    case 'upsc_pyq':
+      renderUpscPyqVault(root);
+      break;
+    case 'upsc_atlas':
+      renderUpscTheoryAtlas(root);
+      break;
+    case 'ai_assistant':
+      renderAiPageView(root);
+      break;
+    case 'news':
+      renderNewspaperAnalyzer(root);
+      break;
+    case 'diagrams':
+      renderDiagramStudio(root, api);
+      break;
+    case 'games':
+      renderGamesView(root);
       break;
     case 'gs2026':
       renderGs2026Special(root);
@@ -805,7 +964,7 @@ function renderExamArena(root) {
         </div>
 
         ${langMode !== 'hi' ? `<div class="q-stem-en">${esc(q.questionEn)}</div>` : ''}
-        ${langMode !== 'en' ? `<div class="q-stem-hi">${esc(q.questionHi)}</div>` : ''}
+        ${langMode !== 'en' && q.questionHi && q.questionHi !== q.questionEn ? `<div class="q-stem-hi">${esc(q.questionHi)}</div>` : ''}
 
         <div class="options-list">
           ${['A', 'B', 'C', 'D']
@@ -815,7 +974,7 @@ function renderExamArena(root) {
               <div class="option-key">${key}</div>
               <div>
                 ${langMode !== 'hi' ? `<div class="option-text-en">${esc(q.optionsEn[key])}</div>` : ''}
-                ${langMode !== 'en' ? `<div class="option-text-hi">${esc(q.optionsHi[key])}</div>` : ''}
+                ${langMode !== 'en' && q.optionsHi?.[key] && q.optionsHi[key] !== q.optionsEn[key] ? `<div class="option-text-hi">${esc(q.optionsHi[key])}</div>` : ''}
               </div>
             </button>`
             )
@@ -1337,14 +1496,15 @@ function renderAnalytics(root) {
               : ''
           }
           <div style="font-weight:600;margin-bottom:4px;white-space:pre-line;">${esc(r.questionEn)}</div>
-          <div style="font-size:13.5px;color:var(--text-muted);margin-bottom:10px;white-space:pre-line;">${esc(r.questionHi)}</div>
+          ${r.questionHi && r.questionHi !== r.questionEn ? `<div style="font-size:13.5px;color:var(--text-muted);margin-bottom:10px;white-space:pre-line;">${esc(r.questionHi)}</div>` : ''}
           <div>
             ${['A', 'B', 'C', 'D']
               .map((k) => {
                 const isRight = k === r.correctOption;
                 const isWrongPick = r.selectedOption === k && !isRight;
+                const hiSuffix = r.optionsHi?.[k] && r.optionsHi[k] !== r.optionsEn[k] ? ` <span style="color:var(--text-soft);">/ ${esc(r.optionsHi[k])}</span>` : '';
                 return `<div class="review-opt ${isRight ? 'is-correct' : ''} ${isWrongPick ? 'is-wrong-pick' : ''}">
-                  <strong>(${k})</strong> ${esc(r.optionsEn[k])} <span style="color:var(--text-soft);">/ ${esc(r.optionsHi[k])}</span>
+                  <strong>(${k})</strong> ${esc(r.optionsEn[k])}${hiSuffix}
                   ${isRight ? ' <strong style="color:var(--emerald);">[Correct Answer]</strong>' : ''}
                   ${isWrongPick ? ' <strong style="color:var(--crimson);">[Your Pick]</strong>' : ''}
                 </div>`;
@@ -2017,7 +2177,7 @@ async function startPaperAttempt(paperId) {
       attemptId: attempt.attemptId,
       paper,
       currentIndex: 0,
-      langMode: 'bilingual',
+      langMode: paper.examId?.startsWith('upsc-') ? 'en' : 'bilingual',
       remainingSec: attempt.remainingSec ?? paper.durationMinutes * 60,
       elapsedBaseSec: 0,
       startedAt: attempt.startedAt,
@@ -2216,6 +2376,8 @@ window.addEventListener('keydown', (e) => {
 
 window.App = {
   navigate,
+  switchTrack,
+  goHome,
   switchExam,
   selectMode(mode) {
     state.selectedMode = mode;
@@ -2660,5 +2822,9 @@ window.App = {
     }
   },
 };
+
+attachToolsGlobals({ api, toast, getTrack: () => state.track, navigate, rerender: render });
+attachGamesGlobals({ api, toast, getTrack: () => state.track, rerender: render });
+attachUpscGlobals({ api, toast, startPaperAttempt, rerender: render });
 
 init();

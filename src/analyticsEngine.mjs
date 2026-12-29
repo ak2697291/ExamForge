@@ -13,6 +13,10 @@ function round1(n) {
   return Math.round((Number(n) || 0) * 10) / 10;
 }
 
+function round2(n) {
+  return Math.round((Number(n) || 0) * 100) / 100;
+}
+
 function pct(num, den) {
   if (!den) return 0;
   return round1((num / den) * 100);
@@ -507,7 +511,7 @@ function computeAndSaveAttempt(attemptId, answersInput, totalTimeSpentSecInput, 
         confidenceTag: selected !== null ? confTag : null,
         quadrant,
         isCorrect: isCorrect === 1,
-        marksAwarded: marks,
+        marksAwarded: round2(marks),
         timeSpentSec: timeSec,
         difficulty: q.difficulty,
         questionType: q.question_type,
@@ -519,6 +523,7 @@ function computeAndSaveAttempt(attemptId, answersInput, totalTimeSpentSecInput, 
     }
 
     const totalQ = paperQuestions.length;
+    totalScore = round2(totalScore);
     const attemptedCount = correctCount + incorrectCount;
     const accuracyPct = pct(correctCount, attemptedCount);
     const correctnessPct = pct(correctCount, totalQ);
@@ -530,9 +535,10 @@ function computeAndSaveAttempt(attemptId, answersInput, totalTimeSpentSecInput, 
 
     function finalizeGroup(map) {
       return [...map.values()].map((b) => {
+        const roundedScore = round2(b.score);
         const acc = pct(b.correct, b.attempted);
         const corr = pct(b.correct, b.total);
-        const sp = pct(b.score, b.maxMarks);
+        const sp = pct(roundedScore, b.maxMarks);
         const confAcc = pct(b.confidentCorrect, b.confidentTotal);
         const guessAcc = pct(b.guessCorrect, b.guessTotal);
         const misRate = b.attempted ? b.confidentWrong / b.attempted : 0;
@@ -543,6 +549,7 @@ function computeAndSaveAttempt(attemptId, answersInput, totalTimeSpentSecInput, 
         const cls = classifySubjectStatus(sp, acc, b.confidentWrong, b.attempted, b.total);
         return {
           ...b,
+          score: roundedScore,
           scorePct: sp,
           accuracyPct: acc,
           correctnessPct: corr,
@@ -564,9 +571,11 @@ function computeAndSaveAttempt(attemptId, answersInput, totalTimeSpentSecInput, 
     const confAccPct = pct(confStats.confident.correct, confStats.confident.total);
     const guessAccPct = pct(confStats.guess.correct, confStats.guess.total);
     const overconfidencePct = pct(confStats.confident.wrong, confStats.confident.total);
+    confStats.confident.netMarks = round2(confStats.confident.netMarks);
+    confStats.guess.netMarks = round2(confStats.guess.netMarks);
     const netGuessingGain = confStats.guess.netMarks;
-    const scoreIfSkippedAllGuesses = totalScore - netGuessingGain;
-    const scoreIfNoConfidentErrors = totalScore + confStats.confident.wrong * (marksCorrect - marksIncorrect);
+    const scoreIfSkippedAllGuesses = round2(totalScore - netGuessingGain);
+    const scoreIfNoConfidentErrors = round2(totalScore + confStats.confident.wrong * (marksCorrect - marksIncorrect));
 
     let calibrationScore = 100;
     if (attemptedCount > 0) {
@@ -575,10 +584,11 @@ function computeAndSaveAttempt(attemptId, answersInput, totalTimeSpentSecInput, 
       calibrationScore = round1(Math.max(0, Math.min(100, 100 - confPenalty - underconfPenalty)));
     }
 
+    const schemeLabel = `+${round2(marksCorrect)}/−${round2(Math.abs(marksIncorrect))}`;
     let guessingVerdict = 'No guesses recorded in this test.';
     if (confStats.guess.total > 0) {
       if (guessAccPct >= 35) {
-        guessingVerdict = `Smart Elimination (+${netGuessingGain} marks gained): Your ${guessAccPct}% guess accuracy beats the 25% break-even threshold for +3/−1 marking.`;
+        guessingVerdict = `Smart Elimination (+${netGuessingGain} marks gained): Your ${guessAccPct}% guess accuracy beats the 25% break-even threshold for ${schemeLabel} marking.`;
       } else if (guessAccPct >= 25) {
         guessingVerdict = `Break-Even Guessing (${netGuessingGain >= 0 ? '+' : ''}${netGuessingGain} marks): Your ${guessAccPct}% guess accuracy hovers right near the 25% break-even point. Only guess when you can eliminate 2+ options.`;
       } else {
@@ -587,9 +597,16 @@ function computeAndSaveAttempt(attemptId, answersInput, totalTimeSpentSecInput, 
     }
 
     let readinessBand = 'Foundation Building';
-    if (scorePct >= examCfg.examPattern.selectionBenchmarkPct) readinessBand = 'Selection Zone (Top Merit)';
-    else if (scorePct >= examCfg.examPattern.passingBenchmarkPct) readinessBand = 'Competitive Zone';
-    else if (scorePct >= 50) readinessBand = 'Developing (Needs Targeted Practice)';
+    if (examCfg.examPattern.qualifyingOnly) {
+      readinessBand =
+        scorePct >= examCfg.examPattern.passingBenchmarkPct
+          ? `QUALIFIED (${scorePct}% ≥ ${examCfg.examPattern.passingBenchmarkPct}%)`
+          : `NOT QUALIFIED (${scorePct}% < ${examCfg.examPattern.passingBenchmarkPct}%)`;
+    } else {
+      if (scorePct >= examCfg.examPattern.selectionBenchmarkPct) readinessBand = 'Selection Zone (Top Merit)';
+      else if (scorePct >= examCfg.examPattern.passingBenchmarkPct) readinessBand = 'Competitive Zone';
+      else if (scorePct >= 50) readinessBand = 'Developing (Needs Targeted Practice)';
+    }
 
     const weakSubjects = [...subjects]
       .sort((a, b) => b.practicePriority - a.practicePriority)
@@ -628,8 +645,8 @@ function computeAndSaveAttempt(attemptId, answersInput, totalTimeSpentSecInput, 
         accuracyPct,
         correctnessPct,
         attemptRatePct: pct(attemptedCount, totalQ),
-        marksFromCorrect: correctCount * marksCorrect,
-        marksLostToNegative: incorrectCount * Math.abs(marksIncorrect),
+        marksFromCorrect: round2(correctCount * marksCorrect),
+        marksLostToNegative: round2(incorrectCount * Math.abs(marksIncorrect)),
         totalTimeSec,
         avgTimePerQSec: totalQ ? round1(totalTimeSec / totalQ) : 0,
         readinessBand,
@@ -666,11 +683,13 @@ function computeAndSaveAttempt(attemptId, answersInput, totalTimeSpentSecInput, 
       difficultyBreakdown: Object.entries(difficultyBuckets).map(([level, b]) => ({
         level,
         ...b,
+        score: round2(b.score),
         accuracyPct: pct(b.correct, b.attempted),
         correctnessPct: pct(b.correct, b.total),
       })),
       questionTypeBreakdown: Object.values(typeBuckets).map((b) => ({
         ...b,
+        score: round2(b.score),
         accuracyPct: pct(b.correct, b.attempted),
         correctnessPct: pct(b.correct, b.total),
       })),
