@@ -1,5 +1,6 @@
 import { callGPT, isAIConfigured } from './aiClient.mjs';
 import { loadTheoryForExam } from './configLoader.mjs';
+import { generateVisualDiagram } from './diagramEngine.mjs';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
 
@@ -255,14 +256,17 @@ export async function runMultiAgentAssistant({
   const startedAt = Date.now();
   const agentTrace = [];
 
+  const explicitDiagramIntent = /\b(diagram|flowchart|flow\s*chart|mind\s*map|cycle|chart|visual(?:ly|ize|isation|ization)?|draw|sketch|illustrate|concept\s*map|infographic|comparison\s*matrix|hierarchy|timeline|architecture)\b/i.test(question);
+
   // AGENT 1: Planner & Query Decomposer (sees image too if attached!)
   const tPlan = Date.now();
   let plan = {
     searchQuery: question.slice(0, 120),
     wikiQuery: question.slice(0, 80),
     newsQuery: question.slice(0, 80),
-    needsDiagram: Boolean(generateDiagram),
+    needsDiagram: Boolean(generateDiagram || explicitDiagramIntent),
     diagramTopic: question.slice(0, 90),
+    diagramStyle: 'auto',
     examFocus: track === 'upsc' ? 'UPSC CSE Prelims & Mains' : 'UP TGT Commerce & GS',
     intent: 'concept_explanation',
   };
@@ -275,14 +279,14 @@ export async function runMultiAgentAssistant({
             text: `User question (with attached image/screenshot): "${question || 'Analyze this image/screenshot in detail for exam preparation.'}"
 Track: ${track.toUpperCase()}
 Extract the core topic/question from the text + image and return ONLY JSON:
-{"searchQuery":"concise web search query","wikiQuery":"concise Wikipedia topic title","newsQuery":"concise recent news query","examFocus":"Prelims/Mains GS paper tag","intent":"concept|pyq_solve|image_analysis|current_affairs|mains_answer","shouldDrawDiagram":true}`,
+{"searchQuery":"concise web search query","wikiQuery":"concise Wikipedia topic title","newsQuery":"concise recent news query","examFocus":"Prelims/Mains GS paper tag","intent":"concept|pyq_solve|image_analysis|current_affairs|mains_answer","shouldDrawDiagram":false,"diagramTopic":"clean diagram title","diagramStyle":"hub_spoke|flowchart|comparison|timeline|hierarchy|cycle"}`,
           },
           { type: 'image_url', image_url: { url: imageDataUrl } },
         ]
       : `User question: "${question}"
 Track: ${track.toUpperCase()}
 Return ONLY JSON:
-{"searchQuery":"concise web search query (<=8 words)","wikiQuery":"best Wikipedia article title","newsQuery":"concise India news query","examFocus":"Prelims/Mains GS paper tag","intent":"concept|pyq_solve|current_affairs|mains_answer","shouldDrawDiagram":true}`;
+{"searchQuery":"concise web search query (<=8 words)","wikiQuery":"best Wikipedia article title","newsQuery":"concise India news query","examFocus":"Prelims/Mains GS paper tag","intent":"concept|pyq_solve|current_affairs|mains_answer","shouldDrawDiagram":true,"diagramTopic":"clean diagram title","diagramStyle":"hub_spoke|flowchart|comparison|timeline|hierarchy|cycle"}`;
 
     const rawPlan = await callGPT(
       [
@@ -299,7 +303,9 @@ Return ONLY JSON:
       newsQuery: parsed.newsQuery || plan.newsQuery,
       examFocus: parsed.examFocus || plan.examFocus,
       intent: parsed.intent || plan.intent,
-      needsDiagram: Boolean(generateDiagram || (parsed.shouldDrawDiagram && /diagram|flow|cycle|chart|explain visually|draw|process|structure|map/i.test(question))),
+      diagramTopic: parsed.diagramTopic || plan.diagramTopic,
+      diagramStyle: parsed.diagramStyle || 'auto',
+      needsDiagram: Boolean(generateDiagram || explicitDiagramIntent),
     };
   } catch {
     // Graceful fallback to direct question queries
@@ -395,24 +401,62 @@ Return ONLY JSON:
     );
   }
 
-  // AGENT 6: Mentor Synthesizer Agent (+ Vision if screenshot attached)
+  // AGENT 6 (+ optional AGENT 7 Visual Diagram in parallel!): Structured Mentor Synthesizer
   const tSynth = Date.now();
   const recentHistory = (Array.isArray(history) ? history : []).slice(-6).map((m) => ({
     role: m.role === 'assistant' ? 'assistant' : 'user',
-    content: String(m.content || '').slice(0, 1200),
+    content: String(m.content || '').slice(0, 900),
   }));
 
-  const systemPrompt = `You are ExamForge AI — an elite multi-agent ${track === 'upsc' ? 'UPSC Civil Services (Prelims + Mains + CSAT)' : 'UP TGT Commerce & GS'} mentor.
+  const isUpsc = track === 'upsc';
+  const systemPrompt = `You are ExamForge AI — an elite multi-agent ${isUpsc ? 'UPSC Civil Services (Prelims + Mains + CSAT)' : 'UP TGT Commerce & GS'} mentor.
 You have been supplied with live Wikipedia summaries, live web results, Google News headlines, and ExamForge syllabus notes.
-RESPONSE RULES:
-1. If an image/screenshot is attached, first carefully read/transcribe key content or MCQ/diagram/editorial from it, solve or explain every element step-by-step, and give the unambiguous final answer if it's a question.
-2. Structure clearly with Markdown headings:
-   - **Core Answer / Direct Takeaway**
-   - **Prelims Pointers** (high-yield facts, Articles, bodies, years, exceptions, common traps)
-   - **Mains / Analytical Angle** (when relevant: GS paper tag, key arguments, Way Forward, keywords)
-   - **Quick Self-Test** (1–2 rapid practice MCQ or reflection question)
-3. Cite Wikipedia / web / news sources accurately inline when using them. Never fabricate fake news or unverified statistics.
-4. Keep prose crisp, scannable, visually structured, and exam-ready.`;
+
+OUTPUT STRICTLY VALID JSON with this exact schema (so the UI renders rich structured study cards and SPOILER-FREE interactive MCQs):
+{
+  "title": "Crisp topic heading",
+  "examBadge": "${isUpsc ? 'Prelims & Mains GS-II / GS-III / etc.' : 'UP TGT Commerce / GS'}",
+  "coreTakeaway": "2–3 crisp sentences giving the direct answer / big-picture takeaway.",
+  "keyFacts": [
+    { "label": "Short tag (e.g. Art. 52 / Year / Formula)", "value": "Concise high-yield fact" }
+  ],
+  "sections": [
+    {
+      "heading": "Clear section heading",
+      "badge": "Concept | Prelims | Comparison | Provisions | Formula",
+      "summary": "Optional 1-line intro",
+      "bullets": ["Crisp scannable bullet points (use **bold** for key terms/Articles/exceptions)"],
+      "table": { "headers": ["Col 1", "Col 2"], "rows": [["Cell 1", "Cell 2"]] },
+      "callout": { "type": "tip | article | mains", "text": "Optional short highlight" }
+    }
+  ],
+  "examTrap": "Single sharpest misconception or exam trap students get wrong",
+  "mainsAngle": {
+    "gsPaper": "GS-II (or empty string if pure factual/UP TGT)",
+    "arguments": ["2–3 concise analytical points"],
+    "wayForward": ["2–3 reforms / policy pointers"],
+    "keywords": ["4–5 crisp keywords"],
+    "practiceQuestion": "1 short 150-word practice question (or empty string)"
+  },
+  "mcqs": [
+    {
+      "question": "High-quality ${isUpsc ? 'UPSC Prelims' : 'UP TGT'} practice MCQ stem (DO NOT include the answer inside question text!)",
+      "statements": ["Optional statement 1", "Optional statement 2"],
+      "options": { "A": "...", "B": "...", "C": "...", "D": "..." },
+      "correctOption": "A",
+      "explanation": "Clear explanation shown ONLY after user clicks an option or reveals answer",
+      "tag": "Topic tag",
+      "difficulty": "easy | medium | hard"
+    }
+  ]
+}
+
+STRICT RULES:
+1. If an image/screenshot is attached, carefully transcribe/read it first and solve every question or analyze every visual element accurately.
+2. Include 3–6 high-yield keyFacts, 2–5 well-structured sections (include a "table" whenever comparing two concepts, types, bodies, or provisions!), and 1–3 interactive MCQs inside "mcqs" ONLY (never spoil answers inside "sections", "coreTakeaway", or "question"!).
+3. If the user asks for ONLY MCQs or ONLY a quiz, return 5–10 MCQs in "mcqs" and keep sections minimal.
+4. Cite Wikipedia/web/news facts accurately. Never fabricate fake news or unverified statistics.
+5. Output ONLY valid JSON — no extra prose outside the JSON braces.`;
 
   const userPayloadText = `${contextBlocks.length ? contextBlocks.join('\n\n') + '\n\n---\n\n' : ''}USER QUESTION:\n${question || 'Please analyze the attached image/screenshot in full detail for my exam preparation.'}`;
 
@@ -423,21 +467,88 @@ RESPONSE RULES:
       ]
     : userPayloadText;
 
-  const answer = await callGPT(
+  const diagramPromise = plan.needsDiagram
+    ? (async () => {
+        const td = Date.now();
+        try {
+          const diag = await generateVisualDiagram({
+            topic: plan.diagramTopic || question,
+            style: plan.diagramStyle || 'auto',
+            track,
+          });
+          agentTrace.push({
+            agent: 'Visual Diagram Agent',
+            icon: '🎨',
+            status: 'done',
+            ms: Date.now() - td,
+            summary: `Generated collision-free ${diag.style} SVG diagram`,
+          });
+          return diag;
+        } catch (err) {
+          agentTrace.push({
+            agent: 'Visual Diagram Agent',
+            icon: '🎨',
+            status: 'empty',
+            ms: Date.now() - td,
+            summary: `Diagram skipped: ${err.message}`,
+          });
+          return null;
+        }
+      })()
+    : Promise.resolve(null);
+
+  const synthPromise = callGPT(
     [
       { role: 'system', content: systemPrompt },
       ...recentHistory,
       { role: 'user', content: userMessageContent },
     ],
-    { maxTokens: 4200, retries: 3, timeoutMs: 120000 }
+    { maxTokens: 4800, retries: 3, timeoutMs: 120000 }
   );
+
+  const [rawAnswer, inlineDiagram] = await Promise.all([synthPromise, diagramPromise]);
+
+  let structured = null;
+  let answer = '';
+  try {
+    const parsed = extractJSON(rawAnswer);
+    if (parsed && (parsed.coreTakeaway || parsed.sections?.length || parsed.mcqs?.length)) {
+      structured = {
+        title: parsed.title || question.slice(0, 64),
+        examBadge: parsed.examBadge || plan.examFocus || (isUpsc ? 'UPSC CSE' : 'UP TGT'),
+        coreTakeaway: parsed.coreTakeaway || '',
+        keyFacts: Array.isArray(parsed.keyFacts) ? parsed.keyFacts.slice(0, 8) : [],
+        sections: Array.isArray(parsed.sections) ? parsed.sections : [],
+        examTrap: parsed.examTrap || '',
+        mainsAngle: parsed.mainsAngle && (parsed.mainsAngle.arguments?.length || parsed.mainsAngle.practiceQuestion) ? parsed.mainsAngle : null,
+        mcqs: Array.isArray(parsed.mcqs)
+          ? parsed.mcqs
+              .filter((q) => q && q.question && q.options && ['A', 'B', 'C', 'D'].includes(String(q.correctOption || '').toUpperCase()))
+              .map((q) => ({ ...q, correctOption: String(q.correctOption).toUpperCase() }))
+          : [],
+      };
+      // Also create a spoiler-free plain markdown summary for multi-turn memory & export
+      answer = [
+        `### ${structured.title}`,
+        structured.coreTakeaway,
+        ...(structured.sections || []).map((sec) => `#### ${sec.heading}\n${(sec.bullets || []).map((b) => `- ${b}`).join('\n')}`),
+        structured.examTrap ? `> **Exam Trap:** ${structured.examTrap}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+    } else {
+      answer = rawAnswer;
+    }
+  } catch {
+    answer = rawAnswer;
+  }
 
   agentTrace.push({
     agent: 'Mentor Synthesizer',
     icon: '🧠',
     status: 'done',
     ms: Date.now() - tSynth,
-    summary: `Synthesized cited ${track.toUpperCase()} response (${answer.length.toLocaleString()} chars)`,
+    summary: `Built ${structured ? `structured UI (${structured.sections.length} sections, ${structured.mcqs.length} MCQs)` : 'markdown response'}`,
   });
 
   const sources = [
@@ -448,11 +559,13 @@ RESPONSE RULES:
 
   return {
     answer,
+    structured,
+    diagram: inlineDiagram,
     plan,
     agentTrace,
     sources,
     syllabusHits,
-    shouldOfferDiagram: plan.needsDiagram,
+    shouldOfferDiagram: !inlineDiagram,
     diagramTopic: plan.diagramTopic || question,
     totalMs: Date.now() - startedAt,
   };

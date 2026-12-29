@@ -1,7 +1,7 @@
 // ExamForge Universal AI Tools:
-// 1. Multi-Agent AI Mentor (Web + Wikipedia + Google News + Syllabus + Screenshot Vision + Diagrams)
+// 1. Multi-Agent AI Mentor (Theme-Aligned Cards + Spoiler-Free Interactive MCQs + Inline Diagrams + Web/Wiki/News/Vision)
 // 2. Newspaper PDF & Live Google News Analyzer (Prelims + Mains Notes + Auto-Quiz + Wiki Lookup)
-// 3. Code-to-Diagram Visual Studio (Interactive SVG Generator, Code Editor, SVG/PNG Export)
+// 3. Code-to-Diagram Visual Studio (Deterministic Collision-Free SVG Engine, Code Editor, SVG/PNG Export)
 
 function esc(str) {
   return String(str ?? '')
@@ -11,22 +11,77 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
+function inlineMd(text) {
+  return esc(text || '')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code style="background:var(--surface-alt);border:1px solid var(--border);padding:1px 5px;border-radius:4px;font-size:12px;">$1</code>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:650;">$1</a>');
+}
+
+/**
+ * Upgraded Markdown renderer with:
+ * - GFM tables inside .table-scroll
+ * - Collapsible spoiler guard for legacy Answer:/Explanation: lines inside MCQs
+ * - Clean theme-aware styling
+ */
 function renderMarkdown(md) {
-  const safe = esc(md || '');
-  return safe
-    .replace(/```([\s\S]*?)```/g, '<pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;overflow:auto;font-size:12px;"><code>$1</code></pre>')
+  const src = String(md || '');
+  const blocks = [];
+  let text = src.replace(/```([\s\S]*?)```/g, (_, code) => {
+    const idx = blocks.length;
+    blocks.push(`<pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;overflow:auto;font-size:12px;"><code>${esc(code.trim())}</code></pre>`);
+    return `@@BLOCK_${idx}@@`;
+  });
+
+  // Hide inline spoiler Answer / Explanation blocks in fallback markdown responses
+  text = text.replace(
+    /(?:^|\n)((?:\*\*|###?\s*)?(?:Correct\s+Answer|Answer|Ans)\s*[:\-–][\s\S]*?(?=\n(?:###?\s+|Q\.?\s*\d+|\*\*Q\d)|$))/gi,
+    (match, body) => {
+      const idx = blocks.length;
+      blocks.push(
+        `<details class="ai-spoiler"><summary>👁 Show Answer & Explanation</summary><div style="margin-top:6px;font-size:12.5px;">${inlineMd(body.trim()).replace(/\n/g, '<br/>')}</div></details>`
+      );
+      return `\n@@BLOCK_${idx}@@\n`;
+    }
+  );
+
+  // Convert Markdown pipe tables
+  text = text.replace(
+    /(?:^|\n)(\|.+\|\n\|[\s:\-|]+\|\n(?:\|.+\|\n?)+)/g,
+    (_, tableStr) => {
+      const rows = tableStr.trim().split('\n').filter((r) => r.trim().startsWith('|'));
+      if (rows.length < 2) return tableStr;
+      const parseRow = (r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const headers = parseRow(rows[0]);
+      const dataRows = rows.slice(2).map(parseRow);
+      const idx = blocks.length;
+      blocks.push(
+        `<div class="table-scroll"><table class="ai-table"><thead><tr>${headers.map((h) => `<th>${inlineMd(h)}</th>`).join('')}</tr></thead><tbody>${dataRows
+          .map((dr) => `<tr>${headers.map((_, i) => `<td>${inlineMd(dr[i] || '')}</td>`).join('')}</tr>`)
+          .join('')}</tbody></table></div>`
+      );
+      return `\n@@BLOCK_${idx}@@\n`;
+    }
+  );
+
+  let html = esc(text)
     .replace(/^####\s+(.+)$/gm, '<h4>$1</h4>')
     .replace(/^###\s+(.+)$/gm, '<h3>$1</h3>')
     .replace(/^##\s+(.+)$/gm, '<h3>$1</h3>')
     .replace(/^#\s+(.+)$/gm, '<h3>$1</h3>')
+    .replace(/^&gt;\s+(.+)$/gm, '<div class="ai-callout">$1</div>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/`([^`]+)`/g, '<code style="background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12.5px;">$1</code>')
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">$1</a>')
+    .replace(/`([^`]+)`/g, '<code style="background:var(--surface-alt);border:1px solid var(--border);padding:1px 5px;border-radius:4px;font-size:12px;">$1</code>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:650;">$1</a>')
     .replace(/^\s*[-*•]\s+(.+)$/gm, '<li>$1</li>')
     .replace(/(<li>.*<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`)
     .replace(/\n{2,}/g, '</p><p style="margin:6px 0;">')
     .replace(/\n/g, '<br/>');
+
+  html = html.replace(/@@BLOCK_(\d+)@@/g, (_, i) => blocks[Number(i)] || '');
+  return html;
 }
 
 export const toolsState = {
@@ -35,17 +90,42 @@ export const toolsState = {
   aiMessages: [
     {
       role: 'assistant',
-      content:
-        '### Welcome to ExamForge Multi-Agent AI Mentor\nI run **5 parallel agents** — **Live Web Search**, **Wikipedia**, **Google News**, **Your Saved Syllabus**, and **GPT-5 Vision**.\n\n- Ask any **UPSC Prelims / Mains / CSAT** or **UP TGT Commerce** doubt\n- **Upload or paste (`Ctrl+V`) a screenshot** of any MCQ, map, chart, or editorial for step-by-step analysis\n- Click **Visualize Diagram** on any topic to generate an instant infographic!',
+      structured: {
+        title: 'Welcome to ExamForge Multi-Agent AI Mentor',
+        examBadge: 'Live Web • Wiki • News • Diagrams',
+        coreTakeaway:
+          'I run parallel specialist agents grounded in Live Web Search, Wikipedia, Google News, your saved syllabus, and GPT-5 Vision — rendered in clean ExamForge study cards matching your active exam theme.',
+        keyFacts: [
+          { label: 'Theme-Synced', value: 'Adapts cleanly to UP TGT & UPSC CSE' },
+          { label: 'Spoiler-Free MCQs', value: 'Answers hidden until you pick or reveal' },
+          { label: 'Inline Diagrams', value: 'Collision-free SVGs right inside chat' },
+        ],
+        sections: [
+          {
+            heading: 'Try Asking Me',
+            badge: 'Quick Start',
+            bullets: [
+              'Explain **Powers of the President of India** with a diagram and 2 Prelims MCQs',
+              'Compare **Ordinary Bill vs Money Bill** in a table with a diagram',
+              '**Upload or paste (`Ctrl+V`) a screenshot** of any MCQ, chart, or editorial',
+            ],
+          },
+        ],
+        mcqs: [],
+      },
+      content: 'Welcome to ExamForge Multi-Agent AI Mentor.',
       agentTrace: [],
       sources: [],
     },
   ],
+  aiMcqState: {}, // { `${msgIdx}_${qIdx}`: { selected: 'A'|null, revealed: boolean } }
   aiDraft: '',
   aiImageDataUrl: null,
   aiImageName: '',
   aiLoading: false,
+  aiDiagramGeneratingIdx: null,
   aiOpts: { includeWeb: true, includeWiki: true, includeNews: true, generateDiagram: false },
+  lightboxDiagram: null,
   // Newspaper Analyzer
   newsTitle: '',
   newsFocus: '',
@@ -83,7 +163,6 @@ function readFileAsDataUrl(file) {
 
 async function extractPdfClientSide(file, statusCb) {
   statusCb('Loading PDF reader...');
-  // Dynamically load pdf.js from CDN (zero npm build needed)
   const pdfjs = await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs');
   pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
 
@@ -102,7 +181,6 @@ async function extractPdfClientSide(file, statusCb) {
     }
   }
 
-  // If scanned image PDF (< 300 chars extracted), render first 4 pages as JPEG for GPT-5 Vision!
   let images = [];
   if (extracted.trim().length < 300) {
     statusCb('Scanned PDF detected — capturing top pages for AI Vision...');
@@ -122,54 +200,306 @@ async function extractPdfClientSide(file, statusCb) {
   return { text: extracted.trim(), images, pageCount: doc.numPages };
 }
 
+function renderMcqCard(q, msgIdx, qIdx) {
+  const key = `${msgIdx}_${qIdx}`;
+  const st = toolsState.aiMcqState[key] || { selected: null, revealed: false };
+  const graded = Boolean(st.selected || st.revealed);
+  const correctKey = String(q.correctOption || 'A').toUpperCase();
+  const isRight = st.selected && st.selected === correctKey;
+
+  return `
+    <div class="ai-mcq-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span class="ai-exam-badge">🎯 Practice Q.${qIdx + 1}${q.tag ? ` • ${esc(q.tag)}` : ''}</span>
+        <span class="badge ${q.difficulty === 'hard' ? 'badge-crimson' : q.difficulty === 'easy' ? 'badge-emerald' : 'badge-amber'}">${esc(q.difficulty || 'medium')}</span>
+      </div>
+      <div class="ai-mcq-stem">${inlineMd(q.question)}</div>
+      ${
+        q.statements?.length
+          ? `<div class="ai-mcq-statements">${q.statements.map((stmt) => `<div>${inlineMd(stmt)}</div>`).join('')}</div>`
+          : ''
+      }
+      <div class="ai-mcq-options">
+        ${['A', 'B', 'C', 'D']
+          .map((opt) => {
+            let cls = 'ai-mcq-opt';
+            if (graded) {
+              if (opt === correctKey) cls += ' is-correct';
+              else if (opt === st.selected) cls += ' is-wrong';
+              else cls += ' is-dimmed';
+            }
+            return `<button class="${cls}" ${graded ? 'disabled' : ''} onclick="Tools.pickAiMcq(${msgIdx}, ${qIdx}, '${opt}')">
+              <strong>(${opt})</strong>
+              <span style="flex:1;">${inlineMd(q.options?.[opt] || '')}</span>
+              ${graded && opt === correctKey ? '<span>✓</span>' : ''}
+              ${graded && opt === st.selected && opt !== correctKey ? '<span>✕</span>' : ''}
+            </button>`;
+          })
+          .join('')}
+      </div>
+      <div class="ai-mcq-footer">
+        <div style="font-size:12px;font-weight:750;">
+          ${
+            st.selected
+              ? isRight
+                ? `<span style="color:var(--emerald);">✅ Spot on! Correct (${correctKey})</span>`
+                : `<span style="color:var(--crimson);">❌ Not quite — you picked (${st.selected}), correct is (${correctKey})</span>`
+              : st.revealed
+              ? `<span style="color:var(--primary);">Correct Answer: (${correctKey})</span>`
+              : `<span style="color:var(--text-soft);">Answer hidden — tap an option to test yourself</span>`
+          }
+        </div>
+        <div style="display:flex;gap:6px;">
+          ${
+            graded
+              ? `<button class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:11.5px;" onclick="Tools.resetAiMcq(${msgIdx}, ${qIdx})">↻ Retry</button>`
+              : `<button class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:11.5px;" onclick="Tools.toggleAiMcqReveal(${msgIdx}, ${qIdx})">👁 Reveal Answer</button>`
+          }
+        </div>
+      </div>
+      ${
+        graded && q.explanation
+          ? `<div class="ai-callout tip" style="margin-top:8px;"><strong>Explanation:</strong> ${inlineMd(q.explanation)}</div>`
+          : ''
+      }
+    </div>
+  `;
+}
+
+function renderInlineDiagram(diag, msgIdx) {
+  if (!diag?.svg) return '';
+  return `
+    <div class="ai-inline-diagram">
+      <div class="ai-inline-diagram-bar">
+        <span>🎨 ${esc(diag.title || 'Visual Diagram')}</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:11px;" onclick="Tools.openDiagramLightbox(${msgIdx})">🔍 Expand</button>
+          <button class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:11px;" onclick="Tools.downloadMessageSvg(${msgIdx})">⬇ SVG</button>
+          <button class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:11px;" onclick="Tools.downloadMessagePng(${msgIdx})">⬇ PNG</button>
+          <button class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:11px;" onclick="Tools.editMessageDiagramInStudio(${msgIdx})">⟨/⟩ Studio</button>
+        </div>
+      </div>
+      <div class="ai-inline-diagram-canvas">${diag.svg}</div>
+    </div>
+  `;
+}
+
+function renderStructuredCard(m, msgIdx) {
+  const st = m.structured;
+  const totalSec = m.agentTrace?.length
+    ? (m.agentTrace.reduce((acc, t) => acc + (t.ms || 0), 0) / 1000).toFixed(1)
+    : null;
+
+  return `
+    ${
+      m.agentTrace?.length
+        ? `<details class="agent-trace-details">
+            <summary>⚡ ${m.agentTrace.length} Agents Executed${totalSec ? ` • ${totalSec}s` : ''} ▾</summary>
+            <div class="agent-trace-strip">
+              ${m.agentTrace
+                .map(
+                  (tr) =>
+                    `<span class="agent-chip ${tr.status === 'empty' ? 'empty' : ''}" title="${esc(tr.summary)}">${tr.icon} ${esc(tr.agent)} (${(tr.ms / 1000).toFixed(1)}s)</span>`
+                )
+                .join('')}
+            </div>
+          </details>`
+        : ''
+    }
+
+    <div class="ai-card-header">
+      <h3 class="ai-card-title">${esc(st.title || 'ExamForge Brief')}</h3>
+      ${st.examBadge ? `<span class="ai-exam-badge">${esc(st.examBadge)}</span>` : ''}
+    </div>
+
+    ${
+      st.coreTakeaway
+        ? `<div class="ai-takeaway">
+             <div class="ai-takeaway-label">Core Takeaway</div>
+             <div>${inlineMd(st.coreTakeaway)}</div>
+           </div>`
+        : ''
+    }
+
+    ${
+      st.keyFacts?.length
+        ? `<div class="ai-facts-grid">
+             ${st.keyFacts
+               .map(
+                 (f) => `
+               <div class="ai-fact-tile">
+                 <span class="ai-fact-label">${esc(f.label)}</span>
+                 <span class="ai-fact-value">${inlineMd(f.value)}</span>
+               </div>`
+               )
+               .join('')}
+           </div>`
+        : ''
+    }
+
+    ${m.diagram ? renderInlineDiagram(m.diagram, msgIdx) : ''}
+
+    ${(st.sections || [])
+      .map(
+        (sec) => `
+      <div class="ai-section-card">
+        <div class="ai-section-head">
+          <h4 class="ai-section-title">${esc(sec.heading)}</h4>
+          ${sec.badge ? `<span class="ai-exam-badge" style="font-size:10px;padding:2px 8px;">${esc(sec.badge)}</span>` : ''}
+        </div>
+        ${sec.summary ? `<div style="font-size:12.6px;color:var(--text-muted);margin-bottom:5px;">${inlineMd(sec.summary)}</div>` : ''}
+        ${
+          sec.bullets?.length
+            ? `<ul class="ai-section-bullets">${sec.bullets.map((b) => `<li>${inlineMd(b)}</li>`).join('')}</ul>`
+            : ''
+        }
+        ${
+          sec.table?.headers?.length && sec.table?.rows?.length
+            ? `<div class="table-scroll">
+                 <table class="ai-table">
+                   <thead><tr>${sec.table.headers.map((h) => `<th>${inlineMd(h)}</th>`).join('')}</tr></thead>
+                   <tbody>${sec.table.rows
+                     .map((r) => `<tr>${sec.table.headers.map((_, i) => `<td>${inlineMd(r[i] || '')}</td>`).join('')}</tr>`)
+                     .join('')}</tbody>
+                 </table>
+               </div>`
+            : ''
+        }
+        ${
+          sec.callout?.text
+            ? `<div class="ai-callout ${sec.callout.type === 'tip' ? 'tip' : ''}">${inlineMd(sec.callout.text)}</div>`
+            : ''
+        }
+      </div>`
+      )
+      .join('')}
+
+    ${st.examTrap ? `<div class="ai-trap-card"><strong>⚠ Exam Trap to Watch:</strong> ${inlineMd(st.examTrap)}</div>` : ''}
+
+    ${
+      st.mainsAngle
+        ? `<div class="ai-mains-card">
+             <div class="ai-section-head">
+               <h4 class="ai-section-title">📝 Mains / Analytical Perspective</h4>
+               ${st.mainsAngle.gsPaper ? `<span class="ai-exam-badge">${esc(st.mainsAngle.gsPaper)}</span>` : ''}
+             </div>
+             <div class="ai-mains-grid">
+               ${
+                 st.mainsAngle.arguments?.length
+                   ? `<div><div class="theory-section-label">Key Arguments</div><ul class="ai-section-bullets">${st.mainsAngle.arguments.map((x) => `<li>${inlineMd(x)}</li>`).join('')}</ul></div>`
+                   : ''
+               }
+               ${
+                 st.mainsAngle.wayForward?.length
+                   ? `<div><div class="theory-section-label">Way Forward</div><ul class="ai-section-bullets">${st.mainsAngle.wayForward.map((x) => `<li>${inlineMd(x)}</li>`).join('')}</ul></div>`
+                   : ''
+               }
+             </div>
+             ${
+               st.mainsAngle.keywords?.length
+                 ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;">${st.mainsAngle.keywords.map((k) => `<span class="agent-chip">${esc(k)}</span>`).join('')}</div>`
+                 : ''
+             }
+             ${
+               st.mainsAngle.practiceQuestion
+                 ? `<div class="ai-callout" style="margin-top:8px;"><strong>Practice Question:</strong> ${inlineMd(st.mainsAngle.practiceQuestion)}</div>`
+                 : ''
+             }
+           </div>`
+        : ''
+    }
+
+    ${
+      st.mcqs?.length
+        ? `<div class="ai-mcq-deck">
+             <div style="font-size:12px;font-weight:850;color:var(--primary);text-transform:uppercase;letter-spacing:0.4px;">Quick Self-Test (${st.mcqs.length} MCQ${st.mcqs.length > 1 ? 's' : ''} — Answers Hidden)</div>
+             ${st.mcqs.map((q, qi) => renderMcqCard(q, msgIdx, qi)).join('')}
+           </div>`
+        : ''
+    }
+
+    ${
+      msgIdx > 0
+        ? `<div class="ai-action-row">
+             <button class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11.5px;" onclick="Tools.generateDiagramInMessage(${msgIdx})" ${toolsState.aiDiagramGeneratingIdx === msgIdx ? 'disabled' : ''}>
+               ${toolsState.aiDiagramGeneratingIdx === msgIdx ? '<span class="spinner dark" style="width:12px;height:12px;"></span> Drawing...' : m.diagram ? '🔄 Redraw Diagram' : '🎨 Draw Diagram Here'}
+             </button>
+             <button class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11.5px;" onclick="Tools.copyAiMessage(${msgIdx})">📋 Copy Notes</button>
+           </div>`
+        : ''
+    }
+
+    ${
+      m.sources?.length
+        ? `<div class="source-chips">
+            ${m.sources
+              .slice(0, 7)
+              .map(
+                (src) =>
+                  `<a class="source-link" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer" title="${esc(src.title)} (${esc(src.note || '')})">${esc(src.type)}: ${esc(src.title)}</a>`
+              )
+              .join('')}
+          </div>`
+        : ''
+    }
+  `;
+}
+
 export function renderAiChatHtml(compact = false) {
   const s = toolsState;
   return `
-    <div style="display:flex;flex-direction:column;height:${compact ? '100%' : 'calc(100vh - 150px)'};min-height:460px;background:#fff;border:${compact ? 'none' : '1px solid var(--border)'};border-radius:${compact ? '0' : '14px'};overflow:hidden;">
-      <div style="padding:12px 16px;background:linear-gradient(135deg,#0f172a,#0f766e);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div>
-          <div style="font-weight:850;font-size:14.5px;">🤖 ExamForge Multi-Agent AI Mentor</div>
-          <div style="font-size:11px;color:#ccfbf1;">Web • Wikipedia • Google News • Syllabus • Vision • Diagrams</div>
+    <div class="ai-shell" style="height:${compact ? '100%' : 'calc(100vh - 150px)'};min-height:460px;border:${compact ? 'none' : '1px solid var(--border)'};border-radius:${compact ? '0' : '14px'};">
+      <div class="ai-shell-header">
+        <div class="ai-shell-header-meta">
+          <div class="ai-shell-title">🤖 ExamForge Multi-Agent AI Mentor</div>
+          <div class="ai-shell-subtitle">Web • Wikipedia • Google News • Syllabus • Vision • Inline Diagrams</div>
         </div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.28);padding:4px 9px;font-size:11.5px;" onclick="Tools.clearAiChat()">Clear</button>
-          ${compact ? `<button class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;border:none;padding:4px 10px;" onclick="Tools.toggleAiDrawer(false)">✕</button>` : ''}
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.32);padding:4px 9px;font-size:11.5px;" onclick="Tools.clearAiChat()">Clear</button>
+          ${compact ? `<button class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;border:none;padding:4px 10px;" onclick="Tools.toggleAiDrawer(false)" title="Close">✕</button>` : ''}
         </div>
       </div>
 
-      <div style="padding:8px 12px;background:#f1f5f9;border-bottom:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:650;">
-        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" ${s.aiOpts.includeWeb ? 'checked' : ''} onchange="Tools.setAiOpt('includeWeb', this.checked)" /> 🌐 Live Web</label>
-        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" ${s.aiOpts.includeWiki ? 'checked' : ''} onchange="Tools.setAiOpt('includeWiki', this.checked)" /> 📚 Wikipedia</label>
-        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" ${s.aiOpts.includeNews ? 'checked' : ''} onchange="Tools.setAiOpt('includeNews', this.checked)" /> 📰 Google News</label>
-        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" ${s.aiOpts.generateDiagram ? 'checked' : ''} onchange="Tools.setAiOpt('generateDiagram', this.checked)" /> 🎨 Auto-Diagram</label>
+      <div class="ai-toolbar">
+        <label><input type="checkbox" ${s.aiOpts.includeWeb ? 'checked' : ''} onchange="Tools.setAiOpt('includeWeb', this.checked)" /> 🌐 Live Web</label>
+        <label><input type="checkbox" ${s.aiOpts.includeWiki ? 'checked' : ''} onchange="Tools.setAiOpt('includeWiki', this.checked)" /> 📚 Wikipedia</label>
+        <label><input type="checkbox" ${s.aiOpts.includeNews ? 'checked' : ''} onchange="Tools.setAiOpt('includeNews', this.checked)" /> 📰 Google News</label>
+        <label><input type="checkbox" ${s.aiOpts.generateDiagram ? 'checked' : ''} onchange="Tools.setAiOpt('generateDiagram', this.checked)" /> 🎨 Auto-Diagram</label>
       </div>
 
       <div class="ai-chat-feed" id="aiChatFeed">
         ${s.aiMessages
           .map(
-            (m) => `
+            (m, msgIdx) => `
           <div class="ai-bubble ${m.role}">
             ${
               m.role === 'user'
-                ? `${m.imageDataUrl ? `<img src="${m.imageDataUrl}" alt="Attached" style="max-width:220px;max-height:150px;border-radius:8px;margin-bottom:8px;display:block;border:1px solid rgba(255,255,255,0.25);" />` : ''}<div style="white-space:pre-line;">${esc(m.content)}</div>`
+                ? `${m.imageDataUrl ? `<img src="${m.imageDataUrl}" alt="Attached" style="max-width:220px;max-height:150px;border-radius:8px;margin-bottom:8px;display:block;border:1px solid rgba(255,255,255,0.28);" />` : ''}<div style="white-space:pre-line;">${esc(m.content)}</div>`
+                : m.structured
+                ? renderStructuredCard(m, msgIdx)
                 : `${
                     m.agentTrace?.length
-                      ? `<div class="agent-trace-strip">
-                          ${m.agentTrace
-                            .map(
-                              (tr) =>
-                                `<span class="agent-chip ${tr.status === 'empty' ? 'empty' : ''}" title="${esc(tr.summary)}">${tr.icon} ${esc(tr.agent)} (${(tr.ms / 1000).toFixed(1)}s)</span>`
-                            )
-                            .join('')}
-                        </div>`
+                      ? `<details class="agent-trace-details">
+                          <summary>⚡ ${m.agentTrace.length} Agents Executed ▾</summary>
+                          <div class="agent-trace-strip">
+                            ${m.agentTrace
+                              .map(
+                                (tr) =>
+                                  `<span class="agent-chip ${tr.status === 'empty' ? 'empty' : ''}" title="${esc(tr.summary)}">${tr.icon} ${esc(tr.agent)} (${(tr.ms / 1000).toFixed(1)}s)</span>`
+                              )
+                              .join('')}
+                          </div>
+                        </details>`
                       : ''
                   }
+                  ${m.diagram ? renderInlineDiagram(m.diagram, msgIdx) : ''}
                   <div class="ai-md">${renderMarkdown(m.content)}</div>
-                  ${
-                    m.diagramTopic
-                      ? `<div style="margin-top:10px;"><button class="btn btn-outline btn-sm" onclick="Tools.openDiagramForTopic('${esc(m.diagramTopic)}')">🎨 Generate Visual Diagram</button></div>`
-                      : ''
-                  }
+                  <div class="ai-action-row">
+                    <button class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11.5px;" onclick="Tools.generateDiagramInMessage(${msgIdx})" ${s.aiDiagramGeneratingIdx === msgIdx ? 'disabled' : ''}>
+                      ${s.aiDiagramGeneratingIdx === msgIdx ? '<span class="spinner dark" style="width:12px;height:12px;"></span> Drawing...' : m.diagram ? '🔄 Redraw Diagram' : '🎨 Draw Diagram Here'}
+                    </button>
+                    <button class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11.5px;" onclick="Tools.copyAiMessage(${msgIdx})">📋 Copy Notes</button>
+                  </div>
                   ${
                     m.sources?.length
                       ? `<div class="source-chips">
@@ -189,40 +519,59 @@ export function renderAiChatHtml(compact = false) {
           .join('')}
         ${
           s.aiLoading
-            ? `<div class="ai-bubble assistant" style="display:flex;align-items:center;gap:10px;">
+            ? `<div class="ai-bubble assistant" style="display:flex;align-items:center;gap:12px;">
                  <div class="spinner dark"></div>
-                 <div><strong>Running Multi-Agent Pipeline...</strong><div style="font-size:11.5px;color:var(--text-soft);">Planner → Web + Wikipedia + Google News + Syllabus → Synthesizer</div></div>
+                 <div><strong>Running Multi-Agent Pipeline...</strong><div style="font-size:11.5px;color:var(--text-soft);">Planner → Web + Wikipedia + Google News + Syllabus${s.aiOpts.generateDiagram ? ' + Diagram' : ''} → Structured Cards</div></div>
                </div>`
             : ''
         }
       </div>
 
-      <div style="padding:10px 12px;border-top:1px solid var(--border);background:#fff;">
+      <div class="ai-composer">
         ${
           s.aiImageDataUrl
-            ? `<div style="display:flex;align-items:center;gap:10px;padding:6px 10px;background:#f0fdfa;border:1px solid #5eead4;border-radius:8px;margin-bottom:8px;">
+            ? `<div style="display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--primary-light);border:1px solid var(--primary-border);border-radius:8px;margin-bottom:8px;">
                 <img src="${s.aiImageDataUrl}" style="width:42px;height:42px;object-fit:cover;border-radius:6px;" />
-                <span style="font-size:12px;font-weight:700;flex:1;">${esc(s.aiImageName || 'Screenshot attached')} (GPT-5 Vision Ready)</span>
+                <span style="font-size:12px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.aiImageName || 'Screenshot attached')} (GPT-5 Vision Ready)</span>
                 <button class="btn btn-outline btn-sm" onclick="Tools.clearAiImage()">✕</button>
               </div>`
             : ''
         }
-        <div style="display:flex;gap:8px;align-items:flex-end;">
-          <label class="btn btn-outline btn-sm" style="height:40px;cursor:pointer;" title="Upload screenshot or photo of a question/diagram">
+        <div class="ai-composer-row">
+          <label class="btn btn-outline btn-sm" style="height:42px;width:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;" title="Upload screenshot or photo of a question/diagram">
             📷
             <input type="file" accept="image/*" style="display:none;" onchange="Tools.handleAiImageUpload(this.files[0])" />
           </label>
-          <textarea id="aiPromptInput" class="input" rows="2" style="flex:1;resize:none;font-size:13.5px;" placeholder="Ask anything or paste (Ctrl+V) a screenshot..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); Tools.sendAiMessage();}">${esc(s.aiDraft)}</textarea>
-          <button class="btn btn-primary" style="height:40px;" ${s.aiLoading ? 'disabled' : ''} onclick="Tools.sendAiMessage()">Send ➤</button>
+          <textarea id="aiPromptInput" class="input" rows="2" placeholder="Ask anything, request a diagram, or paste (Ctrl+V) a screenshot..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); Tools.sendAiMessage();}">${esc(s.aiDraft)}</textarea>
+          <button class="btn btn-primary" style="height:42px;padding:0 16px;" ${s.aiLoading ? 'disabled' : ''} onclick="Tools.sendAiMessage()">Send ➤</button>
         </div>
       </div>
     </div>
   `;
 }
 
+function renderLightbox() {
+  const d = toolsState.lightboxDiagram;
+  if (!d) return '';
+  return `
+    <div class="diagram-lightbox no-print" onclick="if(event.target===this) Tools.closeDiagramLightbox()">
+      <div class="diagram-lightbox-inner">
+        <div class="ai-shell-header">
+          <div class="ai-shell-title">🎨 ${esc(d.title || 'Visual Diagram')}</div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.32);" onclick="Tools.downloadSvgRaw()">⬇ SVG</button>
+            <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.32);" onclick="Tools.downloadPngRaw()">⬇ PNG</button>
+            <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:none;" onclick="Tools.closeDiagramLightbox()">✕</button>
+          </div>
+        </div>
+        <div class="diagram-lightbox-body">${d.svg}</div>
+      </div>
+    </div>
+  `;
+}
+
 export function renderAiDrawer() {
-  if (!toolsState.aiDrawerOpen) return '';
-  return `<div class="ai-drawer no-print">${renderAiChatHtml(true)}</div>`;
+  return `${toolsState.aiDrawerOpen ? `<div class="ai-drawer no-print">${renderAiChatHtml(true)}</div>` : ''}${renderLightbox()}`;
 }
 
 export function renderAiPageView(root) {
@@ -230,17 +579,17 @@ export function renderAiPageView(root) {
     <div class="page-header">
       <div>
         <h1 class="page-title">ExamForge Multi-Agent AI Mentor</h1>
-        <p class="page-desc">Autonomous multi-agent research assistant with live Web, Wikipedia, Google News, Saved Syllabus grounding, Screenshot Vision, and Diagram triggers.</p>
+        <p class="page-desc">Structured, theme-matched study cards with live Web, Wikipedia, Google News, Saved Syllabus grounding, spoiler-free MCQs, Screenshot Vision, and inline SVG diagrams.</p>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         ${[
-          'Compare Money Bill vs Financial Bill for Prelims',
-          'Latest Supreme Court landmark rulings India 2026',
+          'Powers of the President of India with a diagram',
+          'Compare Ordinary Bill vs Money Bill with diagram',
           'Explain El Niño, La Niña and IOD impact on Indian monsoon',
         ]
           .map(
             (q) =>
-              `<button class="pill-filter" onclick="Tools.quickAskAi('${esc(q)}')">✨ ${esc(q.slice(0, 34))}...</button>`
+              `<button class="pill-filter" onclick="Tools.quickAskAi('${esc(q)}')">✨ ${esc(q.slice(0, 38))}...</button>`
           )
           .join('')}
       </div>
@@ -324,14 +673,14 @@ export function renderNewspaperAnalyzer(root) {
 
         ${
           s.newsWikiResults?.length
-            ? `<div style="margin-bottom:12px;padding:10px;border-radius:10px;background:#f0fdfa;border:1px solid #5eead4;">
-                <div style="font-size:11.5px;font-weight:800;color:#0f766e;margin-bottom:6px;">📚 WIKIPEDIA STATIC BACKGROUND</div>
+            ? `<div style="margin-bottom:12px;padding:10px;border-radius:10px;background:var(--primary-light);border:1px solid var(--primary-border);">
+                <div style="font-size:11.5px;font-weight:800;color:var(--primary);margin-bottom:6px;">📚 WIKIPEDIA STATIC BACKGROUND</div>
                 ${s.newsWikiResults
                   .map(
                     (w) => `
                   <div style="margin-bottom:8px;font-size:12.5px;">
-                    <a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer" style="font-weight:750;color:#0f766e;">${esc(w.title)} ↗</a>
-                    <div style="color:#334155;">${esc((w.extract || '').slice(0, 260))}...</div>
+                    <a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer" style="font-weight:750;color:var(--primary);">${esc(w.title)} ↗</a>
+                    <div style="color:var(--text-muted);">${esc((w.extract || '').slice(0, 260))}...</div>
                   </div>`
                   )
                   .join('')}
@@ -384,8 +733,8 @@ export function renderNewspaperAnalyzer(root) {
 
     ${
       a
-        ? `<div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,#0f172a,#134e4a);color:#fff;">
-            <div style="font-size:12px;color:#5eead4;font-weight:800;">AI NEWSPAPER BRIEF • ${esc(a.editionTitle)}</div>
+        ? `<div class="card" style="margin-bottom:20px;background:var(--hero-gradient);color:#fff;">
+            <div style="font-size:12px;opacity:0.9;font-weight:800;">AI NEWSPAPER BRIEF • ${esc(a.editionTitle)}</div>
             <p style="margin:6px 0 0;font-size:14.5px;line-height:1.55;">${esc(a.executiveSummary || '')}</p>
           </div>
 
@@ -471,7 +820,6 @@ export function renderNewspaperAnalyzer(root) {
                             else if (pick === k) cls += ' is-wrong-pick';
                           } else if (pick === k) {
                             cls += ' is-correct';
-                            styleHint = '';
                           }
                           return `<button class="${cls}" style="text-align:left;cursor:pointer;width:100%;background:${!s.newsQuizSubmitted && pick === k ? 'var(--primary-light)' : ''};border-color:${!s.newsQuizSubmitted && pick === k ? 'var(--primary)' : ''};" onclick="Tools.pickNewsQuiz(${idx}, '${k}')">
                             <strong>(${k})</strong> ${esc(q.optionsEn[k])}
@@ -489,7 +837,6 @@ export function renderNewspaperAnalyzer(root) {
   `;
 }
 
-let styleHint = '';
 function computeNewsQuizScore() {
   const qs = toolsState.newsAnalysis?.quiz || [];
   let right = 0, wrong = 0;
@@ -523,28 +870,28 @@ export async function renderDiagramStudio(root, apiFn) {
     <div class="page-header">
       <div>
         <h1 class="page-title">Code-to-Diagram Visual Explainer Studio</h1>
-        <p class="page-desc">Turn any complex UPSC or Commerce concept into a textbook-grade SVG infographic generated directly from code — editable & downloadable as SVG or high-res PNG.</p>
+        <p class="page-desc">Deterministic collision-free SVG layout engine — zero overlapping boxes, zero clipped text, editable code & high-res PNG/SVG export.</p>
       </div>
     </div>
 
     <div class="card" style="margin-bottom:18px;">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <input id="diagramTopicInput" class="input" style="flex:1 1 280px;" placeholder="Enter topic (e.g., Writs under Article 32, Carbon Cycle, Balance of Payments, 1857 Revolt timeline)..." value="${esc(s.diagramTopic)}" onkeydown="if(event.key==='Enter') Tools.generateDiagram()" />
+        <input id="diagramTopicInput" class="input" style="flex:1 1 280px;" placeholder="Enter topic (e.g., Powers of President of India, Writs under Art. 32, Carbon Cycle, 1857 Revolt timeline)..." value="${esc(s.diagramTopic)}" onkeydown="if(event.key==='Enter') Tools.generateDiagram()" />
         <select class="select" onchange="Tools.setDiagramStyle(this.value)">
           ${[
             ['auto', 'Auto Best Layout'],
+            ['mindmap', 'Hub & Spoke Mindmap'],
             ['flowchart', 'Flowchart'],
             ['comparison', 'Comparison Matrix'],
             ['cycle', 'Cycle Diagram'],
             ['timeline', 'Chronology Timeline'],
-            ['mindmap', 'Mindmap'],
             ['hierarchy', 'Hierarchy / Pyramid'],
           ]
             .map(([v, l]) => `<option value="${v}" ${s.diagramStyle === v ? 'selected' : ''}>${l}</option>`)
             .join('')}
         </select>
         <button class="btn btn-primary" ${s.diagramLoading ? 'disabled' : ''} onclick="Tools.generateDiagram()">
-          ${s.diagramLoading ? '<span class="spinner"></span> Drawing SVG...' : '🎨 Generate Diagram from Code'}
+          ${s.diagramLoading ? '<span class="spinner"></span> Drawing SVG...' : '🎨 Generate Diagram'}
         </button>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;">
@@ -603,11 +950,53 @@ export async function renderDiagramStudio(root, apiFn) {
 let _toolsApi = null;
 let _toolsRerender = null;
 
+function downloadSvgContent(svg, title) {
+  const blob = new Blob([svg], { type: 'image/svg+xml' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${(title || 'diagram').replace(/[^a-z0-9]+/gi, '_')}.svg`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function downloadPngContent(svg, title, toast) {
+  const img = new Image();
+  const vbMatch = String(svg).match(/viewBox=["'][\d.\-]+\s+[\d.\-]+\s+([\d.]+)\s+([\d.]+)["']/i);
+  const vbW = vbMatch ? Number(vbMatch[1]) : 960;
+  const vbH = vbMatch ? Number(vbMatch[2]) : 540;
+  const scale = 2;
+  const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(vbW * scale);
+    canvas.height = Math.round(vbH * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    const pngUrl = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = pngUrl;
+    a.download = `${(title || 'diagram').replace(/[^a-z0-9]+/gi, '_')}.png`;
+    a.click();
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    if (toast) toast('Could not convert SVG to PNG in this browser; download SVG instead.', 'error');
+  };
+  img.src = url;
+}
+
 function persistAiChat(api) {
-  // Store lightweight chat transcript (strip large base64 screenshots to keep Supabase fast & lean)
-  const lean = toolsState.aiMessages.slice(-20).map((m) => ({
+  const lean = toolsState.aiMessages.slice(-18).map((m, idx, arr) => ({
     role: m.role,
     content: m.content,
+    structured: m.structured || null,
+    // Keep inline SVG for the 6 most recent messages so chat reloads cleanly without bloating state
+    diagram: m.diagram && idx >= arr.length - 6 ? m.diagram : null,
     agentTrace: m.agentTrace || [],
     sources: (m.sources || []).slice(0, 8),
     diagramTopic: m.diagramTopic || '',
@@ -632,6 +1021,7 @@ export function attachToolsGlobals({ api, toast, getTrack, navigate, rerender })
     },
     clearAiChat() {
       toolsState.aiMessages = toolsState.aiMessages.slice(0, 1);
+      toolsState.aiMcqState = {};
       persistAiChat(api);
       rerender();
     },
@@ -639,6 +1029,87 @@ export function attachToolsGlobals({ api, toast, getTrack, navigate, rerender })
       toolsState.aiImageDataUrl = null;
       toolsState.aiImageName = '';
       rerender();
+    },
+    pickAiMcq(msgIdx, qIdx, opt) {
+      const key = `${msgIdx}_${qIdx}`;
+      if (toolsState.aiMcqState[key]?.selected) return;
+      toolsState.aiMcqState[key] = { selected: opt, revealed: true };
+      rerender();
+    },
+    toggleAiMcqReveal(msgIdx, qIdx) {
+      const key = `${msgIdx}_${qIdx}`;
+      const cur = toolsState.aiMcqState[key] || { selected: null, revealed: false };
+      toolsState.aiMcqState[key] = { ...cur, revealed: !cur.revealed };
+      rerender();
+    },
+    resetAiMcq(msgIdx, qIdx) {
+      delete toolsState.aiMcqState[`${msgIdx}_${qIdx}`];
+      rerender();
+    },
+    openDiagramLightbox(msgIdx) {
+      const diag = toolsState.aiMessages[msgIdx]?.diagram;
+      if (!diag?.svg) return;
+      toolsState.lightboxDiagram = diag;
+      rerender();
+    },
+    closeDiagramLightbox() {
+      toolsState.lightboxDiagram = null;
+      rerender();
+    },
+    downloadSvgRaw() {
+      if (toolsState.lightboxDiagram) downloadSvgContent(toolsState.lightboxDiagram.svg, toolsState.lightboxDiagram.title);
+    },
+    downloadPngRaw() {
+      if (toolsState.lightboxDiagram) downloadPngContent(toolsState.lightboxDiagram.svg, toolsState.lightboxDiagram.title, toast);
+    },
+    downloadMessageSvg(msgIdx) {
+      const diag = toolsState.aiMessages[msgIdx]?.diagram;
+      if (diag?.svg) downloadSvgContent(diag.svg, diag.title);
+    },
+    downloadMessagePng(msgIdx) {
+      const diag = toolsState.aiMessages[msgIdx]?.diagram;
+      if (diag?.svg) downloadPngContent(diag.svg, diag.title, toast);
+    },
+    editMessageDiagramInStudio(msgIdx) {
+      const diag = toolsState.aiMessages[msgIdx]?.diagram;
+      if (!diag?.svg) return;
+      toolsState.activeDiagram = diag;
+      toolsState.diagramTopic = diag.title || '';
+      toolsState.aiDrawerOpen = false;
+      navigate('diagrams');
+    },
+    async generateDiagramInMessage(msgIdx) {
+      const msg = toolsState.aiMessages[msgIdx];
+      if (!msg) return;
+      const topic = msg.diagramTopic || msg.structured?.title || msg.content.slice(0, 80);
+      toolsState.aiDiagramGeneratingIdx = msgIdx;
+      rerender();
+      try {
+        const res = await api('/api/diagrams/generate', {
+          method: 'POST',
+          body: JSON.stringify({ topic, style: 'auto', track: getTrack() }),
+        });
+        msg.diagram = res.diagram;
+        if (res.diagram?.id) {
+          toolsState.savedDiagrams = [res.diagram, ...(toolsState.savedDiagrams || []).filter((d) => d.id !== res.diagram.id)];
+        }
+        persistAiChat(api);
+        toast('Diagram added right inside chat!', 'success');
+      } catch (err) {
+        toast(`Diagram error: ${err.message}`, 'error');
+      } finally {
+        toolsState.aiDiagramGeneratingIdx = null;
+        rerender();
+      }
+    },
+    copyAiMessage(msgIdx) {
+      const m = toolsState.aiMessages[msgIdx];
+      if (!m) return;
+      const text = m.content || m.structured?.coreTakeaway || '';
+      navigator.clipboard?.writeText(text).then(
+        () => toast('Notes copied to clipboard!', 'success'),
+        () => toast('Could not copy automatically.', 'error')
+      );
     },
     async handleAiImageUpload(file) {
       if (!file) return;
@@ -688,12 +1159,14 @@ export function attachToolsGlobals({ api, toast, getTrack, navigate, rerender })
         toolsState.aiMessages.push({
           role: 'assistant',
           content: res.answer,
+          structured: res.structured || null,
+          diagram: res.diagram || null,
           agentTrace: res.agentTrace || [],
           sources: res.sources || [],
-          diagramTopic: res.shouldOfferDiagram ? res.diagramTopic : '',
+          diagramTopic: res.diagramTopic || text,
         });
-        if (res.shouldOfferDiagram && toolsState.aiOpts.generateDiagram) {
-          toolsState.diagramTopic = res.diagramTopic || text;
+        if (res.diagram?.id) {
+          toolsState.savedDiagrams = [res.diagram, ...(toolsState.savedDiagrams || []).filter((d) => d.id !== res.diagram.id)];
         }
         persistAiChat(api);
       } catch (err) {
@@ -943,42 +1416,10 @@ export function attachToolsGlobals({ api, toast, getTrack, navigate, rerender })
       }
     },
     downloadSvg() {
-      const d = toolsState.activeDiagram;
-      if (!d) return;
-      const blob = new Blob([d.svg], { type: 'image/svg+xml' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${(d.title || 'diagram').replace(/[^a-z0-9]+/gi, '_')}.svg`;
-      a.click();
-      URL.revokeObjectURL(url);
+      if (toolsState.activeDiagram) downloadSvgContent(toolsState.activeDiagram.svg, toolsState.activeDiagram.title);
     },
     downloadPng() {
-      const d = toolsState.activeDiagram;
-      if (!d) return;
-      const img = new Image();
-      const svgBlob = new Blob([d.svg], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(svgBlob);
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 1920;
-        canvas.height = 1080;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        URL.revokeObjectURL(url);
-        const pngUrl = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = pngUrl;
-        a.download = `${(d.title || 'diagram').replace(/[^a-z0-9]+/gi, '_')}.png`;
-        a.click();
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(url);
-        toast('Could not convert SVG to PNG in this browser; download SVG instead.', 'error');
-      };
-      img.src = url;
+      if (toolsState.activeDiagram) downloadPngContent(toolsState.activeDiagram.svg, toolsState.activeDiagram.title, toast);
     },
   };
 

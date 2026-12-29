@@ -473,6 +473,26 @@ async function handleApi(req, res, url) {
       includeNews: body.includeNews !== false,
       generateDiagram: Boolean(body.generateDiagram),
     });
+    if (result.diagram?.svg) {
+      const diagRecord = {
+        id: `diag_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        title: result.diagram.title || result.diagramTopic || body.question || 'AI Diagram',
+        style: result.diagram.style || 'auto',
+        track: body.track || 'upsc',
+        svg: result.diagram.svg,
+        createdAt: result.diagram.createdAt || new Date().toISOString(),
+      };
+      runInTransaction((txDb) => {
+        txDb
+          .prepare(
+            `INSERT INTO saved_diagrams (id, title, style, track, svg, created_at)
+             VALUES (?, ?, ?, ?, ?, ?)`
+          )
+          .run(diagRecord.id, diagRecord.title, diagRecord.style, diagRecord.track, diagRecord.svg, diagRecord.createdAt);
+      });
+      await syncSavedDiagramToSupabase(diagRecord);
+      result.diagram = diagRecord;
+    }
     return sendJson(res, 200, result);
   }
 

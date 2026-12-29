@@ -1,7 +1,7 @@
 import { callGPT, isAIConfigured } from './aiClient.mjs';
 
 /**
- * Strips potentially unsafe script/event-handler tags from AI-generated SVG code
+ * Strips potentially unsafe script/event-handler tags from SVG code
  * while preserving clean shapes, paths, markers, gradients, text, and layouts.
  */
 export function sanitizeSvg(svgRaw) {
@@ -11,10 +11,9 @@ export function sanitizeSvg(svgRaw) {
   const start = s.indexOf('<svg');
   const end = s.lastIndexOf('</svg>');
   if (start === -1 || end === -1) {
-    throw new Error('AI did not return a valid <svg>...</svg> diagram.');
+    throw new Error('Could not extract a valid <svg>...</svg> diagram.');
   }
   s = s.slice(start, end + 6);
-  // Security cleanup
   s = s
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
@@ -27,203 +26,702 @@ export function sanitizeSvg(svgRaw) {
   return s;
 }
 
+function escXml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function extractJSON(raw) {
+  let cleaned = String(raw || '').trim();
+  const fence = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fence) cleaned = fence[1].trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const a = cleaned.indexOf('{');
+    const b = cleaned.lastIndexOf('}');
+    if (a !== -1 && b > a) return JSON.parse(cleaned.slice(a, b + 1));
+    throw new Error('Could not parse diagram spec JSON');
+  }
+}
+
+/**
+ * Conservative character-width estimator (in px) for system-ui sans-serif
+ * so wrapped text & pill widths NEVER clip outside boxes.
+ */
+function estimateTextWidth(text, fontSize = 12, bold = false) {
+  let w = 0;
+  for (const ch of String(text || '')) {
+    if ('ilIj!.,:;\'| '.includes(ch)) w += 0.34;
+    else if ('mwMWQG@#%'.includes(ch)) w += 0.88;
+    else if (/[A-Z]/.test(ch)) w += 0.72;
+    else if (/[0-9]/.test(ch)) w += 0.60;
+    else if (/[^\x00-\x7F]/.test(ch)) w += 0.82; // Devanagari / Unicode symbols / em-dash
+    else w += 0.56;
+  }
+  return w * fontSize * (bold ? 1.07 : 1.0);
+}
+
+/**
+ * Word-wraps text cleanly to fit strictly within `maxWidthPx`.
+ */
+function wrapText(text, maxWidthPx, fontSize = 12, bold = false) {
+  const raw = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!raw) return [];
+  const words = raw.split(' ');
+  const lines = [];
+  let line = '';
+
+  const pushBrokenWord = (word) => {
+    let chunk = '';
+    for (const ch of word) {
+      if (estimateTextWidth(chunk + ch, fontSize, bold) > maxWidthPx && chunk.length > 0) {
+        lines.push(chunk);
+        chunk = ch;
+      } else {
+        chunk += ch;
+      }
+    }
+    if (chunk) line = chunk;
+  };
+
+  for (const w of words) {
+    const candidate = line ? `${line} ${w}` : w;
+    if (estimateTextWidth(candidate, fontSize, bold) <= maxWidthPx) {
+      line = candidate;
+    } else {
+      if (line) lines.push(line);
+      if (estimateTextWidth(w, fontSize, bold) > maxWidthPx) {
+        line = '';
+        pushBrokenWord(w);
+      } else {
+        line = w;
+      }
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/**
+ * Wraps a list of bullets with hanging indent continuation lines.
+ */
+function layoutBullets(items, maxWidthPx, fontSize = 11.5) {
+  const out = [];
+  for (const item of items || []) {
+    const cleaned = String(item || '').replace(/^[•\-*]\s*/, '').trim();
+    if (!cleaned) continue;
+    const firstPrefix = '• ';
+    const indentPx = estimateTextWidth(firstPrefix, fontSize);
+    const wrapped = wrapText(cleaned, Math.max(80, maxWidthPx - indentPx), fontSize, false);
+    wrapped.forEach((ln, idx) => {
+      out.push({ text: idx === 0 ? `${firstPrefix}${ln}` : ln, indent: idx === 0 ? 0 : indentPx });
+    });
+  }
+  return out;
+}
+
+function getPalette(track = 'upsc') {
+  const isUpsc = track === 'upsc';
+  const primary = isUpsc ? '#0f766e' : '#3730a3';
+  const primaryDark = isUpsc ? '#115e59' : '#312e81';
+  const primarySoft = isUpsc ? '#f0fdfa' : '#eef2ff';
+  const primaryBorder = isUpsc ? '#99f6e4' : '#c7d2fe';
+  const bgEnd = isUpsc ? '#ecfdf5' : '#eef2ff';
+  const cards = isUpsc
+    ? [
+        { header: '#0f766e', body: '#ffffff', stroke: '#0f766e', soft: '#f0fdfa', title: '#0f766e', chip: '#ccfbf1', chipText: '#115e59' },
+        { header: '#0284c7', body: '#ffffff', stroke: '#0284c7', soft: '#f0f9ff', title: '#0369a1', chip: '#e0f2fe', chipText: '#075985' },
+        { header: '#059669', body: '#ffffff', stroke: '#059669', soft: '#ecfdf5', title: '#047857', chip: '#d1fae5', chipText: '#065f46' },
+        { header: '#d97706', body: '#ffffff', stroke: '#d97706', soft: '#fffbeb', title: '#b45309', chip: '#fef3c7', chipText: '#92400e' },
+        { header: '#7c3aed', body: '#ffffff', stroke: '#7c3aed', soft: '#f5f3ff', title: '#6d28d9', chip: '#ede9fe', chipText: '#5b21b6' },
+        { header: '#e11d48', body: '#ffffff', stroke: '#e11d48', soft: '#fff1f2', title: '#be123c', chip: '#ffe4e6', chipText: '#9f1239' },
+      ]
+    : [
+        { header: '#3730a3', body: '#ffffff', stroke: '#3730a3', soft: '#eef2ff', title: '#312e81', chip: '#e0e7ff', chipText: '#312e81' },
+        { header: '#0284c7', body: '#ffffff', stroke: '#0284c7', soft: '#f0f9ff', title: '#0369a1', chip: '#e0f2fe', chipText: '#075985' },
+        { header: '#059669', body: '#ffffff', stroke: '#059669', soft: '#ecfdf5', title: '#047857', chip: '#d1fae5', chipText: '#065f46' },
+        { header: '#d97706', body: '#ffffff', stroke: '#d97706', soft: '#fffbeb', title: '#b45309', chip: '#fef3c7', chipText: '#92400e' },
+        { header: '#7c3aed', body: '#ffffff', stroke: '#7c3aed', soft: '#f5f3ff', title: '#6d28d9', chip: '#ede9fe', chipText: '#5b21b6' },
+        { header: '#e11d48', body: '#ffffff', stroke: '#e11d48', soft: '#fff1f2', title: '#be123c', chip: '#ffe4e6', chipText: '#9f1239' },
+      ];
+  return { primary, primaryDark, primarySoft, primaryBorder, bgEnd, cards };
+}
+
+function renderCard({ uid = 'g', x, y, w, h, titleLines, titleFontSize = 13.5, bulletLines = [], lineH = 16.5, padX = 14, headerFill, stroke, bodyFill = '#ffffff', titleColor = '#ffffff', textColor = '#1e293b', badge = '' }) {
+  const headerH = Math.max(34, titleLines.length * (titleFontSize + 3.5) + 14);
+  const clipId = `${uid}_c_${Math.round(x)}_${Math.round(y)}_${Math.round(w)}`;
+  const badgeXml = badge
+    ? `<text x="${x + w - padX}" y="${y + 18}" text-anchor="end" font-size="10" font-weight="700" fill="${titleColor}" opacity="0.9">${escXml(badge)}</text>`
+    : '';
+  const titleXml = titleLines
+    .map(
+      (ln, i) =>
+        `<text x="${x + padX}" y="${y + 21 + i * (titleFontSize + 3.5)}" font-size="${titleFontSize}" font-weight="800" fill="${titleColor}">${escXml(ln)}</text>`
+    )
+    .join('');
+
+  const bodyStartY = y + headerH + 18;
+  const bulletsXml = bulletLines
+    .map(
+      (b, i) =>
+        `<text x="${x + padX + (b.indent || 0)}" y="${bodyStartY + i * lineH}" font-size="11.5" fill="${textColor}">${escXml(b.text)}</text>`
+    )
+    .join('');
+
+  return `
+  <g>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${bodyFill}" stroke="${stroke}" stroke-width="1.8" filter="url(#${uid}_sh)"/>
+    <defs><clipPath id="${clipId}"><rect x="${x}" y="${y}" width="${w}" height="${headerH}" rx="12"/></clipPath></defs>
+    <rect x="${x}" y="${y}" width="${w}" height="${headerH + 10}" fill="${headerFill}" clip-path="url(#${clipId})"/>
+    <rect x="${x}" y="${y + headerH - 8}" width="${w}" height="8" fill="${headerFill}"/>
+    ${titleXml}${badgeXml}
+    ${bulletsXml}
+  </g>`;
+}
+
+function measureCardHeight(title, items, w, { titleFontSize = 13.5, lineH = 16.5, padX = 14, padBottom = 14, badge = '' } = {}) {
+  const titleAvail = Math.max(80, w - padX * 2 - (badge ? estimateTextWidth(badge, 10, true) + 12 : 0));
+  const titleLines = wrapText(title, titleAvail, titleFontSize, true);
+  const headerH = Math.max(34, titleLines.length * (titleFontSize + 3.5) + 14);
+  const bulletLines = layoutBullets(items, Math.max(80, w - padX * 2), 11.5);
+  const bodyH = bulletLines.length ? bulletLines.length * lineH + 14 : 10;
+  return { titleLines, headerH, bulletLines, height: Math.max(headerH + 34, headerH + bodyH + padBottom) };
+}
+
+function renderSvgShell({ uid = 'g', W = 960, title, subtitle, note, trap, contentSvg, bottomY, palette, markerColor = '#475569' }) {
+  let y = bottomY;
+  let footerSvg = '';
+
+  if (note) {
+    const noteLines = wrapText(note, W - 120, 11.8, false);
+    const maxLineW = Math.max(...noteLines.map((l) => estimateTextWidth(l, 11.8, false)), 220);
+    const pillW = Math.min(W - 64, maxLineW + 40);
+    const pillH = noteLines.length * 17 + 14;
+    const pillX = (W - pillW) / 2;
+    footerSvg += `<rect x="${pillX.toFixed(1)}" y="${y}" width="${pillW.toFixed(1)}" height="${pillH}" rx="${Math.min(14, pillH / 2)}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>`;
+    noteLines.forEach((ln, i) => {
+      footerSvg += `<text x="${W / 2}" y="${y + 18 + i * 17}" text-anchor="middle" font-size="11.8" font-weight="600" fill="#334155">${escXml(ln)}</text>`;
+    });
+    y += pillH + 12;
+  }
+
+  if (trap) {
+    const trapFull = /^trap|exam trap|upsc trap|note/i.test(trap) ? trap : `Exam Trap: ${trap}`;
+    const trapLines = wrapText(trapFull, W - 110, 12, true);
+    const trapH = trapLines.length * 17 + 18;
+    footerSvg += `<rect x="32" y="${y}" width="${W - 64}" height="${trapH}" rx="10" fill="#0f172a"/>`;
+    footerSvg += `<rect x="32" y="${y}" width="6" height="${trapH}" rx="3" fill="#f59e0b"/>`;
+    trapLines.forEach((ln, i) => {
+      footerSvg += `<text x="${W / 2}" y="${y + 21 + i * 17}" text-anchor="middle" font-size="12" font-weight="700" fill="#fef3c7">${escXml(ln)}</text>`;
+    });
+    y += trapH + 18;
+  } else {
+    y += 12;
+  }
+
+  const H = Math.max(360, Math.ceil(y + 10));
+  const titleLines = wrapText(title, W - 80, 21, true);
+  const subLines = subtitle ? wrapText(subtitle, W - 100, 12.5, false) : [];
+  const headerBottom = 38 + (titleLines.length - 1) * 26 + (subLines.length ? 22 + (subLines.length - 1) * 16 : 6);
+
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <linearGradient id="${uid}_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="${palette.bgEnd}"/>
+    </linearGradient>
+    <filter id="${uid}_sh" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="${uid}_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9.5,5 L0,9 z" fill="${markerColor}"/>
+    </marker>
+    <marker id="${uid}_arrP" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9.5,5 L0,9 z" fill="${palette.primary}"/>
+    </marker>
+  </defs>
+  <rect width="${W}" height="${H}" rx="18" fill="url(#${uid}_bg)" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="0" y="0" width="${W}" height="6" rx="3" fill="${palette.primary}"/>
+  ${titleLines.map((ln, i) => `<text x="${W / 2}" y="${40 + i * 26}" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">${escXml(ln)}</text>`).join('')}
+  ${subLines.map((ln, i) => `<text x="${W / 2}" y="${headerBottom - (subLines.length - 1 - i) * 16 - 2}" text-anchor="middle" font-size="12.5" fill="#475569">${escXml(ln)}</text>`).join('')}
+  ${contentSvg}
+  ${footerSvg}
+</svg>`;
+}
+
+function getHeaderBottom(title, subtitle, W = 960) {
+  const titleLines = wrapText(title, W - 80, 21, true);
+  const subLines = subtitle ? wrapText(subtitle, W - 100, 12.5, false) : [];
+  return 38 + (titleLines.length - 1) * 26 + (subLines.length ? 22 + (subLines.length - 1) * 16 : 6) + 22;
+}
+
+/* ==================== DETERMINISTIC LAYOUT 1: HUB & SPOKE (MINDMAP) ==================== */
+function layoutHubSpoke(spec, palette, uid) {
+  const W = 960;
+  const PAD = 32;
+  const GAP_X = 24;
+  const CORRIDOR = 54; // Guaranteed arrow gap between rows — ZERO overlap possible!
+  const nodes = (spec.nodes || []).slice(0, 6);
+  const topNodes = nodes.slice(0, Math.min(3, Math.ceil(nodes.length / 2)));
+  const botNodes = nodes.slice(topNodes.length);
+
+  let y = getHeaderBottom(spec.title, spec.subtitle, W);
+  let svg = '';
+
+  const renderRow = (rowNodes, startY, colorOffset) => {
+    if (!rowNodes.length) return { boxes: [], bottom: startY };
+    const cols = rowNodes.length;
+    const cardW = (W - PAD * 2 - GAP_X * (cols - 1)) / cols;
+    const measured = rowNodes.map((n) => measureCardHeight(n.title || n.label, n.points || n.items || [], cardW, { badge: n.badge || '' }));
+    const rowH = Math.max(...measured.map((m) => m.height), 118);
+    const boxes = [];
+    rowNodes.forEach((n, i) => {
+      const c = palette.cards[(i + colorOffset) % palette.cards.length];
+      const x = PAD + i * (cardW + GAP_X);
+      svg += renderCard({
+        uid,
+        x, y: startY, w: cardW, h: rowH,
+        titleLines: measured[i].titleLines,
+        bulletLines: measured[i].bulletLines,
+        headerFill: c.header,
+        stroke: c.stroke,
+        badge: n.badge || '',
+      });
+      boxes.push({ x, y: startY, w: cardW, h: rowH, cx: x + cardW / 2, top: startY, bottom: startY + rowH });
+    });
+    return { boxes, bottom: startY + rowH };
+  };
+
+  // Top Row
+  const topRow = renderRow(topNodes, y, 0);
+  y = topRow.bottom + CORRIDOR;
+
+  // Center Hub (mathematically centered between rows with guaranteed clearance!)
+  const hubTitle = spec.center?.title || spec.title;
+  const hubSub = spec.center?.subtitle || '';
+  const hubW = Math.min(340, Math.max(250, estimateTextWidth(hubTitle, 16, true) + 64));
+  const hubTLines = wrapText(hubTitle, hubW - 36, 16, true);
+  const hubSLines = hubSub ? wrapText(hubSub, hubW - 36, 12, false) : [];
+  const hubH = Math.max(76, 26 + hubTLines.length * 20 + hubSLines.length * 16 + 16);
+  const hubX = (W - hubW) / 2;
+  const hubY = y;
+  const hubCx = hubX + hubW / 2;
+  const hubBottom = hubY + hubH;
+
+  // Bottom Row
+  const botRowY = hubBottom + (botNodes.length ? CORRIDOR : 0);
+  const botRow = renderRow(botNodes, botRowY, topNodes.length);
+
+  // Clean Edge-to-Edge Connector Arrows (drawn cleanly from Hub borders to Card borders — zero overlap!)
+  let arrows = '';
+  topRow.boxes.forEach((b, i) => {
+    const startX = topRow.boxes.length === 1 ? hubCx : hubX + ((i + 0.5) / topRow.boxes.length) * hubW;
+    arrows += `<line x1="${startX.toFixed(1)}" y1="${hubY}" x2="${b.cx.toFixed(1)}" y2="${(b.bottom + 3).toFixed(1)}" stroke="#475569" stroke-width="2.2" marker-end="url(#${uid}_arr)"/>`;
+  });
+  botRow.boxes.forEach((b, i) => {
+    const startX = botRow.boxes.length === 1 ? hubCx : hubX + ((i + 0.5) / botRow.boxes.length) * hubW;
+    arrows += `<line x1="${startX.toFixed(1)}" y1="${hubBottom}" x2="${b.cx.toFixed(1)}" y2="${(b.top - 3).toFixed(1)}" stroke="#475569" stroke-width="2.2" marker-end="url(#${uid}_arr)"/>`;
+  });
+
+  // Hub drawn AFTER arrows so line roots stay cleanly tucked at its perimeter
+  const hubSvg = `
+  <g filter="url(#${uid}_sh)">
+    <rect x="${hubX.toFixed(1)}" y="${hubY}" width="${hubW.toFixed(1)}" height="${hubH}" rx="16" fill="${palette.primary}" stroke="#ffffff" stroke-width="2.5"/>
+    ${hubTLines.map((ln, i) => `<text x="${hubCx}" y="${hubY + 28 + i * 20}" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">${escXml(ln)}</text>`).join('')}
+    ${hubSLines.map((ln, i) => `<text x="${hubCx}" y="${hubY + 30 + hubTLines.length * 20 + i * 16}" text-anchor="middle" font-size="12" fill="#e2e8f0">${escXml(ln)}</text>`).join('')}
+  </g>`;
+
+  const endY = (botNodes.length ? botRow.bottom : hubBottom) + 22;
+  return renderSvgShell({
+    uid, W, title: spec.title, subtitle: spec.subtitle, note: spec.note, trap: spec.trap,
+    contentSvg: arrows + svg + hubSvg, bottomY: endY, palette,
+  });
+}
+
+/* ==================== DETERMINISTIC LAYOUT 2: FLOWCHART (SERPENTINE ROWS) ==================== */
+function layoutFlowchart(spec, palette, uid) {
+  const W = 960;
+  const PAD = 32;
+  const GAP_X = 36;
+  const GAP_Y = 44;
+  const nodes = (spec.nodes || []).slice(0, 8);
+  const perRow = nodes.length <= 3 ? nodes.length : nodes.length <= 6 ? 3 : 4;
+  let y = getHeaderBottom(spec.title, spec.subtitle, W);
+  let svg = '';
+  let arrows = '';
+
+  const rows = [];
+  for (let i = 0; i < nodes.length; i += perRow) rows.push(nodes.slice(i, i + perRow));
+
+  rows.forEach((rowNodes, rIdx) => {
+    const cols = rowNodes.length;
+    const cardW = (W - PAD * 2 - GAP_X * (cols - 1)) / cols;
+    const measured = rowNodes.map((n, ci) =>
+      measureCardHeight(`${rIdx * perRow + ci + 1}. ${n.title || n.label}`, n.points || n.items || [], cardW, { badge: n.badge || '' })
+    );
+    const rowH = Math.max(...measured.map((m) => m.height), 108);
+    const boxes = [];
+    const reversed = rIdx % 2 === 1;
+
+    rowNodes.forEach((n, ci) => {
+      const colPos = reversed ? cols - 1 - ci : ci;
+      const x = PAD + colPos * (cardW + GAP_X);
+      const c = palette.cards[(rIdx * perRow + ci) % palette.cards.length];
+      svg += renderCard({
+        uid,
+        x, y, w: cardW, h: rowH,
+        titleLines: measured[ci].titleLines,
+        bulletLines: measured[ci].bulletLines,
+        headerFill: c.header,
+        stroke: c.stroke,
+        badge: n.badge || '',
+      });
+      boxes.push({ x, y, w: cardW, h: rowH, cx: x + cardW / 2, cy: y + rowH / 2 });
+    });
+
+    // Horizontal arrows inside row
+    for (let i = 0; i < boxes.length - 1; i++) {
+      const a = boxes[i];
+      const b = boxes[i + 1];
+      if (!reversed) {
+        arrows += `<line x1="${a.x + a.w}" y1="${a.cy}" x2="${b.x - 4}" y2="${b.cy}" stroke="${palette.primary}" stroke-width="2.6" marker-end="url(#${uid}_arrP)"/>`;
+      } else {
+        arrows += `<line x1="${a.x}" y1="${a.cy}" x2="${b.x + b.w + 4}" y2="${b.cy}" stroke="${palette.primary}" stroke-width="2.6" marker-end="url(#${uid}_arrP)"/>`;
+      }
+    }
+
+    // Connector down to next row
+    if (rIdx < rows.length - 1) {
+      const last = boxes[boxes.length - 1];
+      arrows += `<line x1="${last.cx}" y1="${last.y + last.h}" x2="${last.cx}" y2="${y + rowH + GAP_Y - 4}" stroke="${palette.primary}" stroke-width="2.6" marker-end="url(#${uid}_arrP)"/>`;
+    }
+    y += rowH + (rIdx < rows.length - 1 ? GAP_Y : 22);
+  });
+
+  return renderSvgShell({
+    uid, W, title: spec.title, subtitle: spec.subtitle, note: spec.note, trap: spec.trap,
+    contentSvg: arrows + svg, bottomY: y, palette,
+  });
+}
+
+/* ==================== DETERMINISTIC LAYOUT 3: COMPARISON MATRIX ==================== */
+function layoutComparison(spec, palette, uid) {
+  const W = 960;
+  const PAD = 32;
+  const GAP_X = 16;
+  const cols = (spec.columns || []).slice(0, 3);
+  const rows = (spec.rows || []).slice(0, 7);
+  if (!cols.length || !rows.length) {
+    return layoutHubSpoke({ ...spec, nodes: spec.nodes || cols.map((c) => ({ title: c.title, points: c.points || [] })) }, palette, uid);
+  }
+
+  let y = getHeaderBottom(spec.title, spec.subtitle, W);
+  const hasAspect = rows.some((r) => r.aspect);
+  const aspectW = hasAspect ? 165 : 0;
+  const availW = W - PAD * 2 - aspectW - GAP_X * (cols.length - (hasAspect ? 0 : 1));
+  const colW = availW / cols.length;
+  let svg = '';
+
+  // Column Header Pills
+  if (hasAspect) {
+    svg += `<rect x="${PAD}" y="${y}" width="${aspectW}" height="40" rx="10" fill="#1e293b"/>`;
+    svg += `<text x="${PAD + aspectW / 2}" y="${y + 25}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Dimension</text>`;
+  }
+  cols.forEach((col, ci) => {
+    const x = PAD + (hasAspect ? aspectW + GAP_X : 0) + ci * (colW + GAP_X);
+    const c = palette.cards[ci % palette.cards.length];
+    const tLines = wrapText(col.title || col.label || col, colW - 24, 13.5, true);
+    svg += `<rect x="${x}" y="${y}" width="${colW}" height="40" rx="10" fill="${c.header}"/>`;
+    svg += `<text x="${x + colW / 2}" y="${y + (tLines.length > 1 ? 17 : 25)}" text-anchor="middle" font-size="${tLines.length > 1 ? 11.5 : 13.5}" font-weight="800" fill="#fff">${escXml(tLines[0])}</text>`;
+    if (tLines[1]) {
+      svg += `<text x="${x + colW / 2}" y="${y + 32}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">${escXml(tLines[1])}</text>`;
+    }
+  });
+  y += 50;
+
+  // Synchronized rows — every cell in a row gets identical measured max height!
+  rows.forEach((r, ri) => {
+    const aspectLines = hasAspect ? wrapText(r.aspect || '', aspectW - 20, 12, true) : [];
+    const cellLines = cols.map((_, ci) => wrapText((r.values || [])[ci] || '', colW - 24, 11.8, false));
+    const maxLines = Math.max(aspectLines.length, ...cellLines.map((cl) => cl.length), 1);
+    const rowH = Math.max(46, maxLines * 17 + 20);
+    const bgAlt = ri % 2 === 0 ? '#ffffff' : '#f8fafc';
+
+    if (hasAspect) {
+      svg += `<rect x="${PAD}" y="${y}" width="${aspectW}" height="${rowH}" rx="8" fill="#e2e8f0" opacity="0.55"/>`;
+      aspectLines.forEach((ln, i) => {
+        svg += `<text x="${PAD + 12}" y="${y + 22 + i * 17}" font-size="12" font-weight="700" fill="#0f172a">${escXml(ln)}</text>`;
+      });
+    }
+    cols.forEach((_, ci) => {
+      const x = PAD + (hasAspect ? aspectW + GAP_X : 0) + ci * (colW + GAP_X);
+      const c = palette.cards[ci % palette.cards.length];
+      svg += `<rect x="${x}" y="${y}" width="${colW}" height="${rowH}" rx="8" fill="${bgAlt}" stroke="${c.stroke}" stroke-opacity="0.35" stroke-width="1.2"/>`;
+      cellLines[ci].forEach((ln, i) => {
+        svg += `<text x="${x + 12}" y="${y + 22 + i * 17}" font-size="11.8" fill="#1e293b">${escXml(ln)}</text>`;
+      });
+    });
+    y += rowH + 10;
+  });
+
+  return renderSvgShell({
+    uid, W, title: spec.title, subtitle: spec.subtitle, note: spec.note, trap: spec.trap,
+    contentSvg: svg, bottomY: y + 12, palette,
+  });
+}
+
+/* ==================== DETERMINISTIC LAYOUT 4: TIMELINE ==================== */
+function layoutTimeline(spec, palette, uid) {
+  const W = 960;
+  const spineX = W / 2;
+  const cardW = 408;
+  const leftX = 36;
+  const rightX = W - 36 - cardW;
+  const events = (spec.nodes || []).slice(0, 8);
+  let y = getHeaderBottom(spec.title, spec.subtitle, W) + 8;
+  const startSpineY = y;
+  let svg = '';
+  let connectors = '';
+
+  events.forEach((ev, i) => {
+    const isLeft = i % 2 === 0;
+    const x = isLeft ? leftX : rightX;
+    const c = palette.cards[i % palette.cards.length];
+    const m = measureCardHeight(ev.title || ev.label, ev.points || ev.items || [], cardW, { badge: ev.badge || '' });
+    const h = Math.max(82, m.height);
+    const cy = y + h / 2;
+
+    svg += renderCard({
+      uid,
+      x, y, w: cardW, h,
+      titleLines: m.titleLines,
+      bulletLines: m.bulletLines,
+      headerFill: c.header,
+      stroke: c.stroke,
+      badge: ev.badge || '',
+    });
+    connectors += `<line x1="${isLeft ? x + cardW : x}" y1="${cy}" x2="${spineX}" y2="${cy}" stroke="${c.header}" stroke-width="2.2" stroke-dasharray="4,3"/>`;
+    connectors += `<circle cx="${spineX}" cy="${cy}" r="8" fill="${c.header}" stroke="#ffffff" stroke-width="2.5"/>`;
+    y += h + 18;
+  });
+
+  const spine = `<line x1="${spineX}" y1="${startSpineY}" x2="${spineX}" y2="${Math.max(startSpineY + 40, y - 16)}" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>`;
+  return renderSvgShell({
+    uid, W, title: spec.title, subtitle: spec.subtitle, note: spec.note, trap: spec.trap,
+    contentSvg: spine + connectors + svg, bottomY: y + 8, palette,
+  });
+}
+
+/* ==================== DETERMINISTIC LAYOUT 5: HIERARCHY / PYRAMID ==================== */
+function layoutHierarchy(spec, palette, uid) {
+  const W = 960;
+  const levels = (spec.nodes || []).slice(0, 6);
+  let y = getHeaderBottom(spec.title, spec.subtitle, W) + 6;
+  let svg = '';
+  const minW = 360;
+  const maxW = W - 96;
+
+  levels.forEach((lv, i) => {
+    const ratio = levels.length === 1 ? 1 : i / (levels.length - 1);
+    const w = minW + ratio * (maxW - minW);
+    const x = (W - w) / 2;
+    const c = palette.cards[i % palette.cards.length];
+    const m = measureCardHeight(lv.title || lv.label, lv.points || lv.items || [], w, { badge: lv.badge || '' });
+    const h = Math.max(78, m.height);
+
+    svg += renderCard({
+      uid,
+      x, y, w, h,
+      titleLines: m.titleLines,
+      bulletLines: m.bulletLines,
+      headerFill: c.header,
+      stroke: c.stroke,
+      badge: lv.badge || '',
+    });
+    if (i < levels.length - 1) {
+      svg += `<line x1="${W / 2}" y1="${y + h}" x2="${W / 2}" y2="${y + h + 28}" stroke="#475569" stroke-width="2.2" marker-end="url(#${uid}_arr)"/>`;
+    }
+    y += h + (i < levels.length - 1 ? 32 : 20);
+  });
+
+  return renderSvgShell({
+    uid, W, title: spec.title, subtitle: spec.subtitle, note: spec.note, trap: spec.trap,
+    contentSvg: svg, bottomY: y, palette,
+  });
+}
+
+/* ==================== DETERMINISTIC LAYOUT 6: CYCLE (CLEAN 2-ROW RING) ==================== */
+function layoutCycle(spec, palette, uid) {
+  const W = 960;
+  const PAD = 32;
+  const GAP_X = 32;
+  const CORRIDOR = 62;
+  const nodes = (spec.nodes || []).slice(0, 6);
+  const topCount = Math.ceil(nodes.length / 2);
+  const topNodes = nodes.slice(0, topCount);
+  const botNodes = nodes.slice(topCount).reverse(); // clockwise bottom return
+
+  let y = getHeaderBottom(spec.title, spec.subtitle, W) + 6;
+  const cols = Math.max(topNodes.length, botNodes.length, 2);
+  const cardW = (W - PAD * 2 - GAP_X * (cols - 1)) / cols;
+  let svg = '';
+  let arrows = '';
+
+  const renderCycleRow = (arr, startY, indexMap) => {
+    const measured = arr.map((n, i) => measureCardHeight(`${indexMap[i] + 1}. ${n.title || n.label}`, n.points || n.items || [], cardW));
+    const h = Math.max(...measured.map((m) => m.height), 108);
+    const totalW = arr.length * cardW + (arr.length - 1) * GAP_X;
+    const offsetX = (W - totalW) / 2;
+    const boxes = [];
+    arr.forEach((n, i) => {
+      const x = offsetX + i * (cardW + GAP_X);
+      const c = palette.cards[indexMap[i] % palette.cards.length];
+      svg += renderCard({
+        uid,
+        x, y: startY, w: cardW, h,
+        titleLines: measured[i].titleLines,
+        bulletLines: measured[i].bulletLines,
+        headerFill: c.header,
+        stroke: c.stroke,
+      });
+      boxes.push({ x, y: startY, w: cardW, h, cx: x + cardW / 2, cy: startY + h / 2 });
+    });
+    return { boxes, bottom: startY + h };
+  };
+
+  const topIdx = topNodes.map((_, i) => i);
+  const botIdx = botNodes.map((_, i) => nodes.length - 1 - i);
+  const topRow = renderCycleRow(topNodes, y, topIdx);
+  const botStartY = topRow.bottom + CORRIDOR;
+  const botRow = botNodes.length ? renderCycleRow(botNodes, botStartY, botIdx) : { boxes: [], bottom: topRow.bottom };
+
+  // Clockwise loop arrows
+  for (let i = 0; i < topRow.boxes.length - 1; i++) {
+    arrows += `<line x1="${topRow.boxes[i].x + topRow.boxes[i].w}" y1="${topRow.boxes[i].cy}" x2="${topRow.boxes[i + 1].x - 4}" y2="${topRow.boxes[i + 1].cy}" stroke="${palette.primary}" stroke-width="2.6" marker-end="url(#${uid}_arrP)"/>`;
+  }
+  if (botRow.boxes.length) {
+    const tLast = topRow.boxes[topRow.boxes.length - 1];
+    const bRight = botRow.boxes[botRow.boxes.length - 1];
+    arrows += `<path d="M ${tLast.cx} ${tLast.y + tLast.h} L ${bRight.cx} ${bRight.y - 4}" stroke="${palette.primary}" stroke-width="2.6" fill="none" marker-end="url(#${uid}_arrP)"/>`;
+    for (let i = botRow.boxes.length - 1; i > 0; i--) {
+      arrows += `<line x1="${botRow.boxes[i].x}" y1="${botRow.boxes[i].cy}" x2="${botRow.boxes[i - 1].x + botRow.boxes[i - 1].w + 4}" y2="${botRow.boxes[i - 1].cy}" stroke="${palette.primary}" stroke-width="2.6" marker-end="url(#${uid}_arrP)"/>`;
+    }
+    const bLeft = botRow.boxes[0];
+    const tFirst = topRow.boxes[0];
+    arrows += `<path d="M ${bLeft.cx} ${bLeft.y} L ${tFirst.cx} ${tFirst.y + tFirst.h + 4}" stroke="${palette.primary}" stroke-width="2.6" fill="none" marker-end="url(#${uid}_arrP)"/>`;
+  }
+
+  // Center pill label inside the corridor
+  const midY = topRow.bottom + CORRIDOR / 2;
+  const centerLbl = spec.center?.title || 'Continuous Closed Cycle';
+  const cw = Math.min(320, estimateTextWidth(centerLbl, 12, true) + 32);
+  const pill = `<rect x="${(W - cw) / 2}" y="${midY - 14}" width="${cw}" height="28" rx="14" fill="${palette.primarySoft}" stroke="${palette.primaryBorder}" stroke-width="1.5"/>
+    <text x="${W / 2}" y="${midY + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${palette.primaryDark}">${escXml(centerLbl)}</text>`;
+
+  return renderSvgShell({
+    uid, W, title: spec.title, subtitle: spec.subtitle, note: spec.note, trap: spec.trap,
+    contentSvg: arrows + pill + svg, bottomY: botRow.bottom + 24, palette,
+  });
+}
+
+/**
+ * Compiles a structured diagram JSON spec into mathematically collision-free SVG!
+ */
+export function renderDiagramFromSpec(spec, track = 'upsc') {
+  const uid = `ef${Math.random().toString(36).slice(2, 7)}`;
+  const palette = getPalette(track);
+  const layout = String(spec.layout || 'hub_spoke').toLowerCase();
+  if (layout === 'comparison' || layout === 'matrix') return layoutComparison(spec, palette, uid);
+  if (layout === 'flowchart' || layout === 'process') return layoutFlowchart(spec, palette, uid);
+  if (layout === 'timeline') return layoutTimeline(spec, palette, uid);
+  if (layout === 'hierarchy' || layout === 'pyramid') return layoutHierarchy(spec, palette, uid);
+  if (layout === 'cycle' || layout === 'loop') return layoutCycle(spec, palette, uid);
+  return layoutHubSpoke(spec, palette, uid);
+}
+
 export const PRESET_DIAGRAMS = [
   {
     id: 'money_bill_vs_ordinary',
     title: 'Parliament: Ordinary Bill vs Money Bill Flow (Art. 107–111)',
     category: 'Polity',
-    svg: `<svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-      <defs>
-        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#eef2ff"/></linearGradient>
-        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
-      </defs>
-      <rect width="960" height="520" rx="16" fill="url(#bg)"/>
-      <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="800" fill="#1e1b4b">Ordinary Bill (Art. 107) vs Money Bill (Art. 110)</text>
-      <text x="480" y="66" text-anchor="middle" font-size="13" fill="#475569">ExamForge Visual Explainer • Indian Parliament Legislative Procedure</text>
-      <line x1="480" y1="90" x2="480" y2="490" stroke="#cbd5e1" stroke-dasharray="6,6" stroke-width="2"/>
-
-      <rect x="40" y="92" width="400" height="36" rx="8" fill="#3730a3"/><text x="240" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">ORDINARY BILL (Art. 107 &amp; 108)</text>
-      <rect x="520" y="92" width="400" height="36" rx="8" fill="#059669"/><text x="720" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">MONEY BILL (Art. 110 &amp; 109)</text>
-
-      <rect x="80" y="150" width="320" height="52" rx="10" fill="#fff" stroke="#3730a3" stroke-width="2"/>
-      <text x="240" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Introduced in EITHER House</text>
-      <text x="240" y="191" text-anchor="middle" font-size="11.5" fill="#475569">No prior President recommendation needed</text>
-      <line x1="240" y1="202" x2="240" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
-
-      <rect x="80" y="230" width="320" height="56" rx="10" fill="#fff" stroke="#3730a3" stroke-width="2"/>
-      <text x="240" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Other House: Can Amend / Reject</text>
-      <text x="240" y="272" text-anchor="middle" font-size="11.5" fill="#475569">Max hold: 6 months → Deadlock possible</text>
-      <line x1="240" y1="286" x2="240" y2="310" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
-
-      <rect x="80" y="314" width="320" height="54" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
-      <text x="240" y="337" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Joint Sitting ALLOWED (Art. 108)</text>
-      <text x="240" y="355" text-anchor="middle" font-size="11.5" fill="#4338ca">Presided over by Lok Sabha Speaker</text>
-      <line x1="240" y1="368" x2="240" y2="394" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
-
-      <rect x="80" y="398" width="320" height="62" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-      <text x="240" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">President (Art. 111)</text>
-      <text x="240" y="440" text-anchor="middle" font-size="11.5" fill="#78350f">Assent • Withhold • Return ONCE</text>
-      <text x="240" y="454" text-anchor="middle" font-size="10.5" fill="#92400e">(Must assent if passed again)</text>
-
-      <rect x="560" y="150" width="320" height="52" rx="10" fill="#fff" stroke="#059669" stroke-width="2"/>
-      <text x="720" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Introduced ONLY in Lok Sabha</text>
-      <text x="720" y="191" text-anchor="middle" font-size="11.5" fill="#475569">Prior President approval + Speaker certifies</text>
-      <line x1="720" y1="202" x2="720" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
-
-      <rect x="560" y="230" width="320" height="56" rx="10" fill="#fff" stroke="#059669" stroke-width="2"/>
-      <text x="720" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Rajya Sabha: Advisory Only</text>
-      <text x="720" y="272" text-anchor="middle" font-size="11.5" fill="#475569">Cannot amend/reject • Max hold: 14 days</text>
-      <line x1="720" y1="286" x2="720" y2="310" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
-
-      <rect x="560" y="314" width="320" height="54" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-      <text x="720" y="337" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">NO Joint Sitting Allowed</text>
-      <text x="720" y="355" text-anchor="middle" font-size="11.5" fill="#b91c1c">Deemed passed after 14 days automatically</text>
-      <line x1="720" y1="368" x2="720" y2="394" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
-
-      <rect x="560" y="398" width="320" height="62" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-      <text x="720" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">President (Art. 111)</text>
-      <text x="720" y="440" text-anchor="middle" font-size="11.5" fill="#047857">Assent or Withhold ONLY</text>
-      <text x="720" y="454" text-anchor="middle" font-size="10.5" fill="#065f46">(CANNOT return for reconsideration!)</text>
-    </svg>`,
+    svg: renderDiagramFromSpec({
+      layout: 'comparison',
+      title: 'Ordinary Bill (Art. 107) vs Money Bill (Art. 110)',
+      subtitle: 'Indian Parliament Legislative Procedure • UPSC Prelims High-Yield',
+      columns: [{ title: 'Ordinary Bill (Art. 107)' }, { title: 'Money Bill (Art. 110)' }],
+      rows: [
+        { aspect: 'Introduction', values: ['Either Lok Sabha or Rajya Sabha', 'ONLY in Lok Sabha (Speaker certifies)'] },
+        { aspect: 'Prior Approval', values: ['Not required from President', 'Mandatory prior recommendation of President'] },
+        { aspect: 'Rajya Sabha Role', values: ['Equal powers: amend or reject (max 6 months)', 'Advisory only: cannot amend/reject (max 14 days)'] },
+        { aspect: 'Joint Sitting', values: ['ALLOWED under Art. 108 (Speaker presides)', 'NOT allowed; deemed passed after 14 days'] },
+        { aspect: 'President (Art. 111)', values: ['Assent, withhold, or return ONCE', 'Assent or withhold ONLY (cannot return)'] },
+      ],
+      trap: 'Constitution Amendment Bill (Art. 368) also has NO Joint Sitting and President MUST give assent (24th Amendment)!',
+    }, 'upsc'),
   },
   {
     id: 'monetary_policy_transmission',
     title: 'RBI Monetary Policy Transmission Cycle',
     category: 'Economy',
-    svg: `<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-      <defs>
-        <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3730a3"/></marker>
-      </defs>
-      <rect width="960" height="480" rx="16" fill="#f8fafc"/>
-      <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">RBI Monetary Policy Transmission (Repo Rate Hike)</text>
-      <text x="480" y="66" text-anchor="middle" font-size="13" fill="#475569">MPC (6 Members: 3 RBI + 3 Govt) • Inflation Target: 4% ± 2% (CPI Combined)</text>
-
-      <rect x="40" y="120" width="190" height="90" rx="12" fill="#3730a3"/>
-      <text x="135" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">1. Repo Rate ↑</text>
-      <text x="135" y="179" text-anchor="middle" font-size="11.5" fill="#e0e7ff">Banks pay higher rate</text>
-      <text x="135" y="195" text-anchor="middle" font-size="11.5" fill="#e0e7ff">to borrow from RBI</text>
-      <line x1="230" y1="165" x2="275" y2="165" stroke="#3730a3" stroke-width="3" marker-end="url(#a2)"/>
-
-      <rect x="280" y="120" width="190" height="90" rx="12" fill="#4f46e5"/>
-      <text x="375" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">2. Cost of Funds ↑</text>
-      <text x="375" y="179" text-anchor="middle" font-size="11.5" fill="#e0e7ff">EBLR / MCLR rises;</text>
-      <text x="375" y="195" text-anchor="middle" font-size="11.5" fill="#e0e7ff">Deposit &amp; Bond yields ↑</text>
-      <line x1="470" y1="165" x2="515" y2="165" stroke="#3730a3" stroke-width="3" marker-end="url(#a2)"/>
-
-      <rect x="520" y="120" width="190" height="90" rx="12" fill="#0284c7"/>
-      <text x="615" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">3. Credit Slows ↓</text>
-      <text x="615" y="179" text-anchor="middle" font-size="11.5" fill="#e0f2fe">EMIs ↑ → Borrowing ↓</text>
-      <text x="615" y="195" text-anchor="middle" font-size="11.5" fill="#e0f2fe">Savings attractive ↑</text>
-      <line x1="710" y1="165" x2="755" y2="165" stroke="#3730a3" stroke-width="3" marker-end="url(#a2)"/>
-
-      <rect x="760" y="120" width="160" height="90" rx="12" fill="#059669"/>
-      <text x="840" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">4. Inflation ↓</text>
-      <text x="840" y="179" text-anchor="middle" font-size="11.5" fill="#d1fae5">Aggregate Demand</text>
-      <text x="840" y="195" text-anchor="middle" font-size="11.5" fill="#d1fae5">cools down</text>
-
-      <rect x="60" y="255" width="400" height="175" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
-      <text x="260" y="285" text-anchor="middle" font-size="14" font-weight="800" fill="#312e81">Quantitative Tools (Volume of Credit)</text>
-      <text x="85" y="314" font-size="12.5" fill="#1e293b">• CRR: Cash parked with RBI (0% interest)</text>
-      <text x="85" y="338" font-size="12.5" fill="#1e293b">• SLR: Liquid assets kept by banks (G-Secs/Gold)</text>
-      <text x="85" y="362" font-size="12.5" fill="#1e293b">• OMO: Buying/selling Government Securities</text>
-      <text x="85" y="386" font-size="12.5" fill="#1e293b">• SDF (Floor) &lt; Repo &lt; MSF / Bank Rate (Ceiling)</text>
-      <text x="85" y="410" font-size="12" fill="#4338ca" font-weight="700">Note: SDF needs NO collateral (since 2022)!</text>
-
-      <rect x="500" y="255" width="400" height="175" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
-      <text x="700" y="285" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">Qualitative Tools (Direction of Credit)</text>
-      <text x="525" y="314" font-size="12.5" fill="#1e293b">• Margin Requirements (LTV caps)</text>
-      <text x="525" y="338" font-size="12.5" fill="#1e293b">• Priority Sector Lending (40% for domestic banks)</text>
-      <text x="525" y="362" font-size="12.5" fill="#1e293b">• Moral Suasion &amp; Direct Action</text>
-      <text x="525" y="386" font-size="12.5" fill="#1e293b">• Credit Rationing &amp; Consumer Credit Regulation</text>
-      <text x="525" y="410" font-size="12" fill="#047857" font-weight="700">Exchange Rate Effect: Rate ↑ → Capital Inflow ↑ → ₹ Appreciates</text>
-    </svg>`,
+    svg: renderDiagramFromSpec({
+      layout: 'flowchart',
+      title: 'RBI Monetary Policy Transmission (Repo Rate Hike)',
+      subtitle: 'MPC (6 Members: 3 RBI + 3 Govt) • CPI Target: 4% ± 2%',
+      nodes: [
+        { title: 'Repo Rate ↑', badge: 'Step 1', points: ['Banks borrow from RBI at higher rate', 'SDF acts as corridor floor (no collateral)'] },
+        { title: 'Cost of Funds ↑', badge: 'Step 2', points: ['EBLR & MCLR lending rates rise', 'G-Sec yields & deposit rates edge up'] },
+        { title: 'Credit & Demand ↓', badge: 'Step 3', points: ['EMIs increase → loans slow down', 'Higher savings reward cools spending'] },
+        { title: 'Inflation Moderates', badge: 'Step 4', points: ['Aggregate demand eases toward target', 'Rate ↑ can attract inflows → ₹ strengthens'] },
+      ],
+      note: 'Quantitative Tools: CRR, SLR, OMO, Repo, SDF, MSF • Qualitative Tools: PSL (40%), Margin, Moral Suasion',
+      trap: 'SDF (Standing Deposit Facility, 2022) absorbs liquidity WITHOUT requiring RBI to pledge collateral!',
+    }, 'upsc'),
+  },
+  {
+    id: 'president_powers_showcase',
+    title: 'Powers of the President of India (Art. 52–78)',
+    category: 'Polity',
+    svg: renderDiagramFromSpec({
+      layout: 'hub_spoke',
+      title: 'Powers of the President of India',
+      subtitle: 'Constitutional powers under Articles 52–78, 123, 352–360',
+      center: { title: 'President of India', subtitle: 'Constitutional Head • Art. 52' },
+      nodes: [
+        { title: 'Executive Powers', points: ['Appoints PM, Ministers & Governors', 'Appoints CJI, CEC, CAG & Finance Comm.', 'All executive actions in President’s name'] },
+        { title: 'Legislative Powers', points: ['Summons & prorogues Parliament', 'Dissolves Lok Sabha; assent to bills', 'Ordinance power (Art. 123)'] },
+        { title: 'Financial Powers', points: ['Money bill needs prior recommendation', 'Causes Union Budget to be laid', 'Constitutes Finance Commission (Art. 280)'] },
+        { title: 'Judicial Powers', points: ['Appoints SC & HC judges', 'Pardon, reprieve, respite, remission (Art. 72)', 'Can seek SC advisory opinion (Art. 143)'] },
+        { title: 'Emergency Powers', points: ['National Emergency (Art. 352)', 'President’s Rule (Art. 356)', 'Financial Emergency (Art. 360)'] },
+        { title: 'Diplomatic & Military', points: ['Supreme Commander of Defence Forces', 'Represents India; appoints ambassadors', 'Treaties signed in President’s name'] },
+      ],
+      note: 'Most powers are exercised on the aid and advice of the Council of Ministers headed by the PM (Art. 74).',
+      trap: 'President is NOT a real executive like the US President — India follows a Parliamentary Cabinet system.',
+    }, 'upsc'),
   },
   {
     id: 'indian_monsoon_enso_iod',
     title: 'Indian Monsoon Mechanism: ENSO, IOD & Jet Streams',
     category: 'Geography',
-    svg: `<svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-      <rect width="960" height="470" rx="16" fill="#eff6ff"/>
-      <text x="480" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a">Drivers of the Indian Southwest Monsoon</text>
-      <text x="480" y="64" text-anchor="middle" font-size="13" fill="#475569">ExamForge Visual Explainer • Climatology (GS-1 Prelims &amp; Mains)</text>
-
-      <rect x="40" y="96" width="280" height="165" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
-      <text x="180" y="124" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1d4ed8">Thermal &amp; Pressure Setup</text>
-      <text x="60" y="152" font-size="12" fill="#1e293b">1. Intense heating of Tibetan Plateau</text>
-      <text x="60" y="174" font-size="12" fill="#1e293b">2. ITCZ shifts North over Ganga Plain</text>
-      <text x="60" y="196" font-size="12" fill="#1e293b">3. Mascarene High (S. Indian Ocean)</text>
-      <text x="60" y="218" font-size="12" fill="#1e293b">4. Coriolis deflects SE Trades → SW</text>
-      <text x="60" y="242" font-size="11.5" font-weight="700" fill="#059669">Result: Moisture-laden SW winds</text>
-
-      <rect x="340" y="96" width="280" height="165" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
-      <text x="480" y="124" text-anchor="middle" font-size="14.5" font-weight="800" fill="#6d28d9">Upper Air Jet Streams</text>
-      <text x="360" y="152" font-size="12" fill="#1e293b">• Subtropical Westerly Jet withdraws</text>
-      <text x="360" y="174" font-size="12" fill="#1e293b">  north of Himalayas in June</text>
-      <text x="360" y="198" font-size="12" fill="#1e293b">• Tropical Easterly Jet (TEJ) forms</text>
-      <text x="360" y="220" font-size="12" fill="#1e293b">  from heated Tibet → Somalia</text>
-      <text x="360" y="242" font-size="11.5" font-weight="700" fill="#7c3aed">Triggers sudden "Burst of Monsoon"</text>
-
-      <rect x="640" y="96" width="280" height="165" rx="12" fill="#fff" stroke="#d97706" stroke-width="2"/>
-      <text x="780" y="124" text-anchor="middle" font-size="14.5" font-weight="800" fill="#b45309">Ocean-Atmosphere Teleconnections</text>
-      <text x="660" y="152" font-size="12" fill="#dc2626" font-weight="700">• El Niño: Warm E. Pacific → Weakens ✕</text>
-      <text x="660" y="176" font-size="12" fill="#059669" font-weight="700">• La Niña: Cool E. Pacific → Strengthens ✓</text>
-      <text x="660" y="200" font-size="12" fill="#059669" font-weight="700">• +ve IOD: Warm W. Indian Ocean ✓</text>
-      <text x="660" y="224" font-size="12" fill="#dc2626" font-weight="700">• -ve IOD: Cool W. Indian Ocean ✕</text>
-      <text x="660" y="244" font-size="11" fill="#475569">+ve IOD can offset El Niño impact!</text>
-
-      <rect x="40" y="290" width="420" height="145" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-      <text x="250" y="318" text-anchor="middle" font-size="14" font-weight="800" fill="#1e40af">Arabian Sea Branch</text>
-      <text x="60" y="344" font-size="12" fill="#1e293b">• Strikes Western Ghats (Orographic heavy rain on Windward)</text>
-      <text x="60" y="366" font-size="12" fill="#1e293b">• Rain-shadow dry zone: Deccan Plateau (Leeward)</text>
-      <text x="60" y="388" font-size="12" fill="#1e293b">• Parallel to Aravallis → Rajasthan stays arid</text>
-      <text x="60" y="410" font-size="12" fill="#1e293b">• Narmada-Tapi rift carries moisture inland</text>
-
-      <rect x="500" y="290" width="420" height="145" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="710" y="318" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">Bay of Bengal Branch</text>
-      <text x="520" y="344" font-size="12" fill="#1e293b">• Funnelled by Garo-Khasi-Jaintia hills → Mawsynram</text>
-      <text x="520" y="366" font-size="12" fill="#1e293b">• Deflected West along Himalayas across Ganga Plain</text>
-      <text x="520" y="388" font-size="12" fill="#1e293b">• Rainfall decreases East → West (Kolkata → Delhi)</text>
-      <text x="520" y="410" font-size="12" fill="#1e293b">• Tamil Nadu gets NE Retreating Monsoon (Oct–Dec)</text>
-    </svg>`,
-  },
-  {
-    id: 'ecosystem_energy_pyramid',
-    title: 'Ecological Energy Flow & 10% Lindeman Law',
-    category: 'Environment',
-    svg: `<svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-      <rect width="960" height="460" rx="16" fill="#f0fdf4"/>
-      <text x="480" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#14532d">Energy Pyramid &amp; 10% Law (Unidirectional Energy Flow)</text>
-      <polygon points="360,96 600,96 640,166 320,166" fill="#dc2626"/>
-      <text x="480" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">T4: Apex Predators</text>
-      <text x="480" y="150" text-anchor="middle" font-size="12" fill="#fee2e2">10 J (0.1%)</text>
-
-      <polygon points="315,172 645,172 695,244 265,244" fill="#ea580c"/>
-      <text x="480" y="206" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">T3: Secondary Consumers</text>
-      <text x="480" y="226" text-anchor="middle" font-size="12" fill="#ffedd5">100 J (1%)</text>
-
-      <polygon points="260,250 700,250 760,322 200,322" fill="#ca8a04"/>
-      <text x="480" y="284" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">T2: Primary Consumers (Herbivores)</text>
-      <text x="480" y="305" text-anchor="middle" font-size="12" fill="#fef9c3">1,000 J (10%)</text>
-
-      <polygon points="195,328 765,328 840,404 120,404" fill="#16a34a"/>
-      <text x="480" y="364" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">T1: Producers (Autotrophs / Plants)</text>
-      <text x="480" y="386" text-anchor="middle" font-size="12.5" fill="#dcfce7">10,000 J (100% — captures ~1% of Sunlight)</text>
-
-      <text x="480" y="434" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">Energy Pyramid is ALWAYS Upright • 90% lost as heat at every transfer • Biomagnification increases UPWARD ↑</text>
-      <rect x="40" y="102" width="210" height="108" rx="10" fill="#fff" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="145" y="128" text-anchor="middle" font-size="12.5" font-weight="800" fill="#14532d">Key Prelims Exceptions</text>
-      <text x="54" y="152" font-size="11.5" fill="#1e293b">• Biomass Pyramid: Inverted</text>
-      <text x="62" y="168" font-size="11.5" fill="#475569">in Marine / Pond ecosystems</text>
-      <text x="54" y="190" font-size="11.5" fill="#1e293b">• Number Pyramid: Inverted</text>
-      <text x="62" y="205" font-size="11.5" fill="#475569">for single Tree parasite chain</text>
-
-      <rect x="710" y="102" width="210" height="108" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
-      <text x="815" y="128" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Biomagnification Rule</text>
-      <text x="724" y="152" font-size="11.5" fill="#1e293b">Pollutant MUST be:</text>
-      <text x="724" y="171" font-size="11.5" fill="#1e293b">1. Long-lived &amp; Mobile</text>
-      <text x="724" y="188" font-size="11.5" fill="#1e293b">2. Fat-soluble (Lipophilic)</text>
-      <text x="724" y="205" font-size="11.5" fill="#1e293b">3. Biologically active (DDT/Hg)</text>
-    </svg>`,
+    svg: renderDiagramFromSpec({
+      layout: 'hub_spoke',
+      title: 'Drivers of the Indian Southwest Monsoon',
+      subtitle: 'Climatology • Prelims & Mains GS-I Concept Map',
+      center: { title: 'SW Monsoon System', subtitle: 'June – September' },
+      nodes: [
+        { title: 'Thermal Setup', points: ['Tibetan Plateau intense heating', 'ITCZ shifts north over Ganga Plain', 'Mascarene High pushes SE Trades'] },
+        { title: 'Jet Streams', points: ['Subtropical Westerly Jet shifts north', 'Tropical Easterly Jet (TEJ) forms', 'Triggers sudden Burst of Monsoon'] },
+        { title: 'ENSO & IOD', points: ['El Niño weakens; La Niña strengthens', '+ve IOD warms W. Indian Ocean ✓', '+ve IOD can offset El Niño impact'] },
+        { title: 'Arabian Sea Branch', points: ['Orographic rain on W. Ghats windward', 'Rain-shadow dry Deccan Plateau', 'Parallel to Aravallis → arid Rajasthan'] },
+        { title: 'Bay of Bengal Branch', points: ['Funnelled to Mawsynram / Cherrapunji', 'Deflected west along Himalayas', 'Rain drops East → West (Kolkata→Delhi)'] },
+        { title: 'Retreating Monsoon', points: ['Oct–Dec NE winds over Bay of Bengal', 'Brings winter rain to Tamil Nadu coast', 'Western Disturbances aid NW India'] },
+      ],
+      trap: 'El Niño does NOT guarantee drought — strong positive IOD (e.g., 1997, 2019) can produce normal or above-normal rainfall!',
+    }, 'upsc'),
   },
 ];
 
@@ -234,47 +732,62 @@ export async function generateVisualDiagram({ topic, style = 'auto', track = 'up
   const cleanTopic = String(topic || '').trim();
   if (!cleanTopic) throw new Error('Please enter a topic to visualize.');
 
-  const styleGuides = {
-    auto: 'Choose the clearest layout (flowchart, cycle, side-by-side comparison, hierarchy tree, timeline, or layered architecture).',
-    flowchart: 'Use a step-by-step left-to-right or top-to-bottom flowchart with arrows and decision nodes.',
-    comparison: 'Use a crisp two-column or three-column comparison matrix with color-coded headers.',
-    timeline: 'Use a horizontal chronological timeline with milestone nodes alternating above and below the axis.',
-    mindmap: 'Use a central concept node radiating neatly into 4–6 color-coded branches with concise bullet labels.',
-    cycle: 'Use a circular closed-loop cycle diagram with curved/straight arrows and numbered stages.',
-    hierarchy: 'Use a top-down organizational pyramid or tree hierarchy.',
+  const styleMap = {
+    auto: 'Choose the best layout from: hub_spoke, flowchart, comparison, timeline, hierarchy, cycle.',
+    mindmap: 'hub_spoke',
+    flowchart: 'flowchart',
+    comparison: 'comparison',
+    timeline: 'timeline',
+    hierarchy: 'hierarchy',
+    cycle: 'cycle',
   };
 
-  const systemPrompt = `You are a master educational infographic designer specializing in crisp, textbook-grade inline SVG diagrams for ${track.toUpperCase()} exam preparation.
-Return ONLY valid, standalone <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">...</svg> code (no HTML, no markdown explanation outside the SVG).
+  const systemPrompt = `You are a textbook-grade educational diagram architect for ${track === 'upsc' ? 'UPSC Civil Services (Prelims & Mains)' : 'UP TGT Commerce & GS'}.
+Output ONLY valid JSON describing the diagram's semantic content — DO NOT write SVG or pixel coordinates! Our deterministic layout engine computes exact geometry to guarantee zero overlaps or clipping.
 
-CRITICAL DESIGN RULES:
-1. Background: soft light rounded rect (#f8fafc or soft pastel gradient) filling 0,0,960,540.
-2. Title centered at y=40 (font-size 21, bold, dark slate #0f172a) + subtitle at y=64 (font-size 12.5, #475569).
-3. Use harmonious high-contrast colors (indigo #3730a3, emerald #059669, sky #0284c7, amber #d97706, rose #e11d48, violet #7c3aed).
-4. Ensure ZERO overlapping text or clipped boxes! Keep every line short (<=36 chars inside narrow boxes, wrap into separate <text> elements with dy/y spacing of 16–18px). Generous padding inside every box.
-5. Define clean arrowhead <marker> inside <defs> for connecting arrows.
-6. End with a crisp bottom takeaway strip (y ~500) summarizing the #1 exam trap or rule!
-7. Encode ALL facts accurately for ${track.toUpperCase()}.`;
+SCHEMA:
+{
+  "layout": "hub_spoke | flowchart | comparison | timeline | hierarchy | cycle",
+  "title": "Short crisp title (<= 55 chars)",
+  "subtitle": "Concise subtitle with Articles/Acts/Scope (<= 75 chars)",
+  "center": { "title": "Center hub label (for hub_spoke/cycle)", "subtitle": "Short sub-label" },
+  "nodes": [
+    { "title": "Node heading (<= 30 chars)", "badge": "optional short tag e.g. Art. 123 or Step 1", "points": ["Concise point 1 (<= 46 chars)", "Concise point 2", "Concise point 3"] }
+  ],
+  "columns": [{ "title": "Col A" }, { "title": "Col B" }],
+  "rows": [{ "aspect": "Row label", "values": ["Short cell A", "Short cell B"] }],
+  "note": "Optional 1-line summary note (<= 115 chars)",
+  "trap": "The #1 exam trap or exception to remember (<= 115 chars)"
+}
 
-  const userPrompt = `Create a stunning, exam-ready educational SVG diagram explaining:
+RULES:
+- For "comparison", fill "columns" (2 or 3) and "rows" (4–6 concise rows). Leave "nodes" empty or omit.
+- For "hub_spoke" or "cycle", include 4–6 "nodes" with 2–4 crisp factual points each (<= 46 chars per point).
+- For "flowchart" or "timeline" or "hierarchy", include 4–6 ordered "nodes" with 2–3 crisp points each.
+- Keep ALL facts 100% accurate for ${track.toUpperCase()} (cite exact Articles, years, sections, formulas where relevant).`;
+
+  const userPrompt = `Create a structured educational diagram spec for:
 "${cleanTopic}"
 
-Preferred layout style: ${styleGuides[style] || styleGuides.auto}
-Output ONLY the <svg>...</svg> code.`;
+Layout guidance: ${styleMap[style] || styleMap.auto}
+Return strictly valid JSON.`;
 
   const raw = await callGPT(
     [
       { role: 'system', content: systemPrompt },
       { role: 'user', content: userPrompt },
     ],
-    { maxTokens: 5500, retries: 3, timeoutMs: 90000 }
+    { maxTokens: 2200, retries: 3, timeoutMs: 70000 }
   );
 
-  const svg = sanitizeSvg(raw);
+  const spec = extractJSON(raw);
+  const svg = renderDiagramFromSpec(spec, track);
+
   return {
-    title: cleanTopic,
-    style,
+    title: spec.title || cleanTopic,
+    style: spec.layout || style,
     svg,
+    spec,
     createdAt: new Date().toISOString(),
   };
 }
